@@ -1,17 +1,17 @@
-"""``hermes import-agent grok-bot``: bring a Grok Bot's routines, skills, memories and role into Hermes.
+"""``hermes import-agent grok-bot``: bring a Grok Bot's routines, skills, memories and role into Thor.
 
 Grok Bot keeps everything in its cloud account and has no export button, so the export is done by
 the Bot itself: the user pastes :data:`EXPORT_PROMPT` into a Bot's chat, and the Bot writes its own
 setup as one JSON document (a file it attaches, or a code block in its reply). This module reads
 that document and maps it:
 
-- routines with a schedule → Hermes cron jobs, created paused unless ``--activate-routines``
+- routines with a schedule → Thor cron jobs, created paused unless ``--activate-routines``
   (the Grok copy keeps running until the user turns it off, so two live copies would double-run);
 - event-triggered routines (Slack, GitHub, email, webhook, ...) → listed in a notes file, since a
   schedule cannot express them;
 - skills → ``skills/grok-bot-imports/<name>/SKILL.md``;
 - memories → ``memories/MEMORY.md`` entries, facts about the user → ``memories/USER.md``;
-- the Bot's role → ``SOUL.md`` while that still holds Hermes' seeded default, else memory entries;
+- the Bot's role → ``SOUL.md`` while that still holds Thor' seeded default, else memory entries;
 - apps with a remote MCP URL → ``mcp_servers``; the others are reported (their logins stay in
   Grok Bot).
 
@@ -288,7 +288,7 @@ _FRONTMATTER_NAME_RE = re.compile(r"\A(---\s*\n(?:.*\n)*?)name:[^\n]*\n", re.MUL
 
 
 def _rename_skill(skill_md: Path, name: str) -> None:
-    """Make a copied SKILL.md's frontmatter ``name`` its new folder's name: Hermes finds a skill by
+    """Make a copied SKILL.md's frontmatter ``name`` its new folder's name: Thor finds a skill by
     either, so a copy renamed to ``x-2`` that still says ``name: x`` makes ``x`` ambiguous."""
     text = read_text(skill_md)
     renamed = _FRONTMATTER_NAME_RE.sub(lambda m: f"{m.group(1)}name: {name}\n", text, count=1)
@@ -305,7 +305,7 @@ def _skill_markdown(skill: dict[str, Any], name: str) -> str:
 
 
 class GrokBotImporter(AgentImporter):
-    """Plan/apply a Grok Bot export into one Hermes home; same item records as the other importers.
+    """Plan/apply a Grok Bot export into one Thor home; same item records as the other importers.
 
     Works on normalized bot dicts (the export's shape), so another product's reader (OpenBot) only
     overrides :meth:`load_bots`. A skill may carry ``path`` (a folder with ``SKILL.md``, copied) instead
@@ -416,7 +416,7 @@ class GrokBotImporter(AgentImporter):
                       if i.get("kind") == "event-routines" and i.get("source") == source), None)
         left_out = (f" Routines the import could not turn into jobs are in {notes}." if notes else "")
         entry = (f"Imported from {self.PRODUCT} on {date.today().isoformat()}: Bot '{bot_name}' "
-                 f"routines became Hermes cron jobs: {rendered}.{left_out} Do not recreate these "
+                 f"routines became Thor cron jobs: {rendered}.{left_out} Do not recreate these "
                  f"routines — they already exist as cron jobs; resume or edit them instead.")
         self.merge_memory_entries("import-record", source,
                                   self.target_root / "memories" / "MEMORY.md", [entry])
@@ -428,7 +428,7 @@ class GrokBotImporter(AgentImporter):
         self.merge_memory_entries(kind, source, destination, entries)
 
     def _import_role(self, source: str, bot: dict[str, Any], single: bool) -> None:
-        """The Bot's role becomes SOUL.md while that is still Hermes' seeded default and only one Bot
+        """The Bot's role becomes SOUL.md while that is still Thor' seeded default and only one Bot
         is imported; otherwise its lines join the memory entries."""
         name, title = str(bot["name"]).strip(), str(bot.get("title") or "").strip()
         product = self.PRODUCT
@@ -455,7 +455,7 @@ class GrokBotImporter(AgentImporter):
         self.merge_memory_entries("role", source, self.target_root / "memories" / "MEMORY.md", entries)
 
     def _import_skills(self, source: str, skills: list[dict[str, Any]]) -> dict[str, str]:
-        """Write each skill; returns export skill name (lowercased) → imported Hermes skill name."""
+        """Write each skill; returns export skill name (lowercased) → imported Thor skill name."""
         root = self.target_root / "skills" / self.SKILL_CATEGORY
         mapped: dict[str, str] = {}
         if not skills:
@@ -580,7 +580,7 @@ class GrokBotImporter(AgentImporter):
         destination = self.target_root / f"{self.AGENT}-import" / f"{_slug(bot_name)}-event-routines.md"
         lines = [f"# {bot_name}: {self.PRODUCT} routines that run on an event", "",
                  "These start on something happening instead of a schedule, so they were not turned into "
-                 "cron jobs. Recreate each in Hermes (ask Hermes to set it up from this file).", ""
+                 "cron jobs. Recreate each in Thor (ask Thor to set it up from this file).", ""
                  ] if routines else []
         for r in routines:
             lines += [f"## {str(r.get('name') or 'routine').strip()}", "",
@@ -589,8 +589,8 @@ class GrokBotImporter(AgentImporter):
                       str(r.get("instruction") or "").strip(), ""]
         if needs_schedule:
             lines += ["# Routines that need a schedule", "",
-                      "These ARE scheduled routines, but their time is only in words Hermes cron "
-                      "could not parse. Give each a schedule (ask Hermes to create the cron job "
+                      "These ARE scheduled routines, but their time is only in words Thor cron "
+                      "could not parse. Give each a schedule (ask Thor to create the cron job "
                       "from this file).", ""]
             for r in needs_schedule:
                 lines += [f"## {str(r.get('name') or 'routine').strip()}", "",
@@ -625,7 +625,7 @@ class GrokBotImporter(AgentImporter):
                   if _slug(str(a.get("name"))) not in servers and str(a.get("name") or "").strip()]
         if others:
             self.record("apps", source, None, "skipped",
-                        f"Connect these in Hermes yourself (their logins stay in {self.PRODUCT}): " + ", ".join(others))
+                        f"Connect these in Thor yourself (their logins stay in {self.PRODUCT}): " + ", ".join(others))
 
 
 def _is_seeded_soul(text: str) -> bool:
@@ -637,7 +637,7 @@ def _is_seeded_soul(text: str) -> bool:
 
 
 def _routine_schedule(routine: dict[str, Any], parse_schedule) -> Optional[str]:
-    """A schedule string Hermes cron accepts, or None for an event-triggered routine."""
+    """A schedule string Thor cron accepts, or None for an event-triggered routine."""
     trigger = str(routine.get("trigger") or "schedule").strip().lower()
     if trigger not in _SCHEDULE_TRIGGERS:
         return None
@@ -695,7 +695,7 @@ def _delivery_target(target_root: Path) -> Optional[str]:
 
 
 def _create_job_kwargs(create_job, routine: dict[str, Any], paused: bool, product: str) -> dict[str, Any]:
-    """``paused`` always; the routine's time zone only where this Hermes can pin one per job (older
+    """``paused`` always; the routine's time zone only where this Thor can pin one per job (older
     releases schedule in the profile's zone)."""
     kwargs: dict[str, Any] = {"paused": paused}
     if paused:
@@ -721,7 +721,7 @@ def _zone_note(routine: dict[str, Any], kwargs: dict[str, Any]) -> str:
         return ""
     if not _valid_zone(routine):
         return f"unknown time zone {tz!r}, runs in this profile's time zone"
-    return f"this Hermes cannot pin a zone per job, so it runs in the profile's time zone, not {tz}"
+    return f"this Thor cannot pin a zone per job, so it runs in the profile's time zone, not {tz}"
 
 
 def print_export_instructions(prompt_file: Optional[Path]) -> None:

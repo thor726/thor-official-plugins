@@ -1,7 +1,7 @@
 """Test bootstrap: import the plugin directory as the package ``mcp_serve_plugin``.
 
-The Hermes plugin loader imports a directory plugin as a package (``hermes_plugins.<slug>``) so the
-relative imports in ``__init__.py`` resolve; tests mirror that under a stable alias. Hermes core
+The Thor plugin loader imports a directory plugin as a package (``hermes_plugins.<slug>``) so the
+relative imports in ``__init__.py`` resolve; tests mirror that under a stable alias. Thor core
 (``hermes_cli``, ``model_tools``, ``hermes_state``) must be importable: run with a hermes-agent
 checkout on ``PYTHONPATH``.
 """

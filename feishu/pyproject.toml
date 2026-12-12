@@ -1,10 +1,10 @@
 [project]
 name = "hermes-feishu"
 version = "2.0.1"
-description = "Feishu / Lark gateway platform and feishu_doc / feishu_drive tools for Hermes Agent"
+description = "Feishu / Lark gateway platform and feishu_doc / feishu_drive tools for Thor Agent"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Nous Research" }]
+authors = [{ name = "Thor Labs" }]
 requires-python = ">=3.11"
 dependencies = [
   # The official Feishu/Lark SDK (WebSocket client, REST requests). Core's feishu extra pinned 1.7.5.

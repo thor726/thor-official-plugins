@@ -235,9 +235,9 @@ Index shape:
 ```
 
 The upstream side must be a completed `codex-security` v1 scan and is loaded
-through `hermes_security.compat.codex_import`; Hermes must be a verified completed
+through `hermes_security.compat.codex_import`; Thor must be a verified completed
 bundle. Both must identify the same expected isolated fixture snapshot, using the
-Hermes content snapshot digest in target metadata for comparison eligibility.
+Thor content snapshot digest in target metadata for comparison eligibility.
 Do not silently fill upstream proof gaps: importer-retained findings stay retained.
 An upstream format without comparable snapshot metadata is an input error, not
 proof of parity. Imported upstream input is not falsely described as byte-identical
@@ -245,7 +245,7 @@ or a newly executed scan. No supplied pairs means NOT RUN with no invented score
 
 The paired statistic is exact root-set verdict correctness per repository case.
 The one-sided 95% distribution-free Hoeffding lower confidence bound for mean
-Hermes-minus-upstream correctness must exceed -.02, with no new High/Critical
+Thor-minus-upstream correctness must exceed -.02, with no new High/Critical
 miss. All expected pairs must be present and valid. Cases are the sampling unit;
 findings in one case are not treated as independent samples. This tiny development
 corpus will generally be unable to establish a two-point noninferiority bound;

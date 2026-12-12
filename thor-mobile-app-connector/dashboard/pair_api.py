@@ -35,7 +35,7 @@ def _load_push_module(suffix: str, filename: str):
 _pairing = _load_push_module("pairing", "pairing.py")
 _privacy = _load_push_module("privacy", "privacy.py")
 _PROFILE_ID_FALLBACK_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
-# Hermes' own reconcile-platforms callers wait this long (the gateway answers within 10 s, else
+# Thor' own reconcile-platforms callers wait this long (the gateway answers within 10 s, else
 # "pending" while a connect runs on). It is also the request's wall-clock deadline.
 _RECONCILE_TIMEOUT_SECS = 15.0
 # Core's Unix client restarts its read timeout per chunk, so a gateway that trickles its answer can
@@ -49,7 +49,7 @@ router = APIRouter()
 
 
 def home(requested=None):
-    """The Hermes home of the profile a request is for (same handling as device_api.py)."""
+    """The Thor home of the profile a request is for (same handling as device_api.py)."""
     try:
         from hermes_constants import (
             PROFILE_ID_RE,
@@ -111,9 +111,9 @@ def reconcile_running_gateway(target_home) -> dict | None:
     """Ask the running gateway serving *target_home* to reconcile its platforms now, so the push
     platform starts after a pairing and stops after an unpairing without a gateway restart.
 
-    Hermes' ``reconcile_running_gateway_platforms`` finds the gateway serving the profile (its own,
+    Thor' ``reconcile_running_gateway_platforms`` finds the gateway serving the profile (its own,
     or the multiplexer serving a named profile). Best effort: the gateway's answer, or None when none
-    answered (no gateway, one that predates the verb, a timeout, no such Hermes seam here). Never
+    answered (no gateway, one that predates the verb, a timeout, no such Thor seam here). Never
     raises. Blocking: call it off the event loop. A request never waits longer than
     ``_RECONCILE_TIMEOUT_SECS``: the nudge runs on a daemon worker that is abandoned (its answer
     dropped) at the deadline, since a trickling answer can keep core's client reading past the

@@ -2,15 +2,15 @@ name: elevenlabs-sound-effects
 label: ElevenLabs Sound Effects
 kind: standalone
 version: 1.2.0
-author: NousResearch
+author: Thor Labs
 homepage: https://github.com/NousResearch/hermes-official-plugins/tree/main/elevenlabs-sound-effects
 description: >
-  ElevenLabs sound effects for Hermes Agent: one tool, `elevenlabs_sound_effect`, that turns a text
+  ElevenLabs sound effects for Thor Agent: one tool, `elevenlabs_sound_effect`, that turns a text
   description ("glass shattering on a tile floor", "90s hip-hop drum loop, 90 BPM") into an audio
   file through the ElevenLabs Sound Effects API, up to 30 seconds, optionally loopable. Bundles a
-  sound-design skill with a local post-processing script, and in Hermes Desktop an inline sound card
+  sound-design skill with a local post-processing script, and in Thor Desktop an inline sound card
   (waveform, play, loop audition, download per format, follow-up actions) and a sound library tab.
-  Uses your ElevenLabs API key (the same `ELEVENLABS_API_KEY` Hermes's ElevenLabs voice uses).
+  Uses your ElevenLabs API key (the same `ELEVENLABS_API_KEY` Thor's ElevenLabs voice uses).
 requires_hermes: ">=0.22.0"
 provides_tools:
   - elevenlabs_sound_effect
@@ -25,7 +25,7 @@ config_schema:
     type: secret
     env: ELEVENLABS_API_KEY
     label: ElevenLabs API key
-    description: "Shared with Hermes's ElevenLabs text-to-speech voice."
+    description: "Shared with Thor's ElevenLabs text-to-speech voice."
   sound_model:
     type: str
     choices: [eleven_text_to_sound_v2, eleven_text_to_sound_v3]

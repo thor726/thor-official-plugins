@@ -1,10 +1,10 @@
-<p align="center"><img src="../assets/accent-picker.jpg" alt="Accent Picker: official Hermes Desktop plugin" width="100%"></p>
+<p align="center"><img src="../assets/accent-picker.jpg" alt="Accent Picker: official Thor Desktop plugin" width="100%"></p>
 
-# Accent Picker — Hermes Desktop plugin
+# Accent Picker — Thor Desktop plugin
 
-> Part of [Hermes Official Plugins](../README.md), Nous Research's official plugins for Hermes Agent. Formerly [`NousResearch/hermes-desktop-accent-picker`](https://github.com/NousResearch/hermes-desktop-accent-picker), which is archived; this directory carries its full history.
+> Part of [Thor Official Plugins](../README.md), Thor Labs's official plugins for Thor Agent. Formerly [`NousResearch/hermes-desktop-accent-picker`](https://github.com/NousResearch/hermes-desktop-accent-picker), which is archived; this directory carries its full history.
 
-An OKLCH colour wheel in the Hermes Desktop status bar. Drag it and the whole
+An OKLCH colour wheel in the Thor Desktop status bar. Drag it and the whole
 theme retints live; the palette re-derives from the one colour you pick. The
 pick is saved in the plugin's own storage (and a copy in its data folder) and
 restored on the next launch; *reset* returns to the theme's own accent, and
@@ -17,7 +17,7 @@ users want.
 
 ## Install
 
-From the Hermes plugin catalog: Hermes Desktop → **Capabilities → Plugins**, search **accent-picker**, install. Or from a terminal:
+From the Thor plugin catalog: Thor Desktop → **Capabilities → Plugins**, search **accent-picker**, install. Or from a terminal:
 
 ```bash
 hermes plugins install accent-picker

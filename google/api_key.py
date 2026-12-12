@@ -15,12 +15,12 @@ logger = logging.getLogger(__name__)
 
 _GEMINI_FREE_TIER_NOTICE = (
     "", "❌ This Gemini API key is on the free tier (limited daily requests for Gemini Flash models).",
-    "   Hermes typically makes 3-10 API calls per user turn (tool iterations + auxiliary tasks),",
+    "   Thor typically makes 3-10 API calls per user turn (tool iterations + auxiliary tasks),",
     "   so the free tier is exhausted after a handful of messages and cannot sustain",
     "   an agent session.", "",
-    "   To use a Gemini API key with Hermes, enable billing on your Google Cloud project and regenerate",
+    "   To use a Gemini API key with Thor, enable billing on your Google Cloud project and regenerate",
     "   the key in a billing-enabled project: https://aistudio.google.com/apikey", "",
-    "   Alternatives with workable free usage: DeepSeek, OpenRouter (free models), Groq, Nous.", "",
+    "   Alternatives with workable free usage: DeepSeek, OpenRouter (free models), Groq, Thor Labs.", "",
     "Not saving Gemini as the default provider.")
 
 

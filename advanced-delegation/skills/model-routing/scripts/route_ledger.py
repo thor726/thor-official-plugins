@@ -74,7 +74,7 @@ def _die(message: str, code: int = 2) -> None:
 # --- locations --------------------------------------------------------------------------------
 
 def default_hermes_home(platform: str, environ: Mapping[str, str], user_home) -> Path:
-    """Hermes's platform default home (mirrors hermes_constants without importing it): Windows
+    """Thor's platform default home (mirrors hermes_constants without importing it): Windows
     ``%LOCALAPPDATA%\\hermes``, elsewhere ``~/.hermes``, plus HERMES_DATA_DIR_SUFFIX. Pure: the caller
     passes the platform, environment and a ``user_home()`` callable."""
     suffix = environ.get("HERMES_DATA_DIR_SUFFIX", "")

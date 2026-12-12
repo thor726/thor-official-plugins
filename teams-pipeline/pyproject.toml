@@ -1,10 +1,10 @@
 [project]
 name = "hermes-teams-pipeline"
 version = "0.2.2"
-description = "Microsoft Teams meeting transcript and summary pipeline for Hermes Agent (official plugin)"
+description = "Microsoft Teams meeting transcript and summary pipeline for Thor Agent (official plugin)"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Nous Research" }]
+authors = [{ name = "Thor Labs" }]
 requires-python = ">=3.11"
 dependencies = [
   "httpx[socks]==0.28.1",

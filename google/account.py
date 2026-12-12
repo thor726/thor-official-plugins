@@ -136,7 +136,7 @@ ACCOUNT_CARD: dict[str, Any] = {
     "sign_out_label": "Sign out on this device",
     "sign_out_confirm": "Your Google Account connection on other devices stays active.",
     "disconnect_label": "Disconnect Google Account",
-    "disconnect_confirm": "This revokes Hermes' access with Google and removes credentials on this device.",
+    "disconnect_confirm": "This revokes Thor' access with Google and removes credentials on this device.",
     "connections_url": GOOGLE_ACCOUNT_CONNECTIONS_URL,
     "connections_label": "Google Account Connections",
     "links": [
@@ -169,12 +169,12 @@ class GoogleAccountProfile(ProviderProfile):
         return {"thinking_config": thinking_config} if thinking_config else {}
 
     def normalize_model_id(self, model: str, *, api_key: str = "") -> str | None:
-        """The default model for a retired id, so a saved one is upgraded where Hermes resolves the model;
+        """The default model for a retired id, so a saved one is upgraded where Thor resolves the model;
         None (core's generic rules) for every other id."""
         return current_model_id(model)
 
     def get_max_tokens(self, model: str | None) -> int | None:
-        return None  # output caps are the backend's; a Hermes default would truncate long answers
+        return None  # output caps are the backend's; a Thor default would truncate long answers
 
     def missing_credentials_hint(self) -> str:
         return (

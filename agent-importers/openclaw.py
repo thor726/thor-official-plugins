@@ -1,5 +1,5 @@
-"""OpenClaw → Hermes migration: ``hermes import-agent openclaw`` and the older ``hermes claw``
-spelling (``claw migrate`` / ``claw cleanup``). Formerly built into Hermes core
+"""OpenClaw → Thor migration: ``hermes import-agent openclaw`` and the older ``hermes claw``
+spelling (``claw migrate`` / ``claw cleanup``). Formerly built into Thor core
 (``hermes_cli/claw.py``); flags, defaults and the secrets posture are unchanged.
 
 The migration itself is the bundled skill's stdlib-only script, loaded by file path so the agent
@@ -61,7 +61,7 @@ def _print_banner(title: str) -> None:
     """Print the magenta boxed banner shared by the claw subcommands."""
     print()
     rule = "─" * 57
-    for line in (f"┌{rule}┐", f"│          ☤ Hermes — {title:<35s}│", f"└{rule}┘"):
+    for line in (f"┌{rule}┐", f"│          ☤ Thor — {title:<35s}│", f"└{rule}┘"):
         print(color(line, Colors.MAGENTA))
 
 
@@ -162,7 +162,7 @@ def _warn_if_openclaw_running(auto_yes: bool) -> None:
         auto_yes, "OpenClaw appears to be running:", running,
         ("Messaging platforms (Telegram, Discord, Slack) only allow one "
          "active session per bot token. If you continue, both OpenClaw and "
-         "Hermes may try to use the same token, causing disconnects.",
+         "Thor may try to use the same token, causing disconnects.",
          "Recommendation: stop OpenClaw before migrating."),
         "Continue anyway?", declined="Migration cancelled. Stop OpenClaw and try again.",
         non_tty=("Non-interactive session — continuing to preview only.",),
@@ -195,7 +195,7 @@ def _warn_if_gateway_running(auto_yes: bool) -> None:
     connected = [name for name, info in platforms.items()
                  if isinstance(info, dict) and info.get("state") == "connected"]
     if connected and _warn_running(
-        auto_yes, "Hermes gateway is running with active connections: " + ", ".join(connected), [],
+        auto_yes, "Thor gateway is running with active connections: " + ", ".join(connected), [],
         ("Migrating bot tokens while the gateway is active will cause "
          "conflicts (Telegram, Discord, and Slack only allow one active "
          "session per token).",
@@ -259,7 +259,7 @@ def claw_command(args):
         cleanup_command(args)
     else:
         print("Usage: hermes claw <command> [options]\n\nCommands:\n"
-              "  migrate          Migrate settings from OpenClaw to Hermes "
+              "  migrate          Migrate settings from OpenClaw to Thor "
               "(same as 'hermes import-agent openclaw')\n"
               "  cleanup          Archive leftover OpenClaw directories after migration\n\n"
               "Run 'hermes claw <command> --help' for options.")
@@ -272,7 +272,7 @@ def _migrate_options(args) -> SimpleNamespace:
 
 
 def migrate_command(args):
-    """Run the OpenClaw → Hermes migration: preflight, preview, confirm, back up, apply."""
+    """Run the OpenClaw → Thor migration: preflight, preview, confirm, back up, apply."""
     from hermes_cli.config import get_config_path, load_config, save_config
     from hermes_constants import get_hermes_home
 
@@ -394,7 +394,7 @@ def _apply_migration(run_migrator: Callable[[bool], dict], opts: SimpleNamespace
         except Exception as e:
             return _error_block(
                 f"Could not create pre-migration backup: {e}",
-                "Re-run with --no-backup to skip, or free up disk space under the Hermes home.",
+                "Re-run with --no-backup to skip, or free up disk space under the Thor home.",
                 debug="Pre-migration backup error")
     try:
         report = run_migrator(True)

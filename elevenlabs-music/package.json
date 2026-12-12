@@ -2,7 +2,7 @@
   "name": "hermes-elevenlabs-music-desktop",
   "version": "1.0.1",
   "private": true,
-  "description": "ElevenLabs Music for Hermes Desktop: inline music cards and a music library tab.",
+  "description": "ElevenLabs Music for Thor Desktop: inline music cards and a music library tab.",
   "license": "MIT",
   "type": "module",
   "scripts": {

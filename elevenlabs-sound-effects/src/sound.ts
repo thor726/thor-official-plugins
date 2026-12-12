@@ -21,7 +21,7 @@ export interface SoundRecord {
   /** Added by the backend: container the tool wrote (mp3 | opus | wav). */
   kind: string
   exists: boolean
-  /** Absolute path on the Hermes host (which may be another machine). */
+  /** Absolute path on the Thor host (which may be another machine). */
   path: null | string
   size: null | number
 }

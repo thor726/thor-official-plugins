@@ -111,7 +111,7 @@ def get_camofox_state_dir() -> Path:
 
 
 def get_camofox_identity(task_id: Optional[str] = None) -> dict[str, str]:
-    """Stable Hermes-managed identity: the userId is profile-scoped (same Firefox profile across
+    """Stable Thor-managed identity: the userId is profile-scoped (same Firefox profile across
     restarts), the session key is scoped to the logical browser task. Byte-identical to the
     identity core derived, so a migrated profile keeps its Camofox login state."""
     scope_root = str(get_camofox_state_dir())
@@ -175,7 +175,7 @@ def agent_key_from_task(task_id: Optional[str]) -> Optional[str]:
 
 def _camofox_identity_override(task_id: Optional[str], camofox_cfg: dict[str, Any]) -> Optional[dict[str, str]]:
     """Externally configured identity (an integration owning the visible Camofox browser shares a
-    user ID so Hermes works in the same browser profile), or None."""
+    user ID so Thor works in the same browser profile), or None."""
     user_id = _env_or_cfg("CAMOFOX_USER_ID", camofox_cfg, "user_id")
     if not user_id:
         return None
@@ -409,7 +409,7 @@ def _adopt_existing_tab(session: dict[str, Any], *, task_scoped: bool = False) -
         logger.debug("Camofox tab adoption failed for %s: %s", session.get("user_id"), exc)
         return session
     dict_tabs = [tab for tab in tabs if isinstance(tab, dict)] if isinstance(tabs, list) else []
-    # Only this session's own tabs: falling back to any tab of a shared userId attached Hermes to a tab
+    # Only this session's own tabs: falling back to any tab of a shared userId attached Thor to a tab
     # another session was driving. No match means browser_navigate opens a tab under our session key.
     candidates = [tab for tab in dict_tabs if tab.get("listItemId") == session.get("session_key")]
     tab_id = candidates[-1].get("tabId") if candidates else None
@@ -508,7 +508,7 @@ def forget_agent_identity(agent_key: str) -> dict[str, Any]:
     Run this after removing the agent (its cron job) so its tabs and session stop existing. Only the
     live session is torn down: the server owns the on-disk profile and exposes no route that deletes
     one, so the directory (one per userId under its profile dir) is left in place — remove it by hand
-    if the cookies must go too. See the README for the location and why Hermes does not touch it.
+    if the cookies must go too. See the README for the location and why Thor does not touch it.
     """
     identity = get_agent_identity(agent_key)
     user_id = identity["user_id"]

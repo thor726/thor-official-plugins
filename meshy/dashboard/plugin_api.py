@@ -1,4 +1,4 @@
-"""Meshy plugin backend: what the Desktop half needs from the machine Hermes runs on.
+"""Meshy plugin backend: what the Desktop half needs from the machine Thor runs on.
 
 Mounted at ``/api/plugins/meshy/`` once ``meshy`` is in ``plugins.enabled``. The Desktop renderer
 cannot read files or call Meshy itself, so this router does both, scoped to the requesting profile
@@ -257,7 +257,7 @@ def _data_root() -> Path:
 
 
 def _allowed_roots() -> list[Path]:
-    """Where /file may read: the plugin's output dir, the Hermes home's working dirs, the user's home.
+    """Where /file may read: the plugin's output dir, the Thor home's working dirs, the user's home.
 
     The viewer opens files the agent saved with ``save_to`` (usually inside a project), so the home
     directory is the practical root; secrets are excluded by extension, not by location.
@@ -893,8 +893,8 @@ def _bundle(stem: str, fmt: str) -> list[str]:
 def _beside_dest(folder: Path, stem: str, fmt: str, task_id: str, anchor: Path | None,
                  saved: dict[str, dict]) -> tuple[Path, bool]:
     """Where a format of ``task_id`` goes, and whether a file already there is this task's.
-    Beside a project file only Hermes' own, untouched saves are replaceable: a sibling an earlier task
-    saved is refreshed, but a file Hermes never saved, or one the user edited since (robot.stl, robot.mtl),
+    Beside a project file only Thor' own, untouched saves are replaceable: a sibling an earlier task
+    saved is refreshed, but a file Thor never saved, or one the user edited since (robot.stl, robot.mtl),
     is never overwritten, so the export takes a task-suffixed name instead. The anchor itself is the
     card's model, i.e. this task's."""
     dest = folder / _saved_name(stem, fmt)
@@ -1019,7 +1019,7 @@ def _save_format(row: dict, urls: dict[str, str], task_id: str, fmt: str, folder
         if fmt == "obj" and urls.get("mtl") and (fresh or (not (folder / f"{stem}.mtl").is_file()
                                                            and _finishable(folder, stem, fmt, task_id, beside))):
             _save_obj_material(row, urls["mtl"], folder, stem)
-            for name in _bundle(stem, fmt):  # the rewritten OBJ and its companions are Hermes' saves too
+            for name in _bundle(stem, fmt):  # the rewritten OBJ and its companions are Thor' saves too
                 _record_asset(folder / name, task_id, export=True)
     if fmt in ("glb", "gltf"):
         _record_asset(dest, task_id)
@@ -1040,7 +1040,7 @@ def _write_sidecar(sidecar: Path, task_id: str) -> None:
 
 def _finishable(folder: Path, stem: str, fmt: str, task_id: str, beside: bool) -> bool:
     """Whether an earlier save of ``task_id`` may be completed in place: always in the plugin's own folder; beside a
-    project only when the main file is that task's untouched save and every companion name is free or Hermes'."""
+    project only when the main file is that task's untouched save and every companion name is free or Thor'."""
     if not beside:
         return True
     saved = _saved_rows()
@@ -1222,7 +1222,7 @@ def active(tasks: str = ""):
     return {"configured": True, "tasks": running, "done": done, "missing": missing, "failed": failed}
 
 
-# Card buttons. Each one SENDS A CHAT MESSAGE (the agent runs the tool behind Hermes' approval card); the
+# Card buttons. Each one SENDS A CHAT MESSAGE (the agent runs the tool behind Thor' approval card); the
 # router never spends credits. Which actions a task offers follows each Meshy tool's documented input
 # ("input_task_id: a SUCCEEDED text-to-3d, image-to-3d or remesh task" ...); costs are Meshy's API prices.
 _GENERATED = ("text-to-3d-refine", "image-to-3d", "multi-image-to-3d")

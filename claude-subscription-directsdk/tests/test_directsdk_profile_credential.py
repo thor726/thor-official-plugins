@@ -149,7 +149,7 @@ def test_the_token_is_never_logged_or_printed(ambient, tmp_path, caplog, capsys)
 
 
 def _native(tmp_path, monkeypatch, **extra):
-    """A fake native that records the token it was started with, run from Hermes' own environment."""
+    """A fake native that records the token it was started with, run from Thor' own environment."""
     import directsdk
     capture = tmp_path / "tokens.jsonl"
     probe = ("open(os.environ['TOKEN_CAPTURE'], 'a').write(json.dumps(os.environ.get(%r)) + '\\n')\n" % TOKEN)
@@ -381,7 +381,7 @@ def test_refusal_names_both_owner_config_locations(profile, tmp_path):
     with _process_started_for(launch), _served_turn(served):
         with pytest.raises(directsdk_setup.ClaudeCodeLoggedOut) as raised:
             _apply({})
-    assert "the install's default profile and the profile Hermes was started for" in str(raised.value)
+    assert "the install's default profile and the profile Thor was started for" in str(raised.value)
 
 
 def test_the_profile_the_process_was_started_for_can_isolate(profile, tmp_path, monkeypatch):

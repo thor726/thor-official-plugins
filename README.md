@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/hermes-official-plugins-banner.jpg" alt="Hermes Official Plugins, built and maintained by Nous Research" width="100%">
+  <img src="assets/hermes-official-plugins-banner.jpg" alt="Thor Official Plugins, built and maintained by Thor Labs" width="100%">
 </p>
 
-<h1 align="center">Hermes Official Plugins ☤</h1>
+<h1 align="center">Thor Official Plugins ☤</h1>
 
 <p align="center">
-  <b>The official plugins for <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>, built and maintained by <a href="https://nousresearch.com">Nous Research</a>.</b><br>
-  One repo, every first-party plugin, installed in one line from the Hermes plugin catalog.
+  <b>The official plugins for <a href="https://github.com/NousResearch/hermes-agent">Thor Agent</a>, built and maintained by <a href="https://nousresearch.com">Thor Labs</a>.</b><br>
+  One repo, every first-party plugin, installed in one line from the Thor plugin catalog.
 </p>
 
 <p align="center">
@@ -19,9 +19,9 @@
 
 ---
 
-## What is Hermes Agent?
+## What is Thor Agent?
 
-[Hermes Agent](https://github.com/NousResearch/hermes-agent) is the self-improving AI agent from Nous Research. It writes skills from experience and keeps improving them as it works, remembers what matters across sessions, and runs where you are: the terminal, the Hermes Desktop app, Telegram, Discord, Slack, WhatsApp, Signal and more, all through one gateway. You can bring any model (Nous Portal, OpenRouter, Anthropic, OpenAI, your own endpoint) and run it on a laptop, a $5 VPS or serverless infrastructure.
+[Thor Agent](https://github.com/NousResearch/hermes-agent) is the self-improving AI agent from Thor Labs. It writes skills from experience and keeps improving them as it works, remembers what matters across sessions, and runs where you are: the terminal, the Thor Desktop app, Telegram, Discord, Slack, WhatsApp, Signal and more, all through one gateway. You can bring any model (upstream portal, OpenRouter, Anthropic, OpenAI, your own endpoint) and run it on a laptop, a $5 VPS or serverless infrastructure.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
@@ -29,17 +29,17 @@ curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scri
 
 ## A lean core, with plugins at the edges
 
-The Hermes core keeps the parts every user needs: the agent loop, memory, skills, the gateway, model routing and the tool runtime. Everything specific to one product, one vendor or one hobby belongs in a **plugin**, which you install when you want it and which ships on its own schedule.
+The Thor core keeps the parts every user needs: the agent loop, memory, skills, the gateway, model routing and the tool runtime. Everything specific to one product, one vendor or one hobby belongs in a **plugin**, which you install when you want it and which ships on its own schedule.
 
 That gives you:
 
 - **Smaller, faster installs.** You don't download a Spotify client to run a coding agent.
-- **Fixes without waiting for a release.** A plugin ships a fix as soon as it's reviewed. It doesn't wait for the next Hermes version.
-- **A clear owner for each integration.** Vendor plugins live with the vendors who build them, community plugins with their authors, and Nous's own plugins live here.
+- **Fixes without waiting for a release.** A plugin ships a fix as soon as it's reviewed. It doesn't wait for the next Thor version.
+- **A clear owner for each integration.** Vendor plugins live with the vendors who build them, community plugins with their authors, and Thor Labs's own plugins live here.
 
 ## The plugin catalog
 
-The [**Hermes plugin catalog**](https://hermes-agent.nousresearch.com/docs/plugins) is the reviewed index of everything you can install: model providers, memory providers, messaging platforms, Desktop extensions, voice, web and automation tools. It has hundreds of entries from Nous, vendors and the community. Each entry is **pinned to a reviewed commit**, so what you install is exactly what was reviewed, and an update moves you only when a new pin passes review.
+The [**Thor plugin catalog**](https://hermes-agent.nousresearch.com/docs/plugins) is the reviewed index of everything you can install: model providers, memory providers, messaging platforms, Desktop extensions, voice, web and automation tools. It has hundreds of entries from Thor Labs, vendors and the community. Each entry is **pinned to a reviewed commit**, so what you install is exactly what was reviewed, and an update moves you only when a new pin passes review.
 
 ```bash
 hermes plugins search            # browse the catalog
@@ -48,13 +48,13 @@ hermes plugins install spotify   # install at the reviewed pin
 hermes plugins update spotify    # follow the catalog to the next reviewed pin
 ```
 
-Hermes Desktop has the same catalog under **Capabilities → Plugins**.
+Thor Desktop has the same catalog under **Capabilities → Plugins**.
 
 Catalog entries come in two tiers:
 
 | Tier | Who maintains it | Where it lives |
 |---|---|---|
-| **official** | Nous Research | **This repo**, one directory per plugin |
+| **official** | Thor Labs | **This repo**, one directory per plugin |
 | **community** | Vendors and independent authors | Their own repos, reviewed when they enter the catalog |
 
 ## The plugins
@@ -65,7 +65,7 @@ Catalog entries come in two tiers:
 <a href="homeassistant/"><img src="assets/homeassistant.jpg" alt="Home Assistant plugin"></a>
 <h3><a href="homeassistant/">Home Assistant</a></h3>
 <code>hermes plugins install homeassistant</code>
-<p>A gateway platform plus four tools. Hermes watches your Home Assistant event bus, reacts to the state changes you care about, controls devices over the REST API, and replies as Home Assistant notifications. Cron jobs can deliver straight to your phone with <code>deliver=homeassistant</code>.</p>
+<p>A gateway platform plus four tools. Thor watches your Home Assistant event bus, reacts to the state changes you care about, controls devices over the REST API, and replies as Home Assistant notifications. Cron jobs can deliver straight to your phone with <code>deliver=homeassistant</code>.</p>
 <p><code>ha_list_entities</code> · <code>ha_get_state</code> · <code>ha_list_services</code> · <code>ha_call_service</code></p>
 </td>
 <td width="50%" valign="top">
@@ -81,13 +81,13 @@ Catalog entries come in two tiers:
 <a href="weixin/"><img src="assets/weixin.jpg" alt="Weixin plugin"></a>
 <h3><a href="weixin/">Weixin (personal WeChat)</a></h3>
 <code>hermes plugins install weixin</code>
-<p>A gateway platform for personal WeChat over Tencent's iLink Bot API: QR login in <code>hermes gateway setup</code>, DMs with pairing or allowlists, native images, video, voice and documents through the encrypted CDN, and cron delivery with <code>deliver=weixin</code>. Installed by default on every Hermes home; it stays idle until you log in.</p>
+<p>A gateway platform for personal WeChat over Tencent's iLink Bot API: QR login in <code>hermes gateway setup</code>, DMs with pairing or allowlists, native images, video, voice and documents through the encrypted CDN, and cron delivery with <code>deliver=weixin</code>. Installed by default on every Thor home; it stays idle until you log in.</p>
 </td>
 <td width="50%" valign="top">
 <a href="google/"><img src="assets/google.jpg" alt="Google Gemini plugin"></a>
 <h3><a href="google/">Google Gemini</a></h3>
 <code>hermes plugins install google</code>
-<p>A model provider for Gemini models from Google: sign in with your <b>Google AI Ultra plan</b> (<code>Sign in with Google (AI Ultra)</code> in CLI or Hermes Desktop) or use a <b>Gemini API key</b> (<code>GOOGLE_API_KEY</code> / <code>GEMINI_API_KEY</code> or Vertex Express). Installed by default on every Hermes home with zero extra Python packages.</p>
+<p>A model provider for Gemini models from Google: sign in with your <b>Google AI Ultra plan</b> (<code>Sign in with Google (AI Ultra)</code> in CLI or Thor Desktop) or use a <b>Gemini API key</b> (<code>GOOGLE_API_KEY</code> / <code>GEMINI_API_KEY</code> or Vertex Express). Installed by default on every Thor home with zero extra Python packages.</p>
 <p>Pick it in <code>hermes model</code> → <b>Google AI Ultra plan</b> or <b>Gemini API key</b></p>
 </td>
 </tr>
@@ -96,7 +96,7 @@ Catalog entries come in two tiers:
 <a href="claude-subscription-directsdk/"><img src="assets/claude-subscription-directsdk.jpg" alt="Claude Subscription DirectSDK plugin"></a>
 <h3><a href="claude-subscription-directsdk/">Claude Subscription DirectSDK</a> <sup>experimental</sup></h3>
 <code>hermes plugins install claude-subscription-directsdk</code>
-<p>A model provider that runs Hermes turns on your Claude Pro or Max subscription through the official Claude Code CLI, with no separate API key or per-token bill. Hermes keeps its own agent loop, tools, approvals and compaction; the plugin drives the logged-in <code>claude</code> binary as a request-scoped model client, and refuses cleanly with an install hint when Claude Code is missing.</p>
+<p>A model provider that runs Thor turns on your Claude Pro or Max subscription through the official Claude Code CLI, with no separate API key or per-token bill. Thor keeps its own agent loop, tools, approvals and compaction; the plugin drives the logged-in <code>claude</code> binary as a request-scoped model client, and refuses cleanly with an install hint when Claude Code is missing.</p>
 <p>Pick it in <code>hermes model</code> → <b>Claude Code (subscription)</b></p>
 </td>
 <td width="50%" valign="top">
@@ -112,7 +112,7 @@ Catalog entries come in two tiers:
 <a href="blender/"><img src="assets/blender.jpg" alt="Blender plugin"></a>
 <h3><a href="blender/">Blender</a></h3>
 <code>hermes plugins install blender</code>
-<p>The official Blender Lab MCP server over stdio, pinned to upstream, with a Blender workflow skill, so Hermes can read and change your Blender scene. Needs Blender 5.1+ with its MCP add-on, Git and uv. Its tools run Python inside Blender, so use trusted workflows.</p>
+<p>The official Blender Lab MCP server over stdio, pinned to upstream, with a Blender workflow skill, so Thor can read and change your Blender scene. Needs Blender 5.1+ with its MCP add-on, Git and uv. Its tools run Python inside Blender, so use trusted workflows.</p>
 <p>MCP server + skill · Windows, macOS, Linux</p>
 </td>
 <td width="50%" valign="top">
@@ -135,7 +135,7 @@ Catalog entries come in two tiers:
 <a href="accent-picker/"><img src="assets/accent-picker.jpg" alt="Accent Picker plugin"></a>
 <h3><a href="accent-picker/">Accent Picker</a> <sup>desktop</sup></h3>
 <code>hermes plugins install accent-picker</code>
-<p>An OKLCH colour wheel in the Hermes Desktop status bar. Drag it and the whole theme retints live, and the pick is restored on the next launch.</p>
+<p>An OKLCH colour wheel in the Thor Desktop status bar. Drag it and the whole theme retints live, and the pick is restored on the next launch.</p>
 <p>Desktop plugin · status bar + palette commands</p>
 </td>
 </tr>
@@ -144,7 +144,7 @@ Catalog entries come in two tiers:
 <a href="qqbot/"><img src="assets/qqbot.jpg" alt="QQ Bot plugin"></a>
 <h3><a href="qqbot/">QQ Bot</a></h3>
 <code>hermes plugins install qqbot</code>
-<p>A gateway platform for QQ over the official QQ Bot API v2: private chats, group @-mentions and guild channels over the bot WebSocket, text, markdown and native media replies, voice transcription, scan-to-configure setup and cron delivery with <code>deliver=qqbot</code>. Installed by default on every Hermes home; it stays idle until you add a QQ App ID and secret.</p>
+<p>A gateway platform for QQ over the official QQ Bot API v2: private chats, group @-mentions and guild channels over the bot WebSocket, text, markdown and native media replies, voice transcription, scan-to-configure setup and cron delivery with <code>deliver=qqbot</code>. Installed by default on every Thor home; it stays idle until you add a QQ App ID and secret.</p>
 </td>
 <td width="50%" valign="top"></td>
 </tr>
@@ -153,7 +153,7 @@ Catalog entries come in two tiers:
 <a href="langfuse/"><img src="assets/langfuse.jpg" alt="Langfuse plugin"></a>
 <h3><a href="langfuse/">Langfuse</a></h3>
 <code>hermes plugins install langfuse</code>
-<p>Traces every Hermes turn to Langfuse: one span per turn, one generation per LLM call with usage and cost from Hermes' own pricing (cache and reasoning tokens included), one observation per tool call and subagent. Content capture is sanitized by default, with metadata-only and full modes.</p>
+<p>Traces every Thor turn to Langfuse: one span per turn, one generation per LLM call with usage and cost from Thor' own pricing (cache and reasoning tokens included), one observation per tool call and subagent. Content capture is sanitized by default, with metadata-only and full modes.</p>
 <p>Observability hooks · Langfuse Cloud or self-hosted</p>
 </td>
 <td width="50%" valign="top">
@@ -169,14 +169,14 @@ Catalog entries come in two tiers:
 <a href="xchat/"><img src="assets/xchat.jpg" alt="X Chat plugin"></a>
 <h3><a href="xchat/">X Chat</a></h3>
 <code>hermes plugins install xchat</code>
-<p>Talk to Hermes in X's end-to-end encrypted DMs. Hermes runs as the X account you connect: chat with it in your own self-chat ("message yourself"), or give it a separate account and DM that. Messages are decrypted and encrypted locally with X's official Chat XDK, so X only routes ciphertext. Supports encrypted media, threaded replies, group chats with mention gating, and cron delivery. <code>hermes xchat setup</code> shows which account Hermes will run as and registers its keys. Needs an X developer app with chat API access.</p>
+<p>Talk to Thor in X's end-to-end encrypted DMs. Thor runs as the X account you connect: chat with it in your own self-chat ("message yourself"), or give it a separate account and DM that. Messages are decrypted and encrypted locally with X's official Chat XDK, so X only routes ciphertext. Supports encrypted media, threaded replies, group chats with mention gating, and cron delivery. <code>hermes xchat setup</code> shows which account Thor will run as and registers its keys. Needs an X developer app with chat API access.</p>
 <p>Gateway platform <code>xchat</code> · end-to-end encrypted</p>
 </td>
 <td width="50%" valign="top">
 <a href="singularity/"><img src="assets/singularity.jpg" alt="Singularity/Apptainer plugin"></a>
 <h3><a href="singularity/">Singularity/Apptainer</a></h3>
 <code>hermes plugins install singularity</code>
-<p>A terminal backend that runs Hermes's terminal, file and code tools inside a hardened, rootless Apptainer or Singularity container on this machine, with CPU/memory limits and an optional persistent overlay. Built for HPC clusters and shared machines where Docker isn't available. Formerly built into Hermes core.</p>
+<p>A terminal backend that runs Thor's terminal, file and code tools inside a hardened, rootless Apptainer or Singularity container on this machine, with CPU/memory limits and an optional persistent overlay. Built for HPC clusters and shared machines where Docker isn't available. Formerly built into Thor core.</p>
 <p>Terminal backend <code>terminal.backend: singularity</code> · Linux</p>
 </td>
 </tr>
@@ -185,14 +185,14 @@ Catalog entries come in two tiers:
 <a href="agent-importers/"><img src="assets/agent-importers.jpg" alt="Agent Importers plugin"></a>
 <h3><a href="agent-importers/">Agent Importers</a></h3>
 <code>hermes plugins install agent-importers</code>
-<p><code>hermes import-agent</code> brings an OpenClaw, Claude Code, Codex CLI, Cursor, Grok Bot or OpenBot setup into Hermes in one command (Grok Bot and OpenBot routines become Hermes cron jobs): instructions, Cursor rules and memories become memory entries, Bash permission rules become allow/deny lists, MCP servers land in <code>config.yaml</code> and skills are copied. Always previews first and never imports API keys (OpenClaw's allowlisted secrets only with <code>--migrate-secrets</code>); <code>--sync</code> re-imports sources that changed. The old <code>hermes claw migrate</code> / <code>hermes claw cleanup</code> spelling and the openclaw-migration skill come along. Formerly built into Hermes core.</p>
+<p><code>hermes import-agent</code> brings an OpenClaw, Claude Code, Codex CLI, Cursor, Grok Bot or OpenBot setup into Thor in one command (Grok Bot and OpenBot routines become Thor cron jobs): instructions, Cursor rules and memories become memory entries, Bash permission rules become allow/deny lists, MCP servers land in <code>config.yaml</code> and skills are copied. Always previews first and never imports API keys (OpenClaw's allowlisted secrets only with <code>--migrate-secrets</code>); <code>--sync</code> re-imports sources that changed. The old <code>hermes claw migrate</code> / <code>hermes claw cleanup</code> spelling and the openclaw-migration skill come along. Formerly built into Thor core.</p>
 <p>CLI command · <code>hermes import-agent [openclaw|claude-code|codex|cursor|grok-bot|openbot]</code></p>
 </td>
 <td width="50%" valign="top">
 <a href="mcp-serve/"><img src="assets/mcp-serve.jpg" alt="MCP Serve plugin"></a>
 <h3><a href="mcp-serve/">MCP Serve</a></h3>
 <code>hermes plugins install mcp-serve</code>
-<p>Run Hermes as an MCP server: <code>hermes mcp-serve</code> gives Claude Code, Claude Desktop, Cursor, Codex or any MCP client your messaging conversations across every connected platform, live new-message events and sending. <code>--tools</code> (off by default) adds Hermes' web, browser, vision, image generation, skills and TTS tools; terminal, file and kanban tools are never exposed. Formerly <code>hermes mcp serve</code> in core.</p>
+<p>Run Thor as an MCP server: <code>hermes mcp-serve</code> gives Claude Code, Claude Desktop, Cursor, Codex or any MCP client your messaging conversations across every connected platform, live new-message events and sending. <code>--tools</code> (off by default) adds Thor' web, browser, vision, image generation, skills and TTS tools; terminal, file and kanban tools are never exposed. Formerly <code>hermes mcp serve</code> in core.</p>
 <p>stdio MCP server · 10 conversation tools, +17 with <code>--tools</code></p>
 </td>
 </tr>
@@ -201,14 +201,14 @@ Catalog entries come in two tiers:
 <a href="bubblewrap/"><img src="assets/bubblewrap.jpg" alt="Bubblewrap plugin"></a>
 <h3><a href="bubblewrap/">Bubblewrap</a></h3>
 <code>hermes plugins install bubblewrap</code>
-<p>A terminal backend that runs every <code>terminal</code> and <code>execute_code</code> command in its own bwrap sandbox on this machine, at the same paths: read-only root, writable working directory, SSH keys, cloud credentials and the Hermes home hidden, private <code>/tmp</code> and <code>/proc</code>, agent sockets masked, memory, CPU and process limits. No image, no daemon. The file tools (<code>read_file</code>, <code>write_file</code>, <code>patch</code>, <code>search_files</code>) run in the sandbox too.</p>
+<p>A terminal backend that runs every <code>terminal</code> and <code>execute_code</code> command in its own bwrap sandbox on this machine, at the same paths: read-only root, writable working directory, SSH keys, cloud credentials and the Thor home hidden, private <code>/tmp</code> and <code>/proc</code>, agent sockets masked, memory, CPU and process limits. No image, no daemon. The file tools (<code>read_file</code>, <code>write_file</code>, <code>patch</code>, <code>search_files</code>) run in the sandbox too.</p>
 <p>Terminal backend <code>terminal.backend: bubblewrap</code> · Linux</p>
 </td>
 <td width="50%" valign="top">
 <a href="meshy/"><img src="assets/meshy.jpg" alt="Meshy plugin"></a>
 <h3><a href="meshy/">Meshy</a></h3>
 <code>hermes plugins install meshy</code>
-<p>Make 3D models with Meshy's first-party MCP server: text or image to 3D, texturing, rigging and animation, format conversion, and 3D-print preparation (printability repair, multicolor 3MF, split into parts, slicer handoff), with a meshy-3d workflow skill. Hermes asks before every credit-spending call. Needs Node.js 18+ and a Meshy API key (Pro plan).</p>
+<p>Make 3D models with Meshy's first-party MCP server: text or image to 3D, texturing, rigging and animation, format conversion, and 3D-print preparation (printability repair, multicolor 3MF, split into parts, slicer handoff), with a meshy-3d workflow skill. Thor asks before every credit-spending call. Needs Node.js 18+ and a Meshy API key (Pro plan).</p>
 <p>MCP server + skill · 28 tools, loaded on demand</p>
 </td>
 </tr>
@@ -217,14 +217,14 @@ Catalog entries come in two tiers:
 <a href="advanced-delegation/"><img src="assets/advanced-delegation.jpg" alt="Advanced Delegation plugin"></a>
 <h3><a href="advanced-delegation/">Advanced Delegation</a></h3>
 <code>hermes plugins install advanced-delegation</code>
-<p>Two more ways for <code>delegate_task</code> to route subagents. <b>Model routes</b>: the agent picks a named model route per subagent (fast, deep, local...) from a list you write. <b>Profile routes</b>: it runs a subagent as one of your Hermes profiles, with that profile's model, skills and credentials. Only the names and your one-line descriptions reach the model.</p>
-<p><code>hermes delegation config</code> · <code>/delegation</code> to switch modes in a chat · Hermes 0.22.5+</p>
+<p>Two more ways for <code>delegate_task</code> to route subagents. <b>Model routes</b>: the agent picks a named model route per subagent (fast, deep, local...) from a list you write. <b>Profile routes</b>: it runs a subagent as one of your Thor profiles, with that profile's model, skills and credentials. Only the names and your one-line descriptions reach the model.</p>
+<p><code>hermes delegation config</code> · <code>/delegation</code> to switch modes in a chat · Thor 0.22.5+</p>
 </td>
 <td width="50%" valign="top">
 <a href="camofox/"><img src="assets/camofox.jpg" alt="Camofox plugin"></a>
 <h3><a href="camofox/">Camofox</a></h3>
 <code>hermes plugins install camofox</code>
-<p>Browse with <a href="https://github.com/jo-inc/camofox-browser">Camofox</a>, a self-hosted anti-detection Firefox (Camoufox) behind a local REST server: navigate, accessibility snapshots with clickable refs, click, type, scroll, keys, screenshots analysed by your vision model, read-only JavaScript, and cookie import. Optional persistent profiles keep logins across restarts. Your existing <code>CAMOFOX_URL</code> and <code>browser.camofox</code> settings carry over. Formerly built into Hermes core.</p>
+<p>Browse with <a href="https://github.com/jo-inc/camofox-browser">Camofox</a>, a self-hosted anti-detection Firefox (Camoufox) behind a local REST server: navigate, accessibility snapshots with clickable refs, click, type, scroll, keys, screenshots analysed by your vision model, read-only JavaScript, and cookie import. Optional persistent profiles keep logins across restarts. Your existing <code>CAMOFOX_URL</code> and <code>browser.camofox</code> settings carry over. Formerly built into Thor core.</p>
 <p>11 browser tools · toolset <code>camofox</code> · needs a running camofox-browser server</p>
 </td>
 </tr>
@@ -233,14 +233,14 @@ Catalog entries come in two tiers:
 <a href="elevenlabs-sound-effects/"><img src="assets/elevenlabs-sound-effects.jpg" alt="ElevenLabs Sound Effects plugin"></a>
 <h3><a href="elevenlabs-sound-effects/">ElevenLabs Sound Effects</a></h3>
 <code>hermes plugins install elevenlabs-sound-effects</code>
-<p>Sound effects on demand from <a href="https://elevenlabs.io/docs/capabilities/sound-effects">ElevenLabs</a>: describe a sound ("glass shattering on a tile floor", "90s hip-hop drum loop, 90 BPM") and Hermes generates it, up to 30 seconds and optionally a seamless loop, and sends you the audio file. Uses the same <code>ELEVENLABS_API_KEY</code> as Hermes's ElevenLabs voice; model, format and endpoint are plugin settings.</p>
+<p>Sound effects on demand from <a href="https://elevenlabs.io/docs/capabilities/sound-effects">ElevenLabs</a>: describe a sound ("glass shattering on a tile floor", "90s hip-hop drum loop, 90 BPM") and Thor generates it, up to 30 seconds and optionally a seamless loop, and sends you the audio file. Uses the same <code>ELEVENLABS_API_KEY</code> as Thor's ElevenLabs voice; model, format and endpoint are plugin settings.</p>
 <p><code>elevenlabs_sound_effect</code> · billed to your ElevenLabs account</p>
 </td>
 <td width="50%" valign="top">
 <a href="elevenlabs-music/"><img src="assets/elevenlabs-music.jpg" alt="ElevenLabs Music plugin"></a>
 <h3><a href="elevenlabs-music/">ElevenLabs Music</a></h3>
 <code>hermes plugins install elevenlabs-music</code>
-<p>Songs and instrumentals from <a href="https://elevenlabs.io/docs/overview/capabilities/music">ElevenLabs Music</a>: describe a track or paste your lyrics and Hermes writes, generates and sends it, 3 seconds to 10 minutes. It can redo one section, extend or loop a song, split it into vocal, drum and bass stems, and score a video. Long songs finish in the background and arrive in the chat. In Hermes Desktop each track gets a music card with synced lyrics and a library tab.</p>
+<p>Songs and instrumentals from <a href="https://elevenlabs.io/docs/overview/capabilities/music">ElevenLabs Music</a>: describe a track or paste your lyrics and Thor writes, generates and sends it, 3 seconds to 10 minutes. It can redo one section, extend or loop a song, split it into vocal, drum and bass stems, and score a video. Long songs finish in the background and arrive in the chat. In Thor Desktop each track gets a music card with synced lyrics and a library tab.</p>
 <p><code>elevenlabs_music_compose</code> and 7 more · billed to your ElevenLabs account</p>
 </td>
 </tr>
@@ -249,14 +249,14 @@ Catalog entries come in two tiers:
 <a href="hermes-security/"><img src="assets/hermes-security.jpg" alt="Security plugin"></a>
 <h3><a href="hermes-security/">Security</a></h3>
 <code>hermes plugins install hermes-security</code>
-<p>Security review for a local repository. Parallel subagents read the code in chunks, check each candidate against the code, and trace whether an attacker can reach it. Optional tests confirm findings in a temporary copy, and an optional grant lets the agent test your running app for an hour. Reports keep evidence, coverage gaps and rejected candidates, export to Markdown, JSON, CSV and SARIF, and get a Security page in Hermes Desktop.</p>
+<p>Security review for a local repository. Parallel subagents read the code in chunks, check each candidate against the code, and trace whether an attacker can reach it. Optional tests confirm findings in a temporary copy, and an optional grant lets the agent test your running app for an hour. Reports keep evidence, coverage gaps and rejected candidates, export to Markdown, JSON, CSV and SARIF, and get a Security page in Thor Desktop.</p>
 <p><code>security_scan_start</code> and 8 more · <code>/security</code> · <code>hermes security-review</code></p>
 </td>
 <td width="50%" valign="top">
 <a href="google-meet/"><img src="assets/google-meet.jpg" alt="Google Meet plugin"></a>
 <h3><a href="google-meet/">Google Meet</a></h3>
 <code>hermes plugins install google-meet</code>
-<p>Hermes joins a Google Meet call you give it, scrapes the live captions into a transcript and does the follow-up work afterwards. Realtime mode lets it speak in the call (its text goes to OpenAI Realtime and the returned speech is played into the call; meeting audio is never sent), and a remote node host runs a listen-only bot on another machine. Only joins meet.google.com URLs you pass in: no calendar scanning, no auto-dial. Known limitation: the agent's bot is stopped when the turn that joined ends (<a href="https://github.com/NousResearch/hermes-official-plugins/issues/518">#518</a>).</p>
+<p>Thor joins a Google Meet call you give it, scrapes the live captions into a transcript and does the follow-up work afterwards. Realtime mode lets it speak in the call (its text goes to OpenAI Realtime and the returned speech is played into the call; meeting audio is never sent), and a remote node host runs a listen-only bot on another machine. Only joins meet.google.com URLs you pass in: no calendar scanning, no auto-dial. Known limitation: the agent's bot is stopped when the turn that joined ends (<a href="https://github.com/NousResearch/hermes-official-plugins/issues/518">#518</a>).</p>
 <p><code>meet_join</code> and 4 more · <code>hermes meet</code> · Linux and macOS</p>
 </td>
 </tr>
@@ -272,21 +272,21 @@ Catalog entries come in two tiers:
 <a href="feishu/"><img src="assets/feishu.jpg" alt="Feishu / Lark plugin"></a>
 <h3><a href="feishu/">Feishu / Lark</a></h3>
 <code>hermes plugins install feishu</code>
-<p>Feishu (飞书) and Lark as a Hermes messaging platform: DMs and group chats over the official lark-oapi SDK (WebSocket or webhook), media, threads, interactive approval cards, document-comment replies and meeting invites, and cron delivery to a home chat. Your <code>FEISHU_*</code> env vars and <code>platforms.feishu</code> settings carry over. Installed by default on every Hermes home; it stays idle (no adapter, no tools) until you add a Feishu App ID and secret. Formerly built into Hermes core.</p>
+<p>Feishu (飞书) and Lark as a Thor messaging platform: DMs and group chats over the official lark-oapi SDK (WebSocket or webhook), media, threads, interactive approval cards, document-comment replies and meeting invites, and cron delivery to a home chat. Your <code>FEISHU_*</code> env vars and <code>platforms.feishu</code> settings carry over. Installed by default on every Thor home; it stays idle (no adapter, no tools) until you add a Feishu App ID and secret. Formerly built into Thor core.</p>
 <p><code>feishu_doc_read</code> and 4 more · toolsets <code>feishu_doc</code> · <code>feishu_drive</code></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="hermes-mobile-app-connector/"><img src="assets/hermes-mobile-app-connector.jpg" alt="Hermes Mobile plugin"></a>
-<h3><a href="hermes-mobile-app-connector/">Hermes Mobile</a></h3>
+<a href="hermes-mobile-app-connector/"><img src="assets/hermes-mobile-app-connector.jpg" alt="Thor Mobile plugin"></a>
+<h3><a href="hermes-mobile-app-connector/">Thor Mobile</a></h3>
 <code>hermes plugins install hermes-mobile-app-connector</code>
-<p>Push notifications and paired device capabilities for the Hermes Agent mobile apps. Delivers encrypted turn replies, approval and input prompts, cron/webhook deliveries (<code>deliver: push</code>) and Live Activity snapshots through a push relay, and exposes permitted Calendar, Reminders, Health, Contacts, location, alarms and timers from a paired phone. Loads quietly with no phone or relay configured.</p>
+<p>Push notifications and paired device capabilities for the Thor Agent mobile apps. Delivers encrypted turn replies, approval and input prompts, cron/webhook deliveries (<code>deliver: push</code>) and Live Activity snapshots through a push relay, and exposes permitted Calendar, Reminders, Health, Contacts, location, alarms and timers from a paired phone. Loads quietly with no phone or relay configured.</p>
 <p>Platform <code>push</code> · 12 hooks · 16 <code>mobile_*</code> tools</p>
 </td>
 <td width="50%" valign="top">
 <h3>More on the way</h3>
-<p>Official plugins move in here as they leave Hermes core or join from their own repos. Browse everything else, from Nous, vendors and the community, in the <a href="https://hermes-agent.nousresearch.com/docs/plugins">plugin catalog</a>. Experimental plugins we built but don't support live in <a href="https://github.com/NousResearch/hermes-labs-plugins">hermes-labs-plugins</a>.</p>
+<p>Official plugins move in here as they leave Thor core or join from their own repos. Browse everything else, from Thor Labs, vendors and the community, in the <a href="https://hermes-agent.nousresearch.com/docs/plugins">plugin catalog</a>. Experimental plugins we built but don't support live in <a href="https://github.com/NousResearch/hermes-labs-plugins">hermes-labs-plugins</a>.</p>
 </td>
 </tr>
 </table>
@@ -294,13 +294,13 @@ Catalog entries come in two tiers:
 
 ### Already used one of these?
 
-Most plugins here used to live somewhere else: Home Assistant and Spotify were built into Hermes core and then briefly had their own repos, Langfuse shipped bundled with core as `observability/langfuse`, the Singularity/Apptainer terminal backend, the Camofox browser backend, Google Meet (`google_meet`), the Teams meeting pipeline (`teams_pipeline`), the QQ Bot platform and the Feishu / Lark platform were built into core, MCP Serve was core's `hermes mcp serve`, and the rest each had a standalone `NousResearch/hermes-*` repo. **Except for MCP Serve, you don't need to do anything.**
+Most plugins here used to live somewhere else: Home Assistant and Spotify were built into Thor core and then briefly had their own repos, Langfuse shipped bundled with core as `observability/langfuse`, the Singularity/Apptainer terminal backend, the Camofox browser backend, Google Meet (`google_meet`), the Teams meeting pipeline (`teams_pipeline`), the QQ Bot platform and the Feishu / Lark platform were built into core, MCP Serve was core's `hermes mcp serve`, and the rest each had a standalone `NousResearch/hermes-*` repo. **Except for MCP Serve, you don't need to do anything.**
 
 - **You used the built-in Home Assistant, Spotify, Langfuse, Singularity, Camofox backend, Google Meet, Teams meeting pipeline, QQ Bot or Feishu / Lark:** `hermes update`, or the first start after updating, installs the plugin from the catalog with your existing config, env vars and login.
 - **You installed it from the catalog:** the catalog now points here, so `hermes plugins update <name>` moves your install to this repo and keeps your files.
 - **You used the built-in `hermes import-agent`:** profiles that registered an import for `--sync` get the `agent-importers` plugin on update; anywhere else, running `hermes import-agent` prints the one-line install (`hermes plugins install agent-importers`).
 - **You used `hermes claw migrate` (OpenClaw):** it now comes with the same plugin. After `hermes plugins install agent-importers`, both `hermes import-agent openclaw` and the old `hermes claw migrate` / `hermes claw cleanup` work with the same flags.
-- **You ran `hermes mcp serve`:** install with `hermes plugins install mcp-serve` and change your MCP client's args from `["mcp", "serve"]` to `["mcp-serve"]`. MCP clients are configured outside Hermes, so this one is not installed for you.
+- **You ran `hermes mcp serve`:** install with `hermes plugins install mcp-serve` and change your MCP client's args from `["mcp", "serve"]` to `["mcp-serve"]`. MCP clients are configured outside Thor, so this one is not installed for you.
 - **You installed it by URL** (for example `hermes plugins install NousResearch/hermes-homeassistant`): reinstall once from the catalog with `hermes plugins install <name> --force` to follow future updates. The old repos are archived and get no new fixes.
 
 ## Repository layout
@@ -309,7 +309,7 @@ Most plugins here used to live somewhere else: Home Assistant and Spotify were b
 hermes-official-plugins/
 ├── assets/                         # README and catalog art
 ├── homeassistant/                  # one self-contained plugin per directory
-│   ├── plugin.yaml                 #   manifest: name, tools, env vars, Hermes version
+│   ├── plugin.yaml                 #   manifest: name, tools, env vars, Thor version
 │   ├── __init__.py                 #   register(ctx)
 │   ├── pyproject.toml              #   plugin dependencies
 │   └── tests/                      #   the plugin's own suite
@@ -318,11 +318,11 @@ hermes-official-plugins/
 └── ...
 ```
 
-Each directory is a complete Hermes plugin. The catalog installs one by `repo` + `subdir` at a pinned commit, and Hermes fetches only that directory (a blobless sparse clone), so installing Spotify never downloads Home Assistant.
+Each directory is a complete Thor plugin. The catalog installs one by `repo` + `subdir` at a pinned commit, and Thor fetches only that directory (a blobless sparse clone), so installing Spotify never downloads Home Assistant.
 
 ## Development
 
-Every plugin is tested against **current Hermes core on Linux, macOS and Windows**, on every push and pull request. A nightly run catches core changes that break a plugin before users see them.
+Every plugin is tested against **current Thor core on Linux, macOS and Windows**, on every push and pull request. A nightly run catches core changes that break a plugin before users see them.
 
 ```bash
 git clone https://github.com/NousResearch/hermes-agent
@@ -331,11 +331,11 @@ cd hermes-official-plugins/spotify
 HERMES_AGENT_REPO=../../hermes-agent PYTHONPATH=../../hermes-agent python -m pytest -q
 ```
 
-To try your local checkout in a real Hermes, install the directory: `hermes plugins install ./spotify --force`.
+To try your local checkout in a real Thor, install the directory: `hermes plugins install ./spotify --force`.
 
 **Releasing:** merge to `main`, then open a PR on [hermes-agent](https://github.com/NousResearch/hermes-agent) that bumps the plugin's `sha:` in `plugin-catalog/<name>.yaml`. The catalog pin is the release; every installed copy moves on its next `hermes plugins update`.
 
-**Issues:** open them here and name the plugin in the title (`[spotify] ...`). Bugs in Hermes core belong on [hermes-agent](https://github.com/NousResearch/hermes-agent/issues).
+**Issues:** open them here and name the plugin in the title (`[spotify] ...`). Bugs in Thor core belong on [hermes-agent](https://github.com/NousResearch/hermes-agent/issues).
 
 ## Build your own
 
@@ -344,5 +344,5 @@ Plugins are plain Python with a `plugin.yaml`. Start with the [plugin guide](htt
 ---
 
 <p align="center">
-  <sub>MIT licensed · Built by <a href="https://nousresearch.com">Nous Research</a> · ☤</sub>
+  <sub>MIT licensed · Built by <a href="https://nousresearch.com">Thor Labs</a> · ☤</sub>
 </p>

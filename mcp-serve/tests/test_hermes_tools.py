@@ -1,5 +1,5 @@
-"""``--tools``: the Hermes tool surface on the MCP wire, gated off by default and limited to the
-curated allowlist (never terminal/file/kanban), dispatched through Hermes' real tool registry."""
+"""``--tools``: the Thor tool surface on the MCP wire, gated off by default and limited to the
+curated allowlist (never terminal/file/kanban), dispatched through Thor' real tool registry."""
 
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ def test_tools_mode_adds_only_allowlisted_available_tools(real_tools):
     assert set(listed) == _BRIDGE_TOOLS | {"web_search", "skills_list", "web_extract", "vision_analyze",
                                            "text_to_speech"}
     assert "terminal" not in listed and "kanban_create" not in listed
-    schema = listed["web_search"].input_schema  # Hermes' own schema, descriptions included
+    schema = listed["web_search"].input_schema  # Thor' own schema, descriptions included
     assert schema["required"] == ["query"] and schema["properties"]["query"]["description"] == "what to look for"
     assert "output_path" not in listed["text_to_speech"].input_schema["properties"]
 
@@ -61,7 +61,7 @@ def test_tools_mode_dispatches_through_handle_function_call(real_tools):
 
 
 def test_tools_only_mode_serves_the_face_without_the_bridge(real_tools):
-    """--tools-only: the curated Hermes tools, none of the ten messaging/approval bridge tools."""
+    """--tools-only: the curated Thor tools, none of the ten messaging/approval bridge tools."""
     server = bridge.create_mcp_server(tools_only=True)
     listed = _listed(server)
     with_bridge = _listed(bridge.create_mcp_server(event_bridge=bridge.EventBridge(), include_tools=True))

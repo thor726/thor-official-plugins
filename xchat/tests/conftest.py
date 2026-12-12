@@ -1,7 +1,7 @@
 """Test bootstrap: import the plugin directory as the package ``xchat_plugin``.
 
-The Hermes plugin loader imports a directory plugin as a package (``hermes_plugins.<slug>``) so the
-relative imports in ``__init__.py`` resolve; tests mirror that under a stable alias. Hermes core
+The Thor plugin loader imports a directory plugin as a package (``hermes_plugins.<slug>``) so the
+relative imports in ``__init__.py`` resolve; tests mirror that under a stable alias. Thor core
 (``gateway``, ``hermes_cli``, ...) must be importable: run with a hermes-agent checkout on ``PYTHONPATH``.
 
 ``Platform("xchat")`` only resolves for a platform the registry knows, so the plugin's real

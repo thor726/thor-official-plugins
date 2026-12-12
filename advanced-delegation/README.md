@@ -1,15 +1,15 @@
-# Advanced Delegation for Hermes Agent
+# Advanced Delegation for Thor Agent
 
-> Part of the [Hermes Official Plugins](../README.md), Nous Research's official plugins for Hermes Agent.
+> Part of the [Thor Official Plugins](../README.md), Thor Labs's official plugins for Thor Agent.
 
-Official [Hermes Agent](https://github.com/NousResearch/hermes-agent) plugin that adds two
+Official [Thor Agent](https://github.com/NousResearch/hermes-agent) plugin that adds two
 **delegation modes** to `delegate_task`, next to the built-in default:
 
 | Mode | `delegation.backend` | What the agent gets |
 |---|---|---|
-| **Default** (built into Hermes) | `default` | Every subagent runs on `delegation.model` / `delegation.provider`, else the parent's model. |
+| **Default** (built into Thor) | `default` | Every subagent runs on `delegation.model` / `delegation.provider`, else the parent's model. |
 | **Model routes** | `model_map` | A per-task `option` choice: a named model route from a list you define (e.g. `fast`, `deep`, `local`). |
-| **Profile routes** | `profile_routes` | A per-task `profile` choice: the subagent runs as one of your Hermes profiles, with that profile's own model, credentials, skills and `SOUL.md`. |
+| **Profile routes** | `profile_routes` | A per-task `profile` choice: the subagent runs as one of your Thor profiles, with that profile's own model, credentials, skills and `SOUL.md`. |
 
 One mode is active at a time: you pick Default, Model routes or Profile routes, never two at once.
 Model routes and Profile routes stay separate backends with their own config blocks, so switching
@@ -19,21 +19,21 @@ Only the names and the one-line descriptions you write reach the model. The raw 
 id, endpoint and key never become tool parameters, so the agent cannot invent a route.
 
 > [!IMPORTANT]
-> Needs Hermes 0.22.5 or newer, the first release with pluggable delegation providers
+> Needs Thor 0.22.5 or newer, the first release with pluggable delegation providers
 > (`ctx.register_delegation_provider`). The plugin's manifest declares `requires_hermes: ">=0.22.5"`,
-> so Hermes 0.22.0 to 0.22.4 refuses to install or enable it (`requires hermes >=0.22.5, running
+> so Thor 0.22.0 to 0.22.4 refuses to install or enable it (`requires hermes >=0.22.5, running
 > <version>`) and skips a copy that is already installed. Cores older than 0.22.0 ignore that field;
 > there the plugin loads but does nothing (it logs one warning).
 
 ## How it works
 
-The plugin registers two *delegation providers*. Hermes core keeps the whole subagent lifecycle
+The plugin registers two *delegation providers*. Thor core keeps the whole subagent lifecycle
 (spawning, isolation, depth and concurrency limits, background runs, results); a provider only
 answers "which route does this task take".
 
 - **Schema.** `delegate_task`'s task items gain one property, `option` (model routes) or `profile`
   (profile routes): an `enum` of your names in config order, whose description lists
-  `name: description` for each. Hermes refuses any other value before a subagent starts. With
+  `name: description` for each. Thor refuses any other value before a subagent starts. With
   nothing configured there is no parameter at all.
 - **A task that picks a route** runs on it. A model route resolves exactly like the
   `delegation.*` keys: `provider` uses the credentials you already configured for that provider;
@@ -50,8 +50,8 @@ cache of a running conversation is never disturbed).
 
 ## Install
 
-From the [Hermes plugin catalog](https://hermes-agent.nousresearch.com/docs/plugins) (pinned to a
-reviewed commit; needs Hermes 0.22.5 or newer):
+From the [Thor plugin catalog](https://hermes-agent.nousresearch.com/docs/plugins) (pinned to a
+reviewed commit; needs Thor 0.22.5 or newer):
 
 ```bash
 hermes plugins install advanced-delegation
@@ -90,7 +90,7 @@ hermes delegation config --show   # print the current mode and routes (no termin
    active Profile routes mode goes back to Default).
 4. **Default** switches back; `delegation.model` / `delegation.provider` apply again.
 
-Everything is written to the profile's `config.yaml` with Hermes's own config writer (comments and
+Everything is written to the profile's `config.yaml` with Thor's own config writer (comments and
 other settings are kept). Changes apply to new sessions.
 
 ## Named model-route presets
@@ -130,7 +130,7 @@ manage the server-side library. **Apply to current chat** is a separate, confirm
 available for a running chat on the same profile and connection. It uses the same `/delegation preset
 NAME --now` command as the CLI/chat surface; draft or unrelated chats cannot be retargeted.
 
-The Desktop selector and strict next-session isolation require the companion Hermes core update.
+The Desktop selector and strict next-session isolation require the companion Thor core update.
 Older cores keep the previous tool schema but can read newly saved models for existing route names;
 start a new session after switching on those versions. With the core update, existing chats retain
 their route snapshots unless `--now` is requested.
@@ -166,9 +166,9 @@ mid-chat makes the next request re-read the whole conversation at full price. Un
 that chat that still picks a route or profile of the previous mode is refused with a message naming
 `--now` and `/new`, never run on the wrong route.
 
-`--now` is the opt-in for when you want it in this chat anyway: Hermes saves the mode and rebuilds
+`--now` is the opt-in for when you want it in this chat anyway: Thor saves the mode and rebuilds
 this chat's tools at your next message, so the agent's choices follow the new mode right away (one
-prompt-cache break). It needs a Hermes that can rebuild a running chat's tools; on an older one the
+prompt-cache break). It needs a Thor that can rebuild a running chat's tools; on an older one the
 mode is saved for the next session and the reply says so.
 
 Bare `/delegation` opens a picker with the modes that have something set up, using the surface's own
@@ -179,7 +179,7 @@ numbered text listing and both commands instead. Mode words: `default`, `model_m
 `2`), `profile_routes` (or `profiles`, `3`). A mode with nothing set up is refused with a pointer to
 `hermes delegation config`.
 
-When the configured delegation backend cannot run (for example the plugin was disabled), Hermes
+When the configured delegation backend cannot run (for example the plugin was disabled), Thor
 refuses the subagent with an error naming `/delegation`: the listing flags the broken backend, and
 switching to another mode is the fix.
 
@@ -224,18 +224,18 @@ credentials stay in `.env` / `auth.json`, while an `api_key` here is stored in `
 text. Malformed routes and repeated names are skipped with a warning in `hermes logs`.
 
 `daybreak: true` runs the route with OpenAI's Daybreak trusted-access program
-(`access_programs.cyber: daybreak_blue`), the request field Hermes sends when the Daybreak switch is
+(`access_programs.cyber: daybreak_blue`), the request field Thor sends when the Daybreak switch is
 on. Name the real base model (`gpt-6-sol`, `gpt-6-luna`, ...), not a `*-daybreak-*` alias, so the same
 model can back a plain route (`sol`) and a Daybreak route (`daybreak`). The route's own `daybreak`
-is its opt-in; `agent.daybreak` (the main chat's switch) does not affect it. Hermes's Daybreak rules
+is its opt-in; `agent.daybreak` (the main chat's switch) does not affect it. Thor's Daybreak rules
 still apply to every spawn: the route must be `provider: openai-codex`, your account's Codex catalog
 must list Daybreak for that model, and the delegating chat must be your own CLI, TUI or Desktop chat
 (not a messaging platform, cron, a hosted room, an A2A peer or another person's session). Chats the
-gateway hosts for Desktop, the Webapp or the TUI qualify on a Hermes core that reports them as the
+gateway hosts for Desktop, the Webapp or the TUI qualify on a Thor core that reports them as the
 owner's; on older cores only chats that run outside the gateway do. A spawn that breaks a rule is refused
 with a tool error, never run without the program. `hermes delegation config` offers the Daybreak
 switch only for models your catalog lists it for, and so does the Desktop route editor (Settings →
-Model → Subagents) on a Hermes whose editor knows the key this plugin declares. On an older Hermes,
+Model → Subagents) on a Thor whose editor knows the key this plugin declares. On an older Thor,
 saving routes from the Desktop editor drops `daybreak`; set it with `hermes delegation config` or
 YAML there and edit those routes outside Desktop.
 

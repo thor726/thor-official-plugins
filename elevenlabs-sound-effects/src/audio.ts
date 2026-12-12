@@ -1,5 +1,5 @@
 // Audio decode, waveform peaks and gapless playback (Web Audio), plus the host doors the card and the
-// library share: where the Hermes backend runs, sending a follow-up to the right chat, saving a download.
+// library share: where the Thor backend runs, sending a follow-up to the right chat, saving a download.
 
 import { host, type PluginContext } from '@hermes/plugin-sdk'
 
@@ -242,7 +242,7 @@ export function sendToChat(directiveSession: null | string | undefined, text: st
   return submitToChat(host.composer?.submit, directiveSession, text)
 }
 
-/** Bytes for one format through the plugin backend (works against a remote Hermes too). */
+/** Bytes for one format through the plugin backend (works against a remote Thor too). */
 export const fetchAudio = (ctx: PluginContext, id: string, format: string) =>
   ctx.rest<AudioPayload>(`audio?id=${encodeURIComponent(id)}&format=${encodeURIComponent(format)}`, { timeoutMs: 60_000 })
 

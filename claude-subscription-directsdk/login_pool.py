@@ -1,4 +1,4 @@
-"""Several Claude logins in one Hermes profile, through Hermes' credential pool (#441, #499, #37).
+"""Several Claude logins in one Thor profile, through Thor' credential pool (#441, #499, #37).
 
 `hermes auth add <provider>` stores one pool row per login: a Claude config directory (logged in with
 `CLAUDE_CONFIG_DIR=<dir> claude auth login`) or a long-lived `claude setup-token` token. Core then hands
@@ -30,13 +30,13 @@ except ImportError:
 BASE_URL = f"process://{PLUGIN_ID}"
 SOURCES = {"config_dir": "manual:claude_config_dir", "token": "manual:claude_setup_token"}
 PROMPT = "Claude config directory (e.g. ~/.claude-work) or a `claude setup-token` token: "
-NEEDS_CORE = (f"`hermes auth add {PLUGIN_ID}` needs a Hermes release whose credential pool serves external-process "
-              "providers (agent.credential_pool_plugin.external_process_pool_key). Update Hermes, or keep one login per "
+NEEDS_CORE = (f"`hermes auth add {PLUGIN_ID}` needs a Thor release whose credential pool serves external-process "
+              "providers (agent.credential_pool_plugin.external_process_pool_key). Update Thor, or keep one login per "
               "profile with the claude_config_dir setting or CLAUDE_CODE_OAUTH_TOKEN.")
 
 
 def pool_supported():
-    """Whether this Hermes hands pooled rows to external-process clients (main, rotation rebuild, auxiliary)."""
+    """Whether this Thor hands pooled rows to external-process clients (main, rotation rebuild, auxiliary)."""
     try:
         from agent.credential_pool_plugin import external_process_pool_key  # noqa: F401
     except ImportError:
@@ -146,7 +146,7 @@ def add_login(args):
     print(f"  {_state(status, login, label)}")
     if count == 0:
         print(f"  Requests now use this login instead of the profile's default Claude login. Add another login and "
-              f"Hermes moves to it when this one reaches its plan limit.")
+              f"Thor moves to it when this one reaches its plan limit.")
     return True
 
 

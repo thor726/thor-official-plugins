@@ -763,7 +763,7 @@ class TestMCPToolParameterCoercion:
 
 class TestE2EMessagesSend:
     def test_send_dispatches_to_current_sender(self, fake_mcp_server, _event_loop, monkeypatch):
-        outbound_send = pytest.importorskip("gateway.outbound.send", reason="requires the current Hermes sender layout")
+        outbound_send = pytest.importorskip("gateway.outbound.send", reason="requires the current Thor sender layout")
 
         sender = MagicMock(return_value='{"success": true}')
         monkeypatch.setattr(outbound_send, "send_message_tool", sender)

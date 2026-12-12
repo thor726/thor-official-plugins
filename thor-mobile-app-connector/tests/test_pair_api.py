@@ -1,4 +1,4 @@
-"""Tests for one-call /pair dashboard routes, unified relay-settings reader, and live Hermes flow."""
+"""Tests for one-call /pair dashboard routes, unified relay-settings reader, and live Thor flow."""
 from __future__ import annotations
 
 import base64
@@ -60,7 +60,7 @@ def _make_hermes_stubs(monkeypatch, root: Path, home: Path, override: Path | Non
         monkeypatch.setitem(sys.modules, "agent", types.ModuleType("agent"))
         monkeypatch.setitem(sys.modules, "agent.secret_scope", secret_mod)
     else:
-        # Ensure real Hermes secret_scope isn't leaking process env from another profile.
+        # Ensure real Thor secret_scope isn't leaking process env from another profile.
         secret_mod = types.ModuleType("agent.secret_scope")
         secret_mod.get_secret = lambda name, default=None: os.getenv(name, default)
         monkeypatch.setitem(sys.modules, "agent", types.ModuleType("agent"))
@@ -71,7 +71,7 @@ def _make_hermes_stubs(monkeypatch, root: Path, home: Path, override: Path | Non
 
 
 def _stub_gateway_config(monkeypatch, push_extra=None):
-    """Hermes' gateway config loader, answering *push_extra* as ``platforms.push`` extras
+    """Thor' gateway config loader, answering *push_extra* as ``platforms.push`` extras
     (``None``: no push block), so no test reads a real config.yaml."""
     config_mod = types.ModuleType("gateway.config")
     config_mod.Platform = str
@@ -423,7 +423,7 @@ def test_live_adapter_follows_repair_and_unpair(clean_env):
     key = first["install_key"]
     adapter_mod, _ = load_push_adapter(clean_env)
     seed = adapter_mod._env_enablement()
-    # The extras Hermes commits for an env-enabled platform: the seed minus its home channel.
+    # The extras Thor commits for an env-enabled platform: the seed minus its home channel.
     extra = {name: value for name, value in seed.items() if name != "home_channel"}
     _, _, sent, send = _live_adapter(clean_env, extra)
 
@@ -497,7 +497,7 @@ def test_pair_with_config_url_only_stores_just_the_key(monkeypatch, clean_env):
 
 
 def test_config_values_seeded_from_environment_still_report_environment(monkeypatch, clean_env):
-    """R2: extras Hermes seeded from the environment are the environment's, not config's."""
+    """R2: extras Thor seeded from the environment are the environment's, not config's."""
     env_key = "EnvConfiguredKey_0123456789abcdefghijklmno"
     _make_hermes_stubs(monkeypatch, clean_env, clean_env, secrets={
         "HERMES_MOBILE_PUSH_RELAY_URL": "https://env-relay.example/",
@@ -803,7 +803,7 @@ def test_no_running_gateway_is_not_an_error(monkeypatch, clean_env):
 
 @pytest.mark.parametrize("module", [None, types.ModuleType("hermes_cli.gateway_platform_live")])
 def test_without_the_reconcile_seam_pairing_still_works(monkeypatch, clean_env, module):
-    """Standalone (or a stubbed Hermes): no seam to import (missing module or name) is not an error."""
+    """Standalone (or a stubbed Thor): no seam to import (missing module or name) is not an error."""
     if "hermes_cli" not in sys.modules:
         monkeypatch.setitem(sys.modules, "hermes_cli", types.ModuleType("hermes_cli"))
     monkeypatch.setitem(sys.modules, "hermes_cli.gateway_platform_live", module)  # import fails
@@ -830,7 +830,7 @@ def _real_control_socket_module():
 
 
 def _seam_over_real_client(monkeypatch, real):
-    """A reconcile seam that asks the named home's socket through Hermes' real control client."""
+    """A reconcile seam that asks the named home's socket through Thor' real control client."""
     def reconcile(profile_name, home, *, timeout=15.0):
         return real.query_gateway_control(Path(home), "reconcile-platforms",
                                           params={"home": str(home)}, timeout=timeout)
@@ -839,9 +839,9 @@ def _seam_over_real_client(monkeypatch, real):
     return _install_reconcile_seam(monkeypatch, fake)
 
 
-@pytest.mark.skipif(sys.platform == "win32", reason="listens on a Unix socket; Hermes talks to its gateway over a named pipe on Windows")
+@pytest.mark.skipif(sys.platform == "win32", reason="listens on a Unix socket; Thor talks to its gateway over a named pipe on Windows")
 def test_a_silent_gateway_socket_stays_within_the_deadline(monkeypatch, clean_env):
-    """Real Hermes client, a listener that accepts and never answers: the nudge ends by the
+    """Real Thor client, a listener that accepts and never answers: the nudge ends by the
     deadline (scaled to 1.5 s to keep the suite fast)."""
     import socket
     import tempfile
@@ -850,7 +850,7 @@ def test_a_silent_gateway_socket_stays_within_the_deadline(monkeypatch, clean_en
 
     real = _real_control_socket_module()
     if real is None:
-        pytest.skip("Hermes gateway.control_socket is not importable here")
+        pytest.skip("Thor gateway.control_socket is not importable here")
     work = clean_env / "profiles" / "work"
     short = Path(tempfile.mkdtemp(prefix="hmcs"))  # AF_UNIX paths stay under ~104 bytes
     if len(str(short)) > 80:
@@ -888,9 +888,9 @@ def test_a_silent_gateway_socket_stays_within_the_deadline(monkeypatch, clean_en
         shutil.rmtree(short, ignore_errors=True)
 
 
-@pytest.mark.skipif(sys.platform == "win32", reason="listens on a Unix socket; Hermes talks to its gateway over a named pipe on Windows")
+@pytest.mark.skipif(sys.platform == "win32", reason="listens on a Unix socket; Thor talks to its gateway over a named pipe on Windows")
 def test_a_trickling_gateway_answer_stays_within_the_wall_clock_deadline(monkeypatch, clean_env):
-    """Real Hermes client, a profile socket that trickles a byte just inside each read timeout and
+    """Real Thor client, a profile socket that trickles a byte just inside each read timeout and
     never ends its line: core's client restarts its read timeout per chunk, yet the nudge returns by
     the deadline (scaled to 2.0 s) and drops the answer. Unbounded, the read would run on as long as
     the trickle does."""
@@ -901,7 +901,7 @@ def test_a_trickling_gateway_answer_stays_within_the_wall_clock_deadline(monkeyp
 
     real = _real_control_socket_module()
     if real is None:
-        pytest.skip("Hermes gateway.control_socket is not importable here")
+        pytest.skip("Thor gateway.control_socket is not importable here")
     work = clean_env / "profiles" / "work"
     short = Path(tempfile.mkdtemp(prefix="hmcs"))
     if len(str(short)) > 80:
@@ -1118,7 +1118,7 @@ os._exit(0)
 """
 
 
-@pytest.mark.skipif(not _hermes_available(), reason="needs a Hermes checkout on PYTHONPATH (run on the test server)")
+@pytest.mark.skipif(not _hermes_available(), reason="needs a Thor checkout on PYTHONPATH (run on the test server)")
 def test_real_hermes_pair_enables_push_and_delivers_without_restart(tmp_path):
     home = tmp_path / "home"
     home.mkdir(parents=True)
@@ -1265,7 +1265,7 @@ def _sandbox_home(home: Path) -> None:
     shutil.copytree(ROOT, home / "plugins" / PLUGIN_NAME, ignore=shutil.ignore_patterns("tests", "__pycache__"))
 
 
-@pytest.mark.skipif(not _hermes_available(), reason="needs a Hermes checkout on PYTHONPATH (run on the test server)")
+@pytest.mark.skipif(not _hermes_available(), reason="needs a Thor checkout on PYTHONPATH (run on the test server)")
 @pytest.mark.skipif(sys.platform == "win32", reason="drives a real gateway over its POSIX control socket")
 def test_real_gateway_starts_and_stops_push_on_pair_without_restart(tmp_path):
     """A running gateway starts push when the dashboard pairs and stops it when it unpairs: before
@@ -1378,7 +1378,7 @@ def register(ctx):
 """
 OLD_PUSH_MANIFEST = 'name: hermes-mobile-push\nversion: "1.12.0"\nkind: platform\n'
 
-# A test plugin that finishes a turn inside the gateway on request: Hermes' own hook dispatch, in the
+# A test plugin that finishes a turn inside the gateway on request: Thor' own hook dispatch, in the
 # scope the gateway runs that profile's turns in. The driver asks by writing <home>/mobile-test-turns/fire.
 TURNS_PLUGIN = "mobile-test-turns"
 TURNS_PLUGIN_SOURCE = """
@@ -1551,7 +1551,7 @@ def switch_on_legacy(home):
     flow, item = f"enabled: [{CONNECTOR}, ", f"- {CONNECTOR}\n"
     if flow in listed:
         listed = listed.replace(flow, f"enabled: [{CONNECTOR}, {OLD}, ")
-    elif item in listed:  # Hermes wrote the selection back as a block list
+    elif item in listed:  # Thor wrote the selection back as a block list
         indent = listed[:listed.index(item)].rsplit("\n", 1)[-1]
         listed = listed.replace(item, item + indent + f"- {OLD}\n", 1)
     else:
@@ -1591,7 +1591,7 @@ def _free_port() -> int:
         return probe.getsockname()[1]
 
 
-@pytest.mark.skipif(not _hermes_available(), reason="needs a Hermes checkout on PYTHONPATH (run on the test server)")
+@pytest.mark.skipif(not _hermes_available(), reason="needs a Thor checkout on PYTHONPATH (run on the test server)")
 @pytest.mark.skipif(sys.platform == "win32", reason="drives a real gateway over its POSIX control socket")
 @pytest.mark.parametrize("profile", ["", "work"])
 def test_real_gateway_reload_hands_push_to_a_legacy_plugin_and_back_without_restart(tmp_path, profile):
@@ -1661,7 +1661,7 @@ def test_real_gateway_reload_hands_push_to_a_legacy_plugin_and_back_without_rest
     assert steps["connector_alone"]["gateway_pid"] == gateway.pid, out
 
 
-@pytest.mark.skipif(not _hermes_available(), reason="needs a Hermes checkout on PYTHONPATH (run on the test server)")
+@pytest.mark.skipif(not _hermes_available(), reason="needs a Thor checkout on PYTHONPATH (run on the test server)")
 def test_real_hermes_pair_notifies_next_to_a_loaded_legacy_push_plugin_without_relay_settings(tmp_path):
     """A legacy push plugin that is on and loaded, with no relay settings of its own: a phone paired
     through this plugin's ``/pair`` still gets the finished turn's notification, from this plugin."""
@@ -1692,7 +1692,7 @@ def test_real_hermes_pair_notifies_next_to_a_loaded_legacy_push_plugin_without_r
     ("work.x", 400), ("wörk", 400), ("wo\nrk", 400), ("", 400),
 ])
 def test_without_hermes_constants_profile_names_follow_the_fallback_rule(monkeypatch, tmp_path, name, status):
-    """Outside Hermes the /pair routes check a profile name with their own copy of Hermes' rule
+    """Outside Thor the /pair routes check a profile name with their own copy of Thor' rule
     (lowercase letter or digit first, then up to 63 of [a-z0-9_-]) before touching the disk."""
     from fastapi import HTTPException
     monkeypatch.setitem(sys.modules, "hermes_constants", None)  # import fails: the fallback path
@@ -1719,7 +1719,7 @@ def test_profile_name_handles_default_root_under_profiles_parent_and_symlinks(mo
     monkeypatch.setenv("USERPROFILE", str(profiles_parent))
     monkeypatch.setenv("HERMES_HOME", str(default_root))
     api = load_dashboard_api("hermes_mobile_pair_api_profile_names").pair_api
-    # Works both with hermes_constants (when Hermes is on PYTHONPATH) and on the fallback path.
+    # Works both with hermes_constants (when Thor is on PYTHONPATH) and on the fallback path.
     work_link = tmp_path / "work-link"
     try:
         work_link.symlink_to(work_home)

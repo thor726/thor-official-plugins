@@ -1,7 +1,7 @@
-"""``hermes camofox setup|status``: point Hermes at a camofox-browser server and check it.
+"""``hermes camofox setup|status``: point Thor at a camofox-browser server and check it.
 
 Replaces the Camofox row core's ``hermes tools`` picker used to carry and its reachability check.
-Hermes never installs or starts the Camofox server; it only needs its URL.
+Thor never installs or starts the Camofox server; it only needs its URL.
 """
 
 from __future__ import annotations
@@ -66,7 +66,7 @@ def cmd_setup(url: str | None) -> int:
     from hermes_cli.gateway_setup_wizard import save_env_values
     from hermes_cli.setup import prompt
 
-    print("Camofox is an externally managed server; Hermes does not install or start it.")
+    print("Camofox is an externally managed server; Thor does not install or start it.")
     url = (url or prompt("Camofox server URL", client.get_camofox_url() or "http://localhost:9377")).rstrip("/")
     values = {"CAMOFOX_URL": url}
     api_key = prompt("Camofox API key (optional, Enter to skip)", "", password=True)

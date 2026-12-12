@@ -1,4 +1,4 @@
-"""weixin — Weixin (personal WeChat) gateway platform for Hermes Agent (official plugin).
+"""weixin — Weixin (personal WeChat) gateway platform for Thor Agent (official plugin).
 
 Formerly built into hermes-agent core (``plugins/platforms/weixin``). Everything a migrated install relies on
 is unchanged: platform name ``weixin``, the ``WEIXIN_*`` env vars, the ``platforms.weixin`` config keys, the

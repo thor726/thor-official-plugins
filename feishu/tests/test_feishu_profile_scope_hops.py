@@ -95,7 +95,7 @@ def test_drive_comment_agent_turn_binds_the_unscoped_launch_profile(tmp_path):
     launch_home.mkdir()
     seen = {}
 
-    # The comment entry point enters core's async twin; since Hermes 0.23.6 that twin builds the scope
+    # The comment entry point enters core's async twin; since Thor 0.23.6 that twin builds the scope
     # itself instead of entering launch_profile_scope_if_multiplexed, so patch the twin.
     @asynccontextmanager
     async def _launch_scope():

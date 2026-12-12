@@ -1,4 +1,4 @@
-"""Run the shipped notification formatting hooks without Hermes or a live relay."""
+"""Run the shipped notification formatting hooks without Thor or a live relay."""
 import base64
 import hashlib
 import json
@@ -95,7 +95,7 @@ class ServerRequestNotificationTests(AdapterTestCase):
     def test_vault_prompts_ask_for_input(self):
         cases = {
             "vault.unlock_prompt": ({"backend": "bitwarden", "display_name": "Bitwarden"}, "Unlock Bitwarden to continue."),
-            "vault.code": ({"site": "github.com"}, "Hermes needs a one-time code for github.com."),
+            "vault.code": ({"site": "github.com"}, "Thor needs a one-time code for github.com."),
             "vault.save_login": ({"origin": "https://example.com", "site": "example.com"}, "Save a login for example.com?"),
         }
         for method, (params, body) in cases.items():
@@ -108,7 +108,7 @@ class ServerRequestNotificationTests(AdapterTestCase):
             self.assertIsNone(self.payload(method, {}))
 
     def test_an_approval_hook_marks_the_turn_waiting_unless_smart_decides(self):
-        self.adapter._HUMAN_INPUT_HOOKS = False  # Hermes before 0.22.1
+        self.adapter._HUMAN_INPUT_HOOKS = False  # Thor before 0.22.1
         hook = self.adapter._on_approval_request
         self.adapter._origin_metadata = lambda fields: {"profile": "research"}
         hook(command="ls", description="List", session_key="x", surface="smart", session_id="s1")
@@ -478,7 +478,7 @@ class PushHardeningTests(AdapterTestCase):
         declared = set(manifest["provides_hooks"])
         self.assertIn("on_tool_start", declared)
         self.assertIn("pre_tool_call", declared)
-        self.adapter._SESSION_PROMPT_HOOKS = True  # a Hermes that fires every hook the manifest lists
+        self.adapter._SESSION_PROMPT_HOOKS = True  # a Thor that fires every hook the manifest lists
         cases = [
             ("new", declared, declared - {"pre_tool_call"}),
             ("new-extra", declared | {"gateway_client_event"}, declared - {"pre_tool_call"}),
@@ -527,7 +527,7 @@ class PushHardeningTests(AdapterTestCase):
 
 
 class UnifiedRuntimeTests(AdapterTestCase):
-    """Hermes 0.22.1+ runs app sessions through the gateway: the store says "local", the agent
+    """Thor 0.22.1+ runs app sessions through the gateway: the store says "local", the agent
     "desktop" and ``ctx.session_source()`` keeps the creation label ("gui"); the plugin context
     names the cron run and its delivery platforms (``ctx.current_cron_execution()``,
     ``ctx.cron_delivery_platforms()``)."""
@@ -561,7 +561,7 @@ class UnifiedRuntimeTests(AdapterTestCase):
         for name, value in {"_deliver_in_background": lambda payload, relay=None: self.sent.append(payload),
                             "_report_activity": lambda *args: self.reported.append(args),
                             "_HUMAN_INPUT_HOOKS": True, "_ctx": self.ctx,
-                            # A Hermes without the session prompt hooks, whichever Hermes is importable;
+                            # A Thor without the session prompt hooks, whichever Thor is importable;
                             # ``with_prompt_hooks`` turns them on.
                             "_SESSION_PROMPT_HOOKS": False}.items():
             patcher = patch.object(self.adapter, name, value, create=name == "_SESSION_PROMPT_HOOKS")
@@ -572,7 +572,7 @@ class UnifiedRuntimeTests(AdapterTestCase):
         self.policy = types.SimpleNamespace(source=source, platform=platform)
 
     def with_prompt_hooks(self, stored, route):
-        """A Hermes with the session prompt hooks; a gateway app session's turn, *stored* in the store
+        """A Thor with the session prompt hooks; a gateway app session's turn, *stored* in the store
         and *route* the gateway's session key, starts its LLM call (``pre_api_request``)."""
         self.assertTrue(hasattr(self.adapter, "_on_session_prompt"), "the plugin does not listen to on_session_prompt")
         for name, value in {"_SESSION_PROMPT_HOOKS": True, "_activity_begin": lambda fields: None}.items():
@@ -755,7 +755,7 @@ class UnifiedRuntimeTests(AdapterTestCase):
         self.adapter._on_human_input_request(**{**fields, "kind": "sudo", "prompt": "sudo make install"})
         self.assertEqual([(p["kind"], p["title"], p["body"], p["thread_id"]) for p in self.sent], [
             ("clarify", "Question", "Which format?", "local-1"),
-            ("sudo", "Password needed", ("Hermes needs your administrator password to continue.\n"
+            ("sudo", "Password needed", ("Thor needs your administrator password to continue.\n"
                                          "Command: sudo make install"), "local-1")])
         self.assertEqual(self.sent[0]["hermes"], {"profile": self.home.name if self.home.parent.name == "profiles" else "default",
                                                   "source": "gui", "session_id": "local-1", "kind": "clarify",
@@ -779,7 +779,7 @@ class UnifiedRuntimeTests(AdapterTestCase):
                                                                      "command": "sudo make install"})
         self.assertEqual([(p["kind"], p["title"], p["body"], p["thread_id"]) for p in self.sent], [
             ("clarify", "Question", "Which format?", "local-1"),
-            ("sudo", "Password needed", ("Hermes needs your administrator password to continue.\n"
+            ("sudo", "Password needed", ("Thor needs your administrator password to continue.\n"
                                          "Command: sudo make install"), "local-1")])
         self.assertEqual(self.sent[0]["hermes"], {"profile": self.home.name if self.home.parent.name == "profiles" else "default",
                                                   "source": "gui", "session_id": "local-1", "kind": "clarify",
@@ -802,7 +802,7 @@ class UnifiedRuntimeTests(AdapterTestCase):
 
 
 class OlderHermesPayloadTests(AdapterTestCase):
-    """On a Hermes without the plugin session accessors (``turn_client``, ``session_viewers``) every push
+    """On a Thor without the plugin session accessors (``turn_client``, ``session_viewers``) every push
     is the one the plugin has always sent, byte for byte: whether ``ctx`` omits them or they are unset."""
 
     setUp, launch, end = UnifiedRuntimeTests.setUp, UnifiedRuntimeTests.launch, UnifiedRuntimeTests.end

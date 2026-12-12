@@ -1,6 +1,6 @@
-"""langfuse — Hermes plugin tracing conversations, LLM calls and tool usage to Langfuse.
+"""langfuse — Thor plugin tracing conversations, LLM calls and tool usage to Langfuse.
 
-Official catalog plugin (formerly bundled with Hermes as ``observability/langfuse``).
+Official catalog plugin (formerly bundled with Thor as ``observability/langfuse``).
 Activated via ``plugins.enabled``; hooks are inert without the ``langfuse`` SDK
 and credentials. Env: HERMES_LANGFUSE_PUBLIC_KEY / SECRET_KEY (required),
 BASE_URL, ENV, RELEASE, SAMPLE_RATE, MAX_CHARS (12000), MAX_DEPTH (4), DEBUG, and CAPTURE =
@@ -73,7 +73,7 @@ _MAX_TRACE_STATE = 256
 _SENDER_BY_TURN: OrderedDict[str, str] = OrderedDict()
 _USER_BY_CHILD_SESSION: OrderedDict[str, str] = OrderedDict()
 _LANGFUSE_CLIENT = None
-# Under a multiplexed profile override, one settled client (or _INIT_FAILED) per Hermes home: the
+# Under a multiplexed profile override, one settled client (or _INIT_FAILED) per Thor home: the
 # keys live in each profile's .env, so a single slot would trace profile B into profile A's project
 # (or pin B to A's failed init). The slot above stays for the unscoped single-profile path.
 _LANGFUSE_CLIENT_BY_HOME: dict[str, Any] = {}
@@ -118,7 +118,7 @@ _USAGE_FIELDS = (
 def _usage_buckets(read: Callable[[str], Any]) -> dict[str, int]:
     """Langfuse token buckets (every key) from canonical counts, ``read(attr)``.
 
-    Langfuse sums every usage key, but Hermes' ``output_tokens`` already includes reasoning.
+    Langfuse sums every usage key, but Thor' ``output_tokens`` already includes reasoning.
     Reasoning moves out of ``output`` into ``output_reasoning_tokens`` (billed at the output
     rate), the split Langfuse itself makes when it ingests OpenAI usage, so the buckets add
     up to ``CanonicalUsage.total_tokens``."""
@@ -699,7 +699,7 @@ def _serialize_assistant_message(message: Any) -> dict[str, Any]:
 def _pricing_key(base_url: str) -> str:
     """The key core's own pricing lookup sends to *base_url* (``""`` when it sends none).
 
-    Hermes prices a custom endpoint from its ``/models`` list. A keyed endpoint (LiteLLM, vLLM with
+    Thor prices a custom endpoint from its ``/models`` list. A keyed endpoint (LiteLLM, vLLM with
     ``--api-key``) answers that list with 401 without the key, so a keyless lookup logs a rejected
     request there each time the cached list is cold, and the generation gets no cost. Core gives the
     key only for the configured main endpoint, none beside a live credential source, and none when
@@ -714,7 +714,7 @@ def _pricing_key(base_url: str) -> str:
 
 def _canonical_usage_and_cost(canonical: Any, *, provider: str, model: str,
                               base_url: str) -> tuple[dict[str, int], dict[str, float]]:
-    """Translate canonical Hermes usage into Langfuse usage and cost maps."""
+    """Translate canonical Thor usage into Langfuse usage and cost maps."""
     buckets = _usage_buckets(lambda attr: getattr(canonical, attr))
     usage_details: dict[str, int] = {key: tokens for key, tokens in buckets.items() if tokens or key in ("input", "output")}
     cost_details: dict[str, float] = {}
@@ -744,7 +744,7 @@ def _canonical_usage_and_cost(canonical: Any, *, provider: str, model: str,
         return usage_details, cost_details
 
     # Langfuse only derives totals from input/output keys, so cache/custom keys
-    # need an explicit total (Hermes estimate also includes request pricing).
+    # need an explicit total (Thor estimate also includes request pricing).
     # A zero total is not exported: Langfuse would treat it as authoritative.
     if cost.status != "included" and float(cost.amount_usd) > 0:
         cost_details["total"] = float(cost.amount_usd)
@@ -839,11 +839,11 @@ def _start_root_trace(task_key: str, *, task_id: str, session_id: str, platform:
     # a later hook on another worker thread, so every turn logged "Failed to detach context" (hermes-agent#95057). A span
     # created inside propagate_attributes still carries its session / trace name / tags.
     def open_root():
-        return client.start_observation(trace_context=trace_ctx, name="Hermes turn", as_type="chain",
+        return client.start_observation(trace_context=trace_ctx, name="Thor turn", as_type="chain",
                                         input=trace_input, metadata=metadata)
 
     root_span = None
-    propagated = {"session_id": session_id or _exported_key(task_key), "trace_name": "Hermes turn", "tags": _trace_tags(platform)}
+    propagated = {"session_id": session_id or _exported_key(task_key), "trace_name": "Thor turn", "tags": _trace_tags(platform)}
     # Langfuse userId is the end user (hermes-agent#44639): the platform's own sender id, verbatim, so
     # the Users view matches what the chat shows. The profile stays in metadata (hermes-agent#26455).
     if user_id:
@@ -1239,7 +1239,7 @@ def on_post_tool_call(*, tool_name: str = "", args: Any = None, result: Any = No
                 if isinstance(target, dict):
                     target["output"] = safe_result_value
 
-    # Hermes derives status ok/error (explicit blocked/cancelled) for observers; without a
+    # Thor derives status ok/error (explicit blocked/cancelled) for observers; without a
     # level a failed tool call lands at DEFAULT, indistinguishable from a successful one.
     # status_message stays the error type: the message can echo result content, which the
     # capture mode already governs via output.
@@ -1380,7 +1380,7 @@ def on_subagent_stop(*, parent_turn_id: str = "", child_session_id: Any = None, 
 
 
 def _core_ships_langfuse() -> bool:
-    """True on a Hermes core that still bundles this plugin as ``plugins/observability/langfuse``.
+    """True on a Thor core that still bundles this plugin as ``plugins/observability/langfuse``.
 
     That copy also answers to ``langfuse`` in ``plugins.enabled``, so registering here too would send
     every trace twice. Looks only inside the imported ``plugins`` package's own ``__path__``."""
@@ -1394,12 +1394,12 @@ def _core_ships_langfuse() -> bool:
 
 def register(ctx) -> None:
     if _core_ships_langfuse():
-        logger.info("langfuse: this Hermes core still ships Langfuse built in; "
+        logger.info("langfuse: this Thor core still ships Langfuse built in; "
                     "the plugin stays inactive until core drops it")
         return
     global _PLUGIN_CTX
     _PLUGIN_CTX = ctx
-    # Both hook-name variants so the plugin works across Hermes versions:
+    # Both hook-name variants so the plugin works across Thor versions:
     # *_api_request fire per API call (preferred); *_llm_call once per turn.
     hooks = (
         ("pre_api_request", on_pre_llm_request), ("post_api_request", on_post_llm_call),

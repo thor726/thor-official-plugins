@@ -153,7 +153,7 @@ def _send_target_kwargs(supported: set) -> dict[str, Any]:
 # PlatformEntry fields newer than some cores this plugin may load on (PlatformEntry raises TypeError on
 # unknown keys), so each is passed only when the running core has it.
 _OPTIONAL_ENTRY_KWARGS: dict[str, Any] = {
-    "dashboard_description": "Connect Hermes to a QQ Bot from the QQ Open Platform.",
+    "dashboard_description": "Connect Thor to a QQ Bot from the QQ Open Platform.",
     "docs_url": "https://q.qq.com",
     "dashboard_env_vars": ("QQ_APP_ID", "QQ_CLIENT_SECRET", "QQ_ALLOWED_USERS"),
     "config_connected_fn": config_connected_extra("app_id", "client_secret"),
@@ -190,7 +190,7 @@ def platform_kwargs() -> dict[str, Any]:
 
 
 def core_ships_qqbot() -> bool:
-    """True on a Hermes core that still bundles QQ Bot (``plugins/platforms/qqbot``).
+    """True on a Thor core that still bundles QQ Bot (``plugins/platforms/qqbot``).
 
     Looks only inside the imported package's own ``__path__``: a plain ``find_spec`` also consults meta-path
     finders (e.g. an editable install of a different checkout) and can report a module the running core
@@ -206,10 +206,10 @@ def core_ships_qqbot() -> bool:
 
 
 def register(ctx) -> None:
-    """Plugin entry point — called by the Hermes plugin loader."""
+    """Plugin entry point — called by the Thor plugin loader."""
     if core_ships_qqbot():
         # Staged move: registering on top of the built-in would replace core's adapter with a second copy.
-        logger.debug("qqbot: this Hermes core still ships QQ Bot built in; "
+        logger.debug("qqbot: this Thor core still ships QQ Bot built in; "
                     "the plugin stays inactive until core drops it")
         return
     ctx.register_platform(**platform_kwargs())

@@ -17,16 +17,16 @@ from .importer import AGENT_DEFAULT_DIRS, SUPPORTED_AGENTS, AgentImporter, detec
 
 logger = logging.getLogger(__name__)
 
-HELP = "Import an OpenClaw, Claude Code, Codex CLI, Cursor, Grok Bot or OpenBot setup into Hermes"
+HELP = "Import an OpenClaw, Claude Code, Codex CLI, Cursor, Grok Bot or OpenBot setup into Thor"
 DESCRIPTION = (
-    "One-command import of another agent's setup into Hermes. Maps CLAUDE.md/AGENTS.md "
-    "instructions, Cursor rules, permission allowlists, MCP servers, skills, and memories into their Hermes "
+    "One-command import of another agent's setup into Thor. Maps CLAUDE.md/AGENTS.md "
+    "instructions, Cursor rules, permission allowlists, MCP servers, skills, and memories into their Thor "
     "equivalents; Grok Bot and OpenBot routines become cron jobs. Always shows a preview before making changes. "
     "API keys and credentials are "
     "never imported — run 'hermes setup' for those. OpenClaw (the former 'hermes claw migrate') "
     "imports allowlisted secrets only with --migrate-secrets.")
 CLAW_HELP = "OpenClaw migration tools"
-CLAW_DESCRIPTION = ("Migrate settings, memories, skills, and API keys from OpenClaw to Hermes "
+CLAW_DESCRIPTION = ("Migrate settings, memories, skills, and API keys from OpenClaw to Thor "
                     "('hermes claw migrate' is the same as 'hermes import-agent openclaw')")
 
 OPENCLAW = "openclaw"
@@ -62,7 +62,7 @@ class _BotTarget(NamedTuple):
 def _bot_profile_name(bot_name: str) -> str:
     """A profile id for a Bot's own profile: ``Account Health`` → ``account-health``.
 
-    Only the slug rule lives here: whether Hermes accepts the name is the CLI's call, and a name it
+    Only the slug rule lives here: whether Thor accepts the name is the CLI's call, and a name it
     refuses falls back to a ``-bot`` suffix in :func:`_create_bot_profile`.
     """
     from .grok_bot import _slug
@@ -125,7 +125,7 @@ def _create_bot_profile(profile: str) -> Optional[tuple[str, Path]]:
                 print_error(f"Created profile '{name}' but could not read its directory back from the CLI.")
                 return None
             # `--clone` copies this profile's SOUL.md, and a Bot's role only replaces a SOUL.md that
-            # still holds Hermes' default. Keeping the clone would send the role to memory instead —
+            # still holds Thor' default. Keeping the clone would send the role to memory instead —
             # the merge #265 reports — so the profile is left without one, for the Bot to own.
             soul = home / "SOUL.md"
             if soul.is_file():
@@ -209,7 +209,7 @@ def add_openclaw_migrate_flags(parser, *, defaults: bool) -> None:
              "Required even under --preset full.")
     parser.add_argument(
         "--no-backup", action="store_true",
-        help="OpenClaw: skip the pre-migration zip snapshot of the Hermes home (by default one "
+        help="OpenClaw: skip the pre-migration zip snapshot of the Thor home (by default one "
              "restore-point archive is written to its backups/ dir before apply; restorable with "
              "'hermes import').")
     parser.add_argument(
@@ -235,7 +235,7 @@ def setup_cli(parser) -> None:
         help="Preview only — stop after showing what would be imported")
     parser.add_argument(
         "--overwrite", action="store_true",
-        help="Overwrite existing Hermes items on name conflicts (default: skip)")
+        help="Overwrite existing Thor items on name conflicts (default: skip)")
     parser.add_argument("-y", "--yes", action="store_true", help="Skip confirmation prompts")
     parser.add_argument(
         "--sync", action="store_true",
@@ -262,7 +262,7 @@ def setup_claw_cli(parser) -> None:
     """Attach ``claw migrate`` / ``claw cleanup`` (the spelling core shipped before the move)."""
     sub = parser.add_subparsers(dest="claw_action")
     migrate = sub.add_parser(
-        "migrate", help="Migrate from OpenClaw to Hermes (same as 'hermes import-agent openclaw')",
+        "migrate", help="Migrate from OpenClaw to Thor (same as 'hermes import-agent openclaw')",
         description="Import settings, memories, skills, and API keys from an OpenClaw installation. "
                     "Always shows a preview before making changes.")
     migrate.add_argument("--source", help="Path to OpenClaw directory (default: ~/.openclaw)")
@@ -497,7 +497,7 @@ def import_agent_command(args) -> None:
 def _print_banner() -> None:
     print()
     print(_color("┌─────────────────────────────────────────────────────────┐", "magenta"))
-    print(_color("│          ☤ Hermes — Import From Another Agent          │", "magenta"))
+    print(_color("│          ☤ Thor — Import From Another Agent          │", "magenta"))
     print(_color("└─────────────────────────────────────────────────────────┘", "magenta"))
 
 

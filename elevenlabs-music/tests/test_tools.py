@@ -24,12 +24,12 @@ DETAILED_FIELDS = {"prompt", "composition_plan", "music_length_ms", "model_id", 
                    "finetune_id", "respect_sections_durations", "store_for_inpainting", "with_timestamps",
                    "with_waveform_visual", "sign_with_c2pa"}
 BOUNDARY = "----boundarytest"
-PLAN = {"chunks": [{"text": "[Hook]\nhello from Hermes", "duration_ms": 6000, "positive_styles": ["acoustic"],
+PLAN = {"chunks": [{"text": "[Hook]\nhello from Thor", "duration_ms": 6000, "positive_styles": ["acoustic"],
                     "negative_styles": []}, {"text": "[Outro]", "duration_ms": 4000, "positive_styles": ["fade"]}]}
 
 
 def detailed_reply(audio: bytes) -> tuple[int, dict, bytes]:
-    meta = {"composition_plan": PLAN, "song_metadata": {"title": "Hello From Hermes", "genres": ["folk"]},
+    meta = {"composition_plan": PLAN, "song_metadata": {"title": "Hello From Thor", "genres": ["folk"]},
             "words_timestamps": [{"word": "hello", "start_ms": 200, "end_ms": 600}]}
     body = (f"--{BOUNDARY}\r\nContent-Type: application/json\r\n\r\n{json.dumps(meta)}\r\n"
             f"--{BOUNDARY}\r\nContent-Type: audio/mpeg\r\nContent-Disposition: attachment; filename=\"music.mp3\"\r\n\r\n"
@@ -136,7 +136,7 @@ def test_compose_saves_the_song_and_its_library_record(loaded):
     path = Path(result["file_path"])
     assert result["media_tag"] == f"MEDIA:{path}" and path.parent == home / "cache" / "generated" / "audio"
     assert path.read_bytes().startswith(b"ID3") and path.name.endswith(f"_{result['track_id']}.mp3")
-    assert result["title"] == "Hello From Hermes" and result["elevenlabs_song_id"] == "SongIdFromStandIn01"
+    assert result["title"] == "Hello From Thor" and result["elevenlabs_song_id"] == "SongIdFromStandIn01"
     assert [s["label"] for s in result["sections"]] == ["Hook", "Outro"]
     # The Desktop card's record and details, from the profile's own plugin data dir.
     from elevenlabs_music_plugin import provenance

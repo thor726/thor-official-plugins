@@ -1,6 +1,6 @@
 """Safety and output shaping for the Camofox browser tools.
 
-* Navigation policy, the checks core ran before a Camofox navigation: URLs carrying a Hermes
+* Navigation policy, the checks core ran before a Camofox navigation: URLs carrying a Thor
   secret, cloud-metadata endpoints and hosts on the user's website blocklist
   (``security.website_blocklist``) are refused before the request is sent. Camofox counted as a
   local browser in core, so private/LAN addresses stay reachable, as before; like core's Camofox

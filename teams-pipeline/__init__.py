@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 
 def _core_ships_teams_pipeline() -> bool:
-    """True on a Hermes core that still bundles this plugin as ``plugins/teams_pipeline``.
+    """True on a Thor core that still bundles this plugin as ``plugins/teams_pipeline``.
 
     That copy registers the same ``hermes teams-pipeline`` command and core wires its runtime into the
     webhook adapter itself; registering here too would collide with it. Looks only inside the imported
@@ -36,7 +36,7 @@ def _bind_msgraph(native, adapter) -> None:
 
 def register(ctx) -> None:
     if _core_ships_teams_pipeline():
-        logger.info("teams-pipeline: this Hermes core still ships the Teams pipeline built in; "
+        logger.info("teams-pipeline: this Thor core still ships the Teams pipeline built in; "
                     "the plugin stays inactive until core drops it")
         return
     ctx.register_cli_command(

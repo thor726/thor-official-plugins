@@ -2,15 +2,15 @@ name: spotify
 label: Spotify
 kind: standalone
 version: 2.2.1
-author: NousResearch
+author: Thor Labs
 homepage: https://github.com/NousResearch/hermes-official-plugins/tree/main/spotify
 description: >
-  Spotify for Hermes Agent: seven tools (playback, devices, queue, search,
+  Spotify for Thor Agent: seven tools (playback, devices, queue, search,
   playlists, albums, library) over the Spotify Web API, plus
   `hermes spotify login|status|logout` (loopback PKCE with your own Spotify
   developer app) and a `/spotify play|pause|skip|np|queue` slash command.
   Playback control needs Spotify Premium and an active
-  Spotify Connect device. Formerly built into Hermes core.
+  Spotify Connect device. Formerly built into Thor core.
 requires_hermes: ">=0.21.6"
 provides_tools:
   - spotify_playback

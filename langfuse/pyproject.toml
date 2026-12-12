@@ -1,10 +1,10 @@
 [project]
 name = "hermes-langfuse"
 version = "2.1.0"
-description = "Langfuse tracing for Hermes Agent turns, LLM calls and tools (official plugin)"
+description = "Langfuse tracing for Thor Agent turns, LLM calls and tools (official plugin)"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Nous Research" }]
+authors = [{ name = "Thor Labs" }]
 requires-python = ">=3.11"
 dependencies = [
   "langfuse==4.15.2",

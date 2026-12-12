@@ -1,10 +1,10 @@
 [project]
 name = "hermes-mcp-serve"
 version = "1.0.3"
-description = "Run Hermes Agent as an MCP server: messaging bridge plus optional Hermes tools (official plugin)"
+description = "Run Thor Agent as an MCP server: messaging bridge plus optional Thor tools (official plugin)"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Nous Research" }]
+authors = [{ name = "Thor Labs" }]
 requires-python = ">=3.11"
 dependencies = [
   # mcp 2.x moved FastMCP to mcp.server.MCPServer, which the server is built on.

@@ -19,7 +19,7 @@ plugin = load_device_package("hermes_mobile_profiles_plugin")
 
 
 def hermes(monkeypatch, root, home, override=None):
-    """Hermes' home helpers and plugin storage; override is the home Hermes bound to the call."""
+    """Thor' home helpers and plugin storage; override is the home Thor bound to the call."""
     bound = [override]
     constants = types.ModuleType("hermes_constants")
     constants.get_default_hermes_root = lambda: root
@@ -57,7 +57,7 @@ def test_setup_lists_the_live_profiles(monkeypatch, root):
 
 
 def test_a_secondary_profiles_plugin_host_serves_its_own_profile(monkeypatch, root):
-    # Hermes drops ?profile= when it forwards to the profile's plugin host, which runs in its home.
+    # Thor drops ?profile= when it forwards to the profile's plugin host, which runs in its home.
     hermes(monkeypatch, root, root / "profiles" / "work")
     assert api.home(None) == root / "profiles" / "work"
 
@@ -147,7 +147,7 @@ def test_each_profile_keeps_its_store_in_its_own_plugin_data(monkeypatch, root):
     with pytest.raises(HTTPException):
         api.store("ghost")
     assert sys.modules["hermes_constants"].get_hermes_home_override() is None  # the lookup left no binding
-    # A tool call opens the store of the home Hermes runs the turn in.
+    # A tool call opens the store of the home Thor runs the turn in.
     hermes(monkeypatch, root, root, override=work)
     store = plugin.store()
     assert (store.path.parent, store.profile) == (work / "plugin-data" / api._bridge.NAME, "work")

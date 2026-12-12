@@ -98,12 +98,12 @@ def test_standalone_data_dir_matches_hermes_plugin_state(tmp_path, monkeypatch):
     assert fallback == tmp_path / 'plugin-data' / data_namespace()
     agent = Path(os.environ.get('HERMES_AGENT_SRC', Path.home() / '.hermes' / 'hermes-agent'))
     if not (agent / 'hermes_cli' / 'plugins_manifest.py').is_file():
-        pytest.skip('Hermes source not available')
+        pytest.skip('Thor source not available')
     monkeypatch.syspath_prepend(str(agent))
     try:
         from hermes_cli.plugins_manifest import _portable_skill_namespace
     except ImportError:
-        pytest.skip('Hermes manifest module not importable here')
+        pytest.skip('Thor manifest module not importable here')
     assert data_namespace() == _portable_skill_namespace('hermes-security')
 
 

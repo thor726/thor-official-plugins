@@ -1,21 +1,21 @@
-"""``hermes mcp-serve --tools``: a curated slice of Hermes' own tool surface over MCP.
+"""``hermes mcp-serve --tools``: a curated slice of Thor' own tool surface over MCP.
 
 Off by default. With ``--tools`` an MCP client (Claude Code, Codex, Cursor, a custom harness) can
-call Hermes' configured web, vision, image, skills and TTS tools, under this profile's
+call Thor' configured web, vision, image, skills and TTS tools, under this profile's
 credentials, next to the messaging bridge. Ported from hermes-agent PR #83364.
 
 What is never exposed, whatever the profile enables:
 
 * terminal / file / code execution / process tools: an MCP client would get a shell on this machine
-  outside Hermes' approval prompts.
+  outside Thor' approval prompts.
 * kanban tools: ``kanban_create`` hands work to a dispatcher that runs a full agent (terminal
   included), so it is the shell by another route.
 * delegate_task / memory / session_search / todo / clarify: they need a running agent.
 
 The exposed tools stay off this machine's files: ``web_extract`` takes only web
 URLs (no ``file:``), ``vision_analyze`` only web or ``data:`` images (no local paths), and
-``text_to_speech`` writes only into Hermes' own cache (``output_path`` is not offered). Web URLs include
-local-network addresses, as they do for the Hermes model.
+``text_to_speech`` writes only into Thor' own cache (``output_path`` is not offered). Web URLs include
+local-network addresses, as they do for the Thor model.
 
 Only toolsets enabled for the CLI (``hermes tools``) are offered, and a tool whose backend is not
 configured (no web provider, no image key, ...) is skipped: the availability rules the model sees.
@@ -32,7 +32,7 @@ from typing import Any, Optional
 
 logger = logging.getLogger("hermes.mcp_serve.tools")
 
-# Each name must be a registered Hermes tool ``model_tools.handle_function_call`` can dispatch.
+# Each name must be a registered Thor tool ``model_tools.handle_function_call`` can dispatch.
 EXPOSED_TOOLS: tuple[str, ...] = (
     # No browser tool on purpose: ``browser_exec`` runs model-written Python on this host, the same
     # reason terminal and the file tools stay out (the pre-0.23 ``browser_*`` tools left core).
@@ -40,7 +40,7 @@ EXPOSED_TOOLS: tuple[str, ...] = (
     "vision_analyze", "image_generate", "skill_view", "skills_list", "text_to_speech",
 )
 
-# Arguments an MCP client may not set: they write outside Hermes' cache.
+# Arguments an MCP client may not set: they write outside Thor' cache.
 _DROPPED_ARGS: dict[str, tuple[str, ...]] = {"text_to_speech": ("output_path",)}
 # (argument, data: URLs allowed, bare hosts allowed) that must be web URLs, never local paths or
 # file:/javascript: URLs. vision_analyze reads any scheme-less source (``pic.png``, ``shots/a.png``) as a
@@ -56,7 +56,7 @@ def _signature_from_schema(schema: dict | None) -> tuple[inspect.Signature, dict
     """KEYWORD_ONLY signature + annotations from a JSON schema (optional params default to None).
 
     The MCP SDK derives each tool's input schema from the handler's signature, so this is what makes
-    clients see the same parameters the Hermes model does."""
+    clients see the same parameters the Thor model does."""
     props = (schema or {}).get("properties") or {}
     required = set((schema or {}).get("required") or [])
     params, annots = [], {}
@@ -158,21 +158,21 @@ def register_hermes_tools(mcp: Any, *, reserved: tuple[str, ...] = ()) -> int:
     for name, spec in available_tool_specs().items():
         if name in reserved:
             continue
-        description = spec.get("description") or f"Hermes {name} tool"
+        description = spec.get("description") or f"Thor {name} tool"
         params = spec.get("parameters") or {"type": "object", "properties": {}}
         mcp.add_tool(_wrap_mcp_error_result(_make_handler(name, params, description)), name=name, description=description)
         # The SDK advertises a schema derived from the handler signature, which loses descriptions,
-        # enums and item types; clients see Hermes' own schema instead (call validation is unchanged).
+        # enums and item types; clients see Thor' own schema instead (call validation is unchanged).
         mcp._tool_manager.get_tool(name).parameters = params
         count += 1
-    logger.info("registered %d/%d Hermes tools", count, len(EXPOSED_TOOLS))
+    logger.info("registered %d/%d Thor tools", count, len(EXPOSED_TOOLS))
     return count
 
 
 def prepare_tool_process(*, accept_hooks: bool = False) -> None:
     """Process setup for ``--tools``, before any tool module loads.
 
-    Keeps Hermes' own banners off stdout (it is the MCP wire) and redacts secrets in tool output, and
+    Keeps Thor' own banners off stdout (it is the MCP wire) and redacts secrets in tool output, and
     registers the profile's shell hooks and outbound webhooks the way core did for ``hermes mcp serve``,
     so a ``pre_tool_call`` hook that blocks a tool still blocks it when an MCP client calls it."""
     os.environ.setdefault("HERMES_QUIET", "1")

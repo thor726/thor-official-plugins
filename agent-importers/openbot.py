@@ -1,11 +1,11 @@
-"""``hermes import-agent openbot``: bring OpenBot desktop agents (nightly-labs/openbot) into Hermes.
+"""``hermes import-agent openbot``: bring OpenBot desktop agents (nightly-labs/openbot) into Thor.
 
 OpenBot keeps its agents in a local SQLite database (``openbot.db`` in the Electron user data folder)
 and each agent's skills in its workspace (``~/OpenBot/Agents/<id>/.agents/skills``). This reads both,
 read-only, turns every agent into the normalized bot shape :mod:`.grok_bot` imports, and lets that
 importer do the writing:
 
-- routines → Hermes cron jobs from their schedule (paused, like Grok Bot's: OpenBot keeps running its
+- routines → Thor cron jobs from their schedule (paused, like Grok Bot's: OpenBot keeps running its
   own copy until the user turns it off), keeping the routine's time zone;
 - the agent's description (its role) → ``SOUL.md`` / memory entries; its memories → ``MEMORY.md``;
 - workspace skills → ``skills/openbot-imports/<name>/`` (OpenBot's bundled skills are left out);
@@ -36,7 +36,7 @@ DATABASE = "openbot.db"
 # The seven workspace skill folders OpenBot lists (docs/architecture/skills-and-plugins.md).
 _SKILL_DIRS = (".agents/skills", ".claude/skills", ".opencode/skills", ".gemini/skills", ".cursor/skills",
                ".cline/skills", ".clinerules/skills")
-# A cron field "N/S" with no range: OpenBot's scheduler fires it at N only, Hermes' at N, N+S, ...
+# A cron field "N/S" with no range: OpenBot's scheduler fires it at N only, Thor' at N, N+S, ...
 _BARE_STEP_RE = re.compile(r"^\d+/\d+$")
 _WEEKDAYS = "1-5"
 
@@ -55,7 +55,7 @@ def find_user_data(source: Optional[Path] = None) -> Optional[Path]:
 
 
 def schedule_to_cron(schedule: dict[str, Any], timezone: str = "UTC") -> Optional[str]:
-    """An OpenBot routine schedule (``RoutineSchedule`` in its contracts) as a schedule Hermes cron
+    """An OpenBot routine schedule (``RoutineSchedule`` in its contracts) as a schedule Thor cron
     accepts, firing at the same instants; None for a shape with no faithful equivalent. ``timezone``
     is the routine's own zone (one-time runs and interval anchors are wall-clock there)."""
     kind = schedule.get("kind")
@@ -87,7 +87,7 @@ def schedule_to_cron(schedule: dict[str, Any], timezone: str = "UTC") -> Optiona
 
 def _interval_cron(schedule: dict[str, Any]) -> str:
     """Keep OpenBot's anchor: a step that divides the hour (or day) becomes a cron on the anchor's
-    phase; anything else falls back to Hermes' interval, which counts from the import. An interval is
+    phase; anything else falls back to Thor' interval, which counts from the import. An interval is
     elapsed time, so the cron is in UTC (the caller pins the job to UTC), never shifted by DST."""
     amount, unit = int(schedule["amount"]), str(schedule["unit"])
     anchor = datetime.fromisoformat(str(schedule["anchorAt"]).replace("Z", "+00:00")).astimezone(ZoneInfo("UTC"))
@@ -186,7 +186,7 @@ def _pairs(raw: Optional[str]) -> dict[str, str]:
 class OpenBotData:
     """What :func:`read_agents` found: agents as normalized bot dicts, the machine-wide MCP servers,
     each server's env passthrough names (variables OpenBot hands over from its own environment, which
-    Hermes' MCP config has no field for), and rows it could not read."""
+    Thor' MCP config has no field for), and rows it could not read."""
     agents: list[dict[str, Any]] = field(default_factory=list)
     mcp_servers: dict[str, Any] = field(default_factory=dict)
     mcp_passthrough: dict[str, list[str]] = field(default_factory=dict)

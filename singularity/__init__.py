@@ -1,6 +1,6 @@
-"""singularity — Hermes terminal backend that runs commands in a Singularity/Apptainer container.
+"""singularity — Thor terminal backend that runs commands in a Singularity/Apptainer container.
 
-Official catalog plugin (formerly built into Hermes core as ``tools/environments/singularity.py``).
+Official catalog plugin (formerly built into Thor core as ``tools/environments/singularity.py``).
 Select it with ``terminal.backend: singularity``; the image comes from ``terminal.singularity_image``
 (or ``TERMINAL_SINGULARITY_IMAGE``) and the limits from ``terminal.container_*``, exactly as before.
 See README.md.
@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 
 def _core_ships_singularity() -> bool:
-    """True on a Hermes core that still has its built-in Singularity backend.
+    """True on a Thor core that still has its built-in Singularity backend.
 
     That core reserves the ``singularity`` name (a registration would be refused) and serves the
     backend itself, so the plugin stays inactive there. Looks only next to core's own environment
@@ -29,7 +29,7 @@ def _core_ships_singularity() -> bool:
 
 def register(ctx) -> None:
     if _core_ships_singularity():
-        logger.info("singularity: this Hermes core still ships the Singularity backend built in; "
+        logger.info("singularity: this Thor core still ships the Singularity backend built in; "
                     "the plugin stays inactive until core drops it")
         return
     ctx.register_terminal_environment_provider(SingularityProvider())

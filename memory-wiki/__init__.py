@@ -1,4 +1,4 @@
-"""Memory Wiki — Hermes Agent dashboard plugin.
+"""Memory Wiki — Thor Agent dashboard plugin.
 
 The whole feature is a dashboard extension (``dashboard/manifest.json`` +
 ``dashboard/dist/index.js`` + ``dashboard/plugin_api.py``); the web server

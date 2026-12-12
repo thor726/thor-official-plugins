@@ -1,10 +1,10 @@
-<p align="center"><img src="../assets/agent-importers.jpg" alt="Agent Importers: official Hermes Agent plugin" width="100%"></p>
+<p align="center"><img src="../assets/agent-importers.jpg" alt="Agent Importers: official Thor Agent plugin" width="100%"></p>
 
-# Agent Importers for Hermes Agent
+# Agent Importers for Thor Agent
 
-> Part of the [Hermes Official Plugins](../README.md), Nous Research's official plugins for Hermes Agent. Formerly built into Hermes Agent core (`hermes_cli/agent_import.py`, and for OpenClaw `hermes_cli/claw.py` with the `openclaw-migration` optional skill).
+> Part of the [Thor Official Plugins](../README.md), Thor Labs's official plugins for Thor Agent. Formerly built into Thor Agent core (`hermes_cli/agent_import.py`, and for OpenClaw `hermes_cli/claw.py` with the `openclaw-migration` optional skill).
 
-`hermes import-agent` brings an existing **OpenClaw** (`~/.openclaw`), **Claude Code** (`~/.claude`), **OpenAI Codex CLI** (`~/.codex`), **Cursor** (`~/.cursor`), **Grok Bot** or **OpenBot** setup into Hermes with one command. Every run shows a per-item preview first and `--dry-run` never touches disk. API keys and credentials are never imported, with one opt-in exception: OpenClaw's allowlisted secrets when you pass `--migrate-secrets`.
+`hermes import-agent` brings an existing **OpenClaw** (`~/.openclaw`), **Claude Code** (`~/.claude`), **OpenAI Codex CLI** (`~/.codex`), **Cursor** (`~/.cursor`), **Grok Bot** or **OpenBot** setup into Thor with one command. Every run shows a per-item preview first and `--dry-run` never touches disk. API keys and credentials are never imported, with one opt-in exception: OpenClaw's allowlisted secrets when you pass `--migrate-secrets`.
 
 | Agent | Command | Default source |
 |---|---|---|
@@ -23,7 +23,7 @@ hermes plugins install agent-importers
 hermes plugins install NousResearch/hermes-official-plugins#agent-importers
 ```
 
-Upgrading from a Hermes version that had `import-agent` built in: the command, its flags and your
+Upgrading from a Thor version that had `import-agent` built in: the command, its flags and your
 sync manifest (`import-sync.json` in the profile) are unchanged. Profiles that registered a sync
 source get the plugin automatically on update; everyone else sees the install line when they run
 `hermes import-agent`.
@@ -63,7 +63,7 @@ hermes claw cleanup                                # rename ~/.openclaw to ~/.op
 | `--source <path>` | OpenClaw directory (default: the first of `~/.openclaw`, `~/.clawdbot`, `~/.moltbot` that exists) |
 | `--dry-run` | Preview only |
 | `--preset {user-data,full}` | `full` (default) is `user-data` plus the secret categories (bot tokens, provider API keys), which still import only with `--migrate-secrets`; `user-data` leaves them out entirely |
-| `--overwrite` | Replace existing Hermes targets; without it a plan with conflicts is refused before anything is written |
+| `--overwrite` | Replace existing Thor targets; without it a plan with conflicts is refused before anything is written |
 | `--migrate-secrets` | Import allowlisted secrets (`TELEGRAM_BOT_TOKEN`, provider API keys, ...). Required even under `--preset full` |
 | `--no-backup` | Skip the pre-migration snapshot |
 | `--workspace-target <path>` | Absolute path to copy OpenClaw's `AGENTS.md` workspace instructions into |
@@ -72,15 +72,15 @@ hermes claw cleanup                                # rename ~/.openclaw to ~/.op
 
 These flags only apply to OpenClaw; passing them with another agent prints an error and imports nothing. OpenClaw is not part of `--sync`.
 
-**Secrets.** Secrets migration is a separate, explicit step: a run without `--migrate-secrets` reports detected API keys and bot tokens as skipped and tells you how to add them. Even with it, only secrets with a clean Hermes destination are imported; other auth blobs are reported as skipped.
+**Secrets.** Secrets migration is a separate, explicit step: a run without `--migrate-secrets` reports detected API keys and bot tokens as skipped and tells you how to add them. Even with it, only secrets with a clean Thor destination are imported; other auth blobs are reported as skipped.
 
-**Before it writes.** It warns when OpenClaw is still running, or when this profile's Hermes gateway is connected to messaging platforms (Telegram, Discord and Slack allow one session per bot token). Non-interactive runs stop after the preview unless you pass `--yes`. Before applying, it writes one restore-point zip of the Hermes home to its `backups/` directory (`pre-migration-<timestamp>.zip`, the last 5 kept); restore it with `hermes import <archive>`. The OpenClaw directory itself is never modified.
+**Before it writes.** It warns when OpenClaw is still running, or when this profile's Thor gateway is connected to messaging platforms (Telegram, Discord and Slack allow one session per bot token). Non-interactive runs stop after the preview unless you pass `--yes`. Before applying, it writes one restore-point zip of the Thor home to its `backups/` directory (`pre-migration-<timestamp>.zip`, the last 5 kept); restore it with `hermes import <archive>`. The OpenClaw directory itself is never modified.
 
 **Cleanup.** `hermes claw cleanup` (alias `clean`; `--source`, `--dry-run`, `-y`) lists each OpenClaw directory's workspaces and state files and renames the directory to `<name>.pre-migration` (date-stamped if that exists). Nothing is deleted; rename it back to undo. While OpenClaw is still running it asks before archiving (a non-interactive session without `--yes` aborts), since the running service would recreate an empty directory.
 
-**What maps where, in short:** `SOUL.md` → the profile's `SOUL.md`; `MEMORY.md`, `USER.md` and daily memory files → memory entries; command approvals → `command_allowlist`; skills from the workspace, `~/.openclaw/skills`, `~/.agents/skills` → `skills/openclaw-imports/`; default model, custom providers, agent behaviour, MCP servers, TTS and messaging settings → `config.yaml` / `.env` (OpenClaw's workspace folder becomes `terminal.cwd`, unless it is inside the OpenClaw directory); docs with no Hermes equivalent are archived in the migration report directory. The full mapping is in the [Migrate from OpenClaw guide](https://hermes-agent.nousresearch.com/docs/guides/migrate-from-openclaw).
+**What maps where, in short:** `SOUL.md` → the profile's `SOUL.md`; `MEMORY.md`, `USER.md` and daily memory files → memory entries; command approvals → `command_allowlist`; skills from the workspace, `~/.openclaw/skills`, `~/.agents/skills` → `skills/openclaw-imports/`; default model, custom providers, agent behaviour, MCP servers, TTS and messaging settings → `config.yaml` / `.env` (OpenClaw's workspace folder becomes `terminal.cwd`, unless it is inside the OpenClaw directory); docs with no Thor equivalent are archived in the migration report directory. The full mapping is in the [Migrate from OpenClaw guide](https://hermes-agent.nousresearch.com/docs/guides/migrate-from-openclaw).
 
-**The skill.** The plugin ships the `openclaw-migration` skill (`agent-importers:openclaw-migration`): ask Hermes to migrate from OpenClaw and it runs a guided dry run, asks about conflicts, workspace instructions and secrets, then executes the same migration script (`skills/openclaw-migration/scripts/openclaw_to_hermes.py`).
+**The skill.** The plugin ships the `openclaw-migration` skill (`agent-importers:openclaw-migration`): ask Thor to migrate from OpenClaw and it runs a guided dry run, asks about conflicts, workspace instructions and secrets, then executes the same migration script (`skills/openclaw-migration/scripts/openclaw_to_hermes.py`).
 
 ## Grok Bot
 
@@ -88,7 +88,7 @@ Grok Bot keeps your Bots, routines and skills in its cloud account and has no ex
 Bot exports itself:
 
 1. Run `hermes import-agent grok-bot`. With no export yet, it prints a message (also saved as
-   `grok-bot-import/export-prompt.txt` in your Hermes home).
+   `grok-bot-import/export-prompt.txt` in your Thor home).
 2. Paste that message into a Bot's chat. The Bot writes `grok-bot-export.json` and attaches it, or
    replies with one JSON code block. Nothing in Grok Bot changes. Repeat for each Bot.
 3. Download the file (or paste the Bot's whole reply into a text file) and run
@@ -102,20 +102,20 @@ reads its local cache (Bot names, and routine names from recent chats; never its
 the Bots to export and to flag a routine a Bot created but left out of its export. The app keeps no
 routine schedules, skills or memory locally, which is why the Bot still exports itself.
 
-| Grok Bot | Hermes |
+| Grok Bot | Thor |
 |---|---|
 | Routine on a schedule | Cron job `<Bot>: <routine>` with the same cron expression, time zone and skills, **created paused** |
 | Routine on an event (Slack, GitHub, Linear, Sentry, PagerDuty, email, webhook) | Not scheduled: its full instruction and trigger go to `grok-bot-import/<bot>-event-routines.md` to rebuild |
 | Skills | `skills/grok-bot-imports/<name>/SKILL.md` |
 | What the Bot remembers | Memory entries in `memories/MEMORY.md` |
 | Facts about you | `memories/USER.md` |
-| The Bot's role and lasting rules | `SOUL.md` when it still holds Hermes' default, else memory entries |
-| Apps with a remote MCP URL | `mcp_servers` in `config.yaml` (sign in again in Hermes) |
+| The Bot's role and lasting rules | `SOUL.md` when it still holds Thor' default, else memory entries |
+| Apps with a remote MCP URL | `mcp_servers` in `config.yaml` (sign in again in Thor) |
 | Other connected apps | Listed in the report; their logins stay in Grok Bot |
 
 Routines arrive paused because the Grok copy keeps running until you turn it off; two live copies
 would do the work twice. Turn the routine off in Grok Bot, then `hermes cron resume <id>` (the import
-prints each id). `--activate-routines` creates them running instead. Cron output stays in Hermes
+prints each id). `--activate-routines` creates them running instead. Cron output stays in Thor
 until you pick a destination: `hermes cron edit <id> --deliver telegram` (or discord, slack, ...).
 
 Several Bots in one export are offered a profile each (recommended). Each Bot then gets its own
@@ -144,11 +144,11 @@ folder, opened read-only, so OpenBot can stay running) and each agent's workspac
 `~/OpenBot/Agents`. Every agent imports into the active profile; `--bot <name>` picks agents, and
 `hermes -p <profile> import-agent openbot --bot <name>` gives one agent its own profile.
 
-| OpenBot | Hermes |
+| OpenBot | Thor |
 |---|---|
 | Routine (hourly, daily, weekdays, weekly, monthly, interval, advanced, custom cron, one-time) | Cron job `<agent>: <routine>` with the same schedule and time zone, **created paused** (`--activate-routines` to create running) |
 | Routine with no schedule (run by hand, a script or a webhook) | Listed in `openbot-import/<agent>-event-routines.md` |
-| Agent description (its role) | `SOUL.md` when it still holds Hermes' default and one agent is imported, else memory entries |
+| Agent description (its role) | `SOUL.md` when it still holds Thor' default and one agent is imported, else memory entries |
 | Agent memories | Memory entries in `memories/MEMORY.md` |
 | Workspace skills (`.agents/skills`, `.claude/skills`, `.opencode`, `.gemini`, `.cursor`, `.cline`, `.clinerules`) | `skills/openbot-imports/<name>/` (OpenBot's bundled skills stay behind) |
 | MCP servers | `mcp_servers` in `config.yaml`, secret-looking env vars and headers stripped and listed |
@@ -160,7 +160,7 @@ its routines until you turn them off, so turn each off there, then `hermes cron 
 
 ### Claude Code (`~/.claude`)
 
-| Claude Code | Hermes |
+| Claude Code | Thor |
 |---|---|
 | `CLAUDE.md` | Memory entries in `memories/MEMORY.md` |
 | `settings.json` `permissions.allow` (`Bash(...)` rules) | `command_allowlist` in `config.yaml` |
@@ -173,7 +173,7 @@ Claude's `Bash(npm run test:*)` prefix rules become `npm run test*` globs. Non-`
 
 ### Codex CLI (`~/.codex`)
 
-| Codex | Hermes |
+| Codex | Thor |
 |---|---|
 | `AGENTS.md` | Memory entries in `memories/MEMORY.md` |
 | `config.toml` `[mcp_servers.*]` | `mcp_servers` in `config.yaml` |
@@ -182,7 +182,7 @@ Claude's `Bash(npm run test:*)` prefix rules become `npm run test*` globs. Non-`
 
 ### Cursor (`~/.cursor`)
 
-| Cursor | Hermes |
+| Cursor | Thor |
 |---|---|
 | `AGENTS.md` | Memory entries in `memories/MEMORY.md` |
 | `rules/**/*.md`, `rules/**/*.mdc` (User Rules) | Memory entries in `memories/MEMORY.md` |
@@ -214,7 +214,7 @@ Every successful import registers its source in the profile's `import-sync.json`
 
 ## Compatibility
 
-On a Hermes version that still has `import-agent` built in, this plugin's `import-agent` stays inert and the built-in command runs. Likewise, on a version that still has `hermes claw` built in, the plugin registers neither `claw` nor its copy of the `openclaw-migration` skill; the built-in ones run.
+On a Thor version that still has `import-agent` built in, this plugin's `import-agent` stays inert and the built-in command runs. Likewise, on a version that still has `hermes claw` built in, the plugin registers neither `claw` nor its copy of the `openclaw-migration` skill; the built-in ones run.
 
 ## License
 

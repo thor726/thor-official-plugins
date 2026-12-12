@@ -2,7 +2,7 @@
   "name": "hermes-meshy-desktop",
   "version": "0.5.1",
   "private": true,
-  "description": "Meshy 3D viewer for Hermes Desktop: inline transcript cards, a gallery tab and a credit chip, rendered with three.js.",
+  "description": "Meshy 3D viewer for Thor Desktop: inline transcript cards, a gallery tab and a credit chip, rendered with three.js.",
   "license": "MIT",
   "type": "module",
   "scripts": {

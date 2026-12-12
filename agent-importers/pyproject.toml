@@ -1,10 +1,10 @@
 [project]
 name = "hermes-agent-importers"
 version = "1.2.3"
-description = "hermes import-agent: import OpenClaw, Claude Code, Codex CLI and Cursor setups into Hermes Agent (official plugin; keeps the hermes claw spelling)"
+description = "hermes import-agent: import OpenClaw, Claude Code, Codex CLI and Cursor setups into Thor Agent (official plugin; keeps the hermes claw spelling)"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Nous Research" }]
+authors = [{ name = "Thor Labs" }]
 requires-python = ">=3.11"
 dependencies = []
 

@@ -645,7 +645,7 @@ const ACTION_ICONS: Record<string, string> = {
 }
 
 /** "Next ▾": the follow-ups Meshy supports for this task, each labelled with its real credit cost. A pick
- *  SENDS a chat message: the agent runs the tool behind Hermes' approval card, so nothing here spends. */
+ *  SENDS a chat message: the agent runs the tool behind Thor' approval card, so nothing here spends. */
 export function ActionMenu({ rest, task, chat }: { rest: Rest; task: string; chat: ChatSender }) {
   const [data, setData] = useState<ActionsPayload | null>(null)
   const [error, setError] = useState<null | string>(null)

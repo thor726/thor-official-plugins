@@ -1,4 +1,4 @@
-"""Run the standalone security CLI without importing Hermes."""
+"""Run the standalone security CLI without importing Thor."""
 from .cli import main
 
 if __name__ == "__main__":

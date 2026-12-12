@@ -1,6 +1,6 @@
-# Contributing to the Hermes Official Plugins
+# Contributing to the Thor Official Plugins
 
-Thanks for helping. Each top-level directory is one self-contained Hermes plugin.
+Thanks for helping. Each top-level directory is one self-contained Thor plugin.
 
 ## Making a change
 
@@ -21,4 +21,4 @@ Merging to `main` does not ship anything to users. The release is the catalog pi
 
 ## Adding a plugin
 
-Official plugins are maintained by Nous Research. Add a directory with `plugin.yaml`, `__init__.py`, `pyproject.toml`, `README.md` and `tests/`, plus a 1200x600 card in `assets/<name>.jpg`, and add it to the table in the top-level README. Third-party plugins belong in their author's repo and enter the [plugin catalog](https://github.com/NousResearch/hermes-agent/tree/main/plugin-catalog) from there.
+Official plugins are maintained by Thor Labs. Add a directory with `plugin.yaml`, `__init__.py`, `pyproject.toml`, `README.md` and `tests/`, plus a 1200x600 card in `assets/<name>.jpg`, and add it to the table in the top-level README. Third-party plugins belong in their author's repo and enter the [plugin catalog](https://github.com/NousResearch/hermes-agent/tree/main/plugin-catalog) from there.

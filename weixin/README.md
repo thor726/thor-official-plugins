@@ -1,30 +1,30 @@
-<p align="center"><img src="../assets/weixin.jpg" alt="Weixin: official Hermes Agent plugin" width="100%"></p>
+<p align="center"><img src="../assets/weixin.jpg" alt="Weixin: official Thor Agent plugin" width="100%"></p>
 
-# Weixin (personal WeChat) for Hermes Agent
+# Weixin (personal WeChat) for Thor Agent
 
-> Part of the [Hermes Official Plugins](../README.md), Nous Research's official plugins for Hermes Agent. Formerly built into [Hermes Agent](https://github.com/NousResearch/hermes-agent) core (`plugins/platforms/weixin`); this directory carries its full history.
+> Part of the [Thor Official Plugins](../README.md), Thor Labs's official plugins for Thor Agent. Formerly built into [Thor Agent](https://github.com/NousResearch/hermes-agent) core (`plugins/platforms/weixin`); this directory carries its full history.
 
-Gateway platform `weixin`: connects a personal WeChat account to Hermes through Tencent's iLink Bot API.
+Gateway platform `weixin`: connects a personal WeChat account to Thor through Tencent's iLink Bot API.
 It long-polls `getupdates` for inbound messages, echoes each peer's `context_token` on replies, and moves
 images, video, voice and documents through the AES-128-ECB encrypted CDN. Cron jobs and `send_message`
 deliver with `deliver=weixin` (home channel `WEIXIN_HOME_CHANNEL`), with or without a running gateway.
 
-This plugin is **installed and enabled by default on every Hermes home** (catalog `default: true`). It does
+This plugin is **installed and enabled by default on every Thor home** (catalog `default: true`). It does
 nothing until you log in: with no `WEIXIN_*` credentials the gateway never starts the adapter.
 
-**If you already used Weixin with Hermes, you don't need to change anything:** same platform name, same
+**If you already used Weixin with Thor, you don't need to change anything:** same platform name, same
 `WEIXIN_*` env vars, same `platforms.weixin` config keys, same QR-login account files under
 `<HERMES_HOME>/weixin/accounts/`. `hermes update` (or the first start after updating) installs it for you.
 
 ## Install
 
-It is already there on a current Hermes. To reinstall after removing it:
+It is already there on a current Thor. To reinstall after removing it:
 
 ```bash
 hermes plugins install weixin
 ```
 
-Python dependencies: `aiohttp` and `cryptography` (resolved under Hermes's own pins). Needs Hermes Agent `0.22.3` or newer.
+Python dependencies: `aiohttp` and `cryptography` (resolved under Thor's own pins). Needs Thor Agent `0.22.3` or newer.
 
 ## Set up
 
@@ -32,7 +32,7 @@ Python dependencies: `aiohttp` and `cryptography` (resolved under Hermes's own p
 hermes gateway setup   # pick Weixin / WeChat
 ```
 
-The wizard opens Tencent's iLink QR login in the terminal; scan and confirm with WeChat. Hermes saves
+The wizard opens Tencent's iLink QR login in the terminal; scan and confirm with WeChat. Thor saves
 `WEIXIN_ACCOUNT_ID`, `WEIXIN_TOKEN` and `WEIXIN_BASE_URL` to the profile's `.env`, then asks how DMs and
 groups are authorized.
 

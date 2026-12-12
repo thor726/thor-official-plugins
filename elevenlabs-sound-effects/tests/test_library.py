@@ -278,7 +278,7 @@ def _write_tone(path: Path, seconds: float = 0.5, rate: int = 48000) -> None:
         out.writeframes(b"".join(struct.pack("<h", int(12000 * math.sin(2 * math.pi * 440 * i / rate)))
                                  for i in range(int(seconds * rate))))
 
-# How a generated sound reaches the user: the plain ``MEDIA:`` line, which every surface plays. Hermes
+# How a generated sound reaches the user: the plain ``MEDIA:`` line, which every surface plays. Thor
 # Desktop upgrades it to the plugin's sound card by itself (its tool-media renderer seam maps the path to
 # the tool call that produced it). The length reported is the length of the audio ElevenLabs returned.
 

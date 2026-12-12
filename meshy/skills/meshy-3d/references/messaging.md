@@ -41,7 +41,7 @@ silent for all of it. On a messaging platform:
    (text or image to 3D 180, refine 150, rig or animation 120, remesh or convert 60).
    `background=true` and `notify_on_complete=true` are both required: a sleep without them runs in
    the foreground and holds the chat exactly like `wait: true`. When the
-   sleep exits, Hermes posts its completion into this chat as a new turn for you; the command line
+   sleep exits, Thor posts its completion into this chat as a new turn for you; the command line
    in that message carries the task id.
 3. On that turn, check once: `meshy_get_task_status` with `wait: false`. Finished: deliver it
    (download, thumbnail, file, next steps). Still running: arm one more sleep sized from its

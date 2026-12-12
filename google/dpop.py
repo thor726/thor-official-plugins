@@ -1,6 +1,6 @@
 """RFC 9449 ES256 DPoP proof generation, verification, clock-skew parsing, and Google OIDC checks.
 
-Pure helper module with zero private Hermes core imports and lazy ``cryptography`` imports so
+Pure helper module with zero private Thor core imports and lazy ``cryptography`` imports so
 provider discovery stays fast and works in minimal environments.
 """
 
@@ -271,7 +271,7 @@ def validate_granted_scopes(
     if required_scope not in granted:
         raise _google_err(
             "Google AI Ultra quota access was not granted during sign-in. "
-            "Sign in again and approve the requested permissions so Hermes can use your Google AI Ultra plan.",
+            "Sign in again and approve the requested permissions so Thor can use your Google AI Ultra plan.",
             "google_scope_not_granted",
             relogin=True,
         )

@@ -1,4 +1,4 @@
-"""#329: one Hermes process runs at most ``max_concurrent`` Claude Code turn processes at once.
+"""#329: one Thor process runs at most ``max_concurrent`` Claude Code turn processes at once.
 
 Each fake native records when it starts and exits and how many fakes were alive when it started, in its own
 log file: appends from several processes to one file are not atomic on Windows and lose lines.

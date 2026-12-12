@@ -1,10 +1,10 @@
 [project]
 name = "hermes-google-meet"
 version = "0.4.1"
-description = "Google Meet bot for Hermes Agent: join, transcribe, speak, follow up (official plugin)"
+description = "Google Meet bot for Thor Agent: join, transcribe, speak, follow up (official plugin)"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Nous Research" }]
+authors = [{ name = "Thor Labs" }]
 requires-python = ">=3.11"
 dependencies = [
   "playwright==1.64.0; sys_platform != 'android'",

@@ -34,7 +34,7 @@ export interface TrackRecord {
   /** Added by the backend. */
   ext: string
   exists: boolean
-  /** Absolute path on the Hermes host (which may be another machine). */
+  /** Absolute path on the Thor host (which may be another machine). */
   path: null | string
   size: null | number
 }

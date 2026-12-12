@@ -29,10 +29,10 @@ router = APIRouter()
 
 
 def home(requested=None):
-    """The Hermes home of the profile a request is for. In the dashboard process Hermes binds the
+    """The Thor home of the profile a request is for. In the dashboard process Thor binds the
     home ?profile= names (every supported version), and that binding wins. A profile's plugin host
     (plugins.isolation: host) binds nothing and runs in its profile's home: it reads ?profile=
-    here, and without one serves the process home, as after Hermes 0.22.2, which forwards a
+    here, and without one serves the process home, as after Thor 0.22.2, which forwards a
     secondary profile's requests to its host without ?profile=."""
     from hermes_constants import (
         PROFILE_ID_RE,
@@ -58,7 +58,7 @@ def home(requested=None):
 
 
 def profile_names():
-    """default and every live named profile, as Hermes lists them."""
+    """default and every live named profile, as Thor lists them."""
     from hermes_constants import (
         PROFILE_ID_RE,
         get_default_hermes_root,

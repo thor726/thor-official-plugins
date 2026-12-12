@@ -1,4 +1,4 @@
-"""Tests for the OpenClaw→Hermes migration hardening features (ported from core's
+"""Tests for the OpenClaw→Thor migration hardening features (ported from core's
 ``tests/skills/test_openclaw_migration_hardening.py``).
 
 Covers the changes in the "claw migrate hardening" PR:

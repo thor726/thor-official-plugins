@@ -3,7 +3,7 @@
   "label": "Security",
   "version": "0.1.6",
   "description": "Local repository security review with evidence, coverage, and controlled validation.",
-  "author": "NousResearch",
+  "author": "Thor Labs",
   "license": "Apache-2.0",
   "kind": "standalone",
   "manifest_version": 1,

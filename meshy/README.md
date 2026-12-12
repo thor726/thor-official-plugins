@@ -1,10 +1,10 @@
-<p align="center"><img src="../assets/meshy.jpg" alt="Meshy: official Hermes Agent plugin" width="100%"></p>
+<p align="center"><img src="../assets/meshy.jpg" alt="Meshy: official Thor Agent plugin" width="100%"></p>
 
 # Meshy
 
-> Part of [Hermes Official Plugins](../README.md), Nous Research's official plugins for Hermes Agent.
+> Part of [Thor Official Plugins](../README.md), Thor Labs's official plugins for Thor Agent.
 
-Make 3D models from Hermes with [Meshy](https://www.meshy.ai): text or image to 3D,
+Make 3D models from Thor with [Meshy](https://www.meshy.ai): text or image to 3D,
 texturing, remeshing, rigging, animation, format conversion, real-world resizing, UV
 unwrapping, 2D concept images, and 3D-print preparation (printability analysis and repair,
 multicolor 3MF, splitting into printable parts, slicer handoff, Creative Lab products).
@@ -17,17 +17,17 @@ This is a portable [Agent Plugins v1](https://agent-plugins.org) package. One in
   while the plugin is enabled. No `mcp_servers` edit in config.yaml.
 - `skills/meshy-3d/`: a workflow skill. It carries the server's own routing rules (cost
   confirmation, never re-creating an uncertain task, choosing the output format first, the
-  scenario playbooks), because Hermes does not pass MCP server instructions to the model, plus
+  scenario playbooks), because Thor does not pass MCP server instructions to the model, plus
   a tool table generated from a live `tools/list`.
 
 ## Install
 
 ```bash
-hermes plugins install meshy        # from the Nous plugin catalog
+hermes plugins install meshy        # from the Thor Labs plugin catalog
 hermes plugins enable meshy
 ```
 
-Then add your Meshy API key. In Hermes Desktop: **Settings → Plugins → Meshy** (or the gear on
+Then add your Meshy API key. In Thor Desktop: **Settings → Plugins → Meshy** (or the gear on
 the plugin's row in Capabilities → Plugins), paste it into *Meshy API key*, Save. The running Meshy
 server restarts with the new key on its own. Without Desktop, either of these does the same:
 
@@ -46,16 +46,16 @@ into npm's cache.
 ## Spending credits: approval
 
 Most Meshy tools spend credits (5–62 per call; the skill's `references/tools.md` lists the
-prices). The plugin marks the server `trust: untrusted`, so Hermes asks before every
+prices). The plugin marks the server `trust: untrusted`, so Thor asks before every
 write-capable call (creates, downloads, cancels). Read-only tools (balance, usage, task status and
 lists, the animation library, slicer detection) run without a prompt. The skill also tells the agent
 to state the cost and get your yes before any paid call. Unattended runs (cron, `hermes chat -q`, a
 gateway with no approver) cannot approve, so with the default settings paid calls are refused there.
 The settings under [Full creative control](#full-creative-control-no-prompts) change that.
 
-What the prompt's answers cover depends on your Hermes build:
+What the prompt's answers cover depends on your Thor build:
 
-| Answer | Hermes builds after v0.22.5 | v0.22.5 and older |
+| Answer | Thor builds after v0.22.5 | v0.22.5 and older |
 |---|---|---|
 | Allow once | this call | this call |
 | Allow for this session | that tool, for the rest of this chat | this call only |
@@ -67,12 +67,12 @@ The plugin also declares what each Meshy tool costs (Meshy's API price list; ran
 or texture size changes the price) and a 200-credit spend limit per chat. The prompt then reads
 "Costs about 5–25 credits" plus what the chat has spent. A call that would take the chat past the
 limit always asks, even for a tool you allowed for the session or always, and that prompt offers
-only Once or Deny: each further paid call in that chat asks again. Hermes builds without MCP tool
+only Once or Deny: each further paid call in that chat asks again. Thor builds without MCP tool
 costs ignore the declaration.
 
 ### Full creative control (no prompts)
 
-1. **Skip the trust prompt.** On Hermes builds after v0.22.5, YOLO mode skips it: `/yolo` for the
+1. **Skip the trust prompt.** On Thor builds after v0.22.5, YOLO mode skips it: `/yolo` for the
    current chat, `hermes --yolo` for that process, or `approvals.mode: off` in `config.yaml` for the
    whole profile (`HERMES_YOLO_MODE=1` works too). Or answer **Always** once per tool you want to run
    freely. On any build, the override in step 2 also drops it, unless it keeps `trust: untrusted`.
@@ -89,7 +89,7 @@ costs ignore the declaration.
        args: ["-y", "@meshy-ai/meshy-mcp-server@0.6.5"]
        env:
          MESHY_API_KEY: ${MESHY_API_KEY}
-       timeout: 1500        # Creative Lab and status waits outlast Hermes' 300 s default
+       timeout: 1500        # Creative Lab and status waits outlast Thor' 300 s default
        spend_limit: 0       # 0 = no per-chat limit; or a number of credits, e.g. 1000
        trust: untrusted     # keeps the per-call prompt; delete this line for no prompts at all
    ```
@@ -97,7 +97,7 @@ costs ignore the declaration.
    `${PLUGIN_DATA}` is not expanded in `config.yaml`, so the override cannot keep the plugin's own
    working folder. Without `cwd`, a download the agent makes without `save_to` lands in
    `meshy_output/` in the folder the server was started in: the session's terminal folder at the
-   moment Hermes started the server, else the folder Hermes was started in. It is not re-read per
+   moment Thor started the server, else the folder Thor was started in. It is not re-read per
    chat. The skill always passes an absolute `save_to`, and you can name a folder in your request. To pin one folder, set `cwd: ${userHome}/Meshy` (create it first).
 
 These settings apply to unattended runs too (cron jobs, `hermes chat -q`, a gateway with no
@@ -113,7 +113,7 @@ Prompts come back after `/yolo` is turned off, or after you delete the override 
 
 A Meshy job takes minutes: `meshy_get_task_status` waits up to 300 s per call and Creative Lab waits
 through two stages of up to 600 s each. The plugin declares a 1,500 s call timeout for its server
-(`timeout` in `plugin.json`), so Hermes does not cut those waits off at its 300 s MCP default.
+(`timeout` in `plugin.json`), so Thor does not cut those waits off at its 300 s MCP default.
 
 In Telegram, Discord, Slack and other chat apps the skill has the agent reply "started, about N
 min" and end its turn, with a background timer that brings it back to check and deliver, so the chat
@@ -149,7 +149,7 @@ Desktop applies a saved change immediately; nothing needs a restart. The agent r
 `blender_handoff`, `default_detail` and `blender_path` when it needs them, so a change counts from
 the next Meshy job.
 
-## Hermes Desktop
+## Thor Desktop
 
 Turn on the plugin's **Desktop** switch in Capabilities → Plugins (Desktop halves are opt-in) and
 you get, rendered with stock three.js:
@@ -167,9 +167,9 @@ you get, rendered with stock three.js:
 - **Meshy 3D gallery** (status-bar chip or ⌘K → "Meshy: open 3D gallery"): your recent
   generations and the models on this machine next to a full viewer, with the same Download menu
   for any model whose Meshy task is known. "Meshy: view a 3D model file…" opens a GLB, glTF, FBX,
-  OBJ (with its .mtl and texture beside it), STL, USDZ or 3MF; against a remote Hermes it sends the
+  OBJ (with its .mtl and texture beside it), STL, USDZ or 3MF; against a remote Thor it sends the
   file you pick to that machine (stored in the plugin's `uploads/` folder) instead of a local path.
-  The saved-files list ("On this machine", or "On <connection>" for a remote Hermes) shows every
+  The saved-files list ("On this machine", or "On <connection>" for a remote Thor) shows every
   format Meshy saved, BLEND included (listed without a 3D preview), and lists the plugin's
   `meshy_output/` plus every model the viewer has opened or
   saved elsewhere (a project folder): a small per-profile index, `asset-index.json` in the plugin's
@@ -187,7 +187,7 @@ you get, rendered with stock three.js:
   `provenance.json` in its data folder (prompt, settings, parent task, the image path or the image
   URL without its query string; 2,000 entries). Models made before this or from another machine
   show what Meshy and the download folder still know.
-  On a remote Hermes, "Show in folder" cannot open that machine's folders: Desktop shows where the
+  On a remote Thor, "Show in folder" cannot open that machine's folders: Desktop shows where the
   file is and copies the path instead. Binary USDZ (USDC) does not preview yet (three.js's reader is
   a stub); open the GLB.
 - **Credit chip** in the status bar, refreshed after every Meshy tool call.
@@ -216,20 +216,20 @@ of models stays light.
 
 ### Development
 
-From `meshy/`, run the backend regression tests against a sibling Hermes checkout:
+From `meshy/`, run the backend regression tests against a sibling Thor checkout:
 
 ```bash
 PYTHONPATH=../../hermes-agent python -m pytest tests/test_plugin_api.py -q
 ```
 
-Use the latest patched Node.js 24 LTS release, supported by Hermes Desktop.
+Use the latest patched Node.js 24 LTS release, supported by Thor Desktop.
 Run `npm ci`, `npm run test:gallery`, and `npm run typecheck`.
 After renderer changes, run `npm run build` and commit the generated `desktop/plugin.js`.
 
 ## Tools
 
-28 tools (about 19K tokens of schemas), loaded on demand through Hermes' tool search, so they
-cost nothing in the prompt until used. Hermes exposes them as `mcp__meshy__<tool>`:
+28 tools (about 19K tokens of schemas), loaded on demand through Thor' tool search, so they
+cost nothing in the prompt until used. Thor exposes them as `mcp__meshy__<tool>`:
 
 Generation: `meshy_text_to_3d`, `meshy_text_to_3d_refine`, `meshy_image_to_3d`,
 `meshy_multi_image_to_3d`, `meshy_text_to_image`, `meshy_image_to_image`.
@@ -246,7 +246,7 @@ Tasks and account: `meshy_get_task_status`, `meshy_list_tasks`, `meshy_list_mode
 - The server sends prompts, images you reference by path or URL, and models to Meshy's API
   (`api.meshy.ai`) under your key. It sends no analytics of its own; requests carry a
   `meshy-mcp-server/<version>` user agent.
-- Hermes passes MCP servers a filtered environment; this server gets only `MESHY_API_KEY`
+- Thor passes MCP servers a filtered environment; this server gets only `MESHY_API_KEY`
   from your profile, filled in when the server starts.
 
 ## Why local and not a hosted URL

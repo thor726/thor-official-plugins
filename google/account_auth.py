@@ -9,7 +9,7 @@ Security boundaries:
   Gemini API inference requests and never to ``POST https://oauth2.googleapis.com/revoke``).
 - OAuth access tokens, refresh tokens, client secrets, PKCE verifiers, and DPoP private keys are
   never logged, printed, or exported into agent subprocess environments.
-- Zero private Hermes core imports and lazy ``httpx`` / ``cryptography`` imports so provider
+- Zero private Thor core imports and lazy ``httpx`` / ``cryptography`` imports so provider
   discovery remains lightweight and standalone-ready.
 """
 
@@ -76,7 +76,7 @@ _DESKTOP_CONFIG_LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 _TERMINAL_REFRESH_ERRORS = frozenset({"invalid_grant", "unauthorized_client"})
 _CACHE_MAX_AGE_RE = re.compile(r"(?:^|,)\s*max-age\s*=\s*(\d+)\b", re.IGNORECASE)
 
-# The plugin's own Hermes-prefixed secret env names, declared as the profile's ``secret_env_vars`` so
+# The plugin's own Thor-prefixed secret env names, declared as the profile's ``secret_env_vars`` so
 # core strips them from every spawned subprocess. Generic names (``GOOGLE_OAUTH_*``, ``USER_OAUTH_*``)
 # stay out so a user's own scripts are never affected.
 GOOGLE_PROFILE_SECRET_ENV_VARS: tuple[str, ...] = (
@@ -203,7 +203,7 @@ def fetch_desktop_oauth_config(
     http_get: Optional[Callable[..., Any]] = None,
     now_fn: Callable[[], float] = time.monotonic,
 ) -> tuple[str, str]:
-    """Fetch and cache ``(client_id, client_secret)`` from Nous Portal's unauthenticated desktop-config route.
+    """Fetch and cache ``(client_id, client_secret)`` from upstream portal's unauthenticated desktop-config route.
 
     Returns ``("", "")`` only when ``HERMES_GOOGLE_DESKTOP_CONFIG_URL`` explicitly disables remote lookup.
     When *allow_stale_on_error* is True (and *force_refresh* is False), a transient network/429/5xx
@@ -260,7 +260,7 @@ def fetch_desktop_oauth_config(
         if status == 404:
             if for_refresh:
                 raise _err(
-                    "Google Desktop OAuth configuration is temporarily unavailable on Nous Portal (HTTP 404); "
+                    "Google Desktop OAuth configuration is temporarily unavailable on upstream portal (HTTP 404); "
                     "stored credentials were kept.",
                     "desktop_config_unavailable",
                     relogin=False,
@@ -331,7 +331,7 @@ def _resolve_desktop_client_credentials(
     from_remote = False
     remote_cid = ""
 
-    # Never pair Nous Portal's desktop secret with a custom/fork client_id.
+    # Never pair upstream portal's desktop secret with a custom/fork client_id.
     can_use_portal = not desired_cid or desired_cid == DEFAULT_GOOGLE_DESKTOP_CLIENT_ID
     if not csec and can_use_portal and _is_google_token_endpoint(token_url):
         remote_cid, remote_csec = fetch_desktop_oauth_config(

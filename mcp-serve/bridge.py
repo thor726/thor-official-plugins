@@ -1,14 +1,14 @@
 """
-Hermes MCP Server — expose messaging conversations as MCP tools (`hermes mcp-serve`).
+Thor MCP Server — expose messaging conversations as MCP tools (`hermes mcp-serve`).
 
 A stdio MCP server letting any MCP client (Claude Code, Cursor, Codex, ...) list
 conversations, read history, send messages, poll live events, and manage approvals.
-Matches OpenClaw's 9-tool channel bridge surface plus the Hermes-specific
+Matches OpenClaw's 9-tool channel bridge surface plus the Thor-specific
 channels_list. Client config: {"mcpServers": {"hermes": {"command": "hermes", "args": ["mcp-serve"]}}}
 
 Formerly ``mcp_serve.py`` in hermes-agent core (``hermes mcp serve``); the tool names, schemas and
 descriptions are unchanged. ``--tools`` (see :mod:`.hermes_tools`) also exposes a curated slice of
-Hermes' own tool surface; ``--tools-only`` serves that slice alone, with no messaging bridge.
+Thor' own tool surface; ``--tools-only`` serves that slice alone, with no messaging bridge.
 """
 
 from __future__ import annotations
@@ -306,7 +306,7 @@ def _latest_ts(messages) -> float:
 
 class EventBridge:
     """Background poller watching SessionDB for new messages, feeding an in-memory
-    event queue with waiter support (the Hermes analogue of OpenClaw's WebSocket
+    event queue with waiter support (the Thor analogue of OpenClaw's WebSocket
     gateway bridge, polling SQLite instead)."""
 
     def __init__(self):
@@ -785,7 +785,7 @@ class _ToolHandlers:
             try:
                 from gateway.outbound.send import send_message_tool
             except ModuleNotFoundError as exc:
-                # Older Hermes versions keep the sender in tools. Do not mask a
+                # Older Thor versions keep the sender in tools. Do not mask a
                 # missing dependency inside the new sender by falling back.
                 if exc.name not in ("gateway.outbound", "gateway.outbound.send"):
                     raise
@@ -866,16 +866,16 @@ _TOOL_NAMES = (
 # The plugin's pyproject declares mcp; a reinstall prepares its dependencies again.
 _MCP_INSTALL_HINT = "Reinstall the plugin: hermes plugins install mcp-serve --force"
 _BRIDGE_INSTRUCTIONS = (
-    "Hermes Agent messaging bridge. Use these tools to interact with "
+    "Thor Agent messaging bridge. Use these tools to interact with "
     "conversations across Telegram, Discord, Slack, WhatsApp, Signal, "
     "Matrix, and other connected platforms."
 )
 _TOOLS_INSTRUCTIONS = (
-    " Also exposes Hermes' own capabilities (web search/extract, "
+    " Also exposes Thor' own capabilities (web search/extract, "
     "vision analysis, image generation, skills and text-to-speech) as directly callable tools."
 )
 _TOOLS_ONLY_INSTRUCTIONS = (
-    "Hermes Agent tool face. Exposes Hermes' own capabilities (web search/extract, vision "
+    "Thor Agent tool face. Exposes Thor' own capabilities (web search/extract, vision "
     "analysis, image generation, skills and text-to-speech) as directly callable tools. No "
     "messaging, conversation or approval tools are served in this mode."
 )
@@ -906,9 +906,9 @@ def _wrap_mcp_error_result(fn):
 
 def create_mcp_server(event_bridge: Optional[EventBridge] = None, include_tools: bool = False,
                       tools_only: bool = False) -> MCPServer:
-    """Create and return the Hermes MCP server.
+    """Create and return the Thor MCP server.
 
-    *include_tools* (``--tools``) adds the curated Hermes tool surface
+    *include_tools* (``--tools``) adds the curated Thor tool surface
     (:data:`.hermes_tools.EXPOSED_TOOLS`) after the messaging bridge; *tools_only*
     (``--tools-only``) serves that surface **instead of** the bridge — the safe face
     without ``messages_send`` and the approval tools."""
@@ -924,13 +924,13 @@ def create_mcp_server(event_bridge: Optional[EventBridge] = None, include_tools:
     if tools_only or include_tools:
         from .hermes_tools import register_hermes_tools
         reserved = () if tools_only else _TOOL_NAMES
-        logger.info("exposed %d Hermes tools over MCP", register_hermes_tools(mcp, reserved=reserved))
+        logger.info("exposed %d Thor tools over MCP", register_hermes_tools(mcp, reserved=reserved))
     return mcp
 
 
 def run_mcp_server(verbose: bool = False, include_tools: bool = False, accept_hooks: bool = False,
                    tools_only: bool = False) -> None:
-    """Start the Hermes MCP server on stdio."""
+    """Start the Thor MCP server on stdio."""
     if not _MCP_SERVER_AVAILABLE:
         print(f"Error: MCP server requires the 'mcp' package.\n{_MCP_INSTALL_HINT}", file=sys.stderr)
         sys.exit(1)

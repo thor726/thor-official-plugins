@@ -39,7 +39,7 @@ from .tools import url_scheme_problem
 logger = logging.getLogger(__name__)
 
 # Title of the persistent notification outbound replies are posted as.
-NOTIFICATION_TITLE = "Hermes Agent"
+NOTIFICATION_TITLE = "Thor Agent"
 # A notify service name (``notify.<name>``): the form cron delivery targets take.
 _NOTIFY_SERVICE = re.compile(r"[a-z0-9_]+")
 
@@ -452,7 +452,7 @@ class HomeAssistantAdapter(BasePlatformAdapter):
         missing = _missing_gateway_internals(getattr(self, "gateway_runner", None))
         if missing:
             logger.warning(
-                "[%s] This Hermes core lacks gateway internals that cross-platform deliver uses (%s); "
+                "[%s] This Thor core lacks gateway internals that cross-platform deliver uses (%s); "
                 "deliver falls back to the Home Assistant notification until the plugin is updated",
                 self.name, ", ".join(missing),
             )

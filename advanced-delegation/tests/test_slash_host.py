@@ -1,5 +1,5 @@
 """``/delegation`` under ``plugins.isolation: host``: the plugin runs in a child process, and the save (and,
-with ``--now``, the rebuild of the chat's tools) still lands in the Hermes process the chat runs in
+with ``--now``, the rebuild of the chat's tools) still lands in the Thor process the chat runs in
 (``ctx.delegation_backends`` is a host remote facade). A handler that imported ``agent.delegation_backends``
 itself would act on the plugin host's own copy.
 
@@ -74,7 +74,7 @@ def test_hosted_now_on_a_core_before_apply_now_still_saves(hosted):
     # The older core's refusal of the keyword crosses the host wire as a TypeError; the plugin then saves.
     fn, home = hosted
     reply = _run(fn, "model_map --now")
-    assert "newer Hermes" in reply and _saved(home) == "model_map"
+    assert "newer Thor" in reply and _saved(home) == "model_map"
 
 
 @pytest.mark.skipif(not APPLY_NOW, reason="core without set_global_backend(apply_now=)")

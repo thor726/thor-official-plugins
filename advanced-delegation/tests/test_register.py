@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-pytest.importorskip("agent.delegation_provider", reason="Hermes core without pluggable delegation providers")
+pytest.importorskip("agent.delegation_provider", reason="Thor core without pluggable delegation providers")
 
 import advanced_delegation_plugin  # noqa: E402
 

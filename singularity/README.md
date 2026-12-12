@@ -1,10 +1,10 @@
-<p align="center"><img src="../assets/singularity.jpg" alt="Singularity/Apptainer: official Hermes Agent plugin" width="100%"></p>
+<p align="center"><img src="../assets/singularity.jpg" alt="Singularity/Apptainer: official Thor Agent plugin" width="100%"></p>
 
-# Singularity/Apptainer for Hermes Agent
+# Singularity/Apptainer for Thor Agent
 
-> Part of the [Hermes Official Plugins](../README.md), Nous Research's official plugins for Hermes Agent. Formerly built into Hermes core as `tools/environments/singularity.py`.
+> Part of the [Thor Official Plugins](../README.md), Thor Labs's official plugins for Thor Agent. Formerly built into Thor core as `tools/environments/singularity.py`.
 
-A terminal backend for [Hermes Agent](https://github.com/NousResearch/hermes-agent): the terminal,
+A terminal backend for [Thor Agent](https://github.com/NousResearch/hermes-agent): the terminal,
 file and code tools run inside a [Singularity/Apptainer](https://apptainer.org) container on this
 machine. It is meant for HPC clusters and shared machines where Docker isn't available.
 
@@ -13,7 +13,7 @@ machine. It is meant for HPC clusters and shared machines where Docker isn't ava
 - **Rootless:** runs as you, through `apptainer` (preferred) or `singularity`.
 - **Limits:** `terminal.container_cpu` and `terminal.container_memory` become `--cpus` / `--memory`.
 - **Persistence:** with `terminal.container_persistent: true` (the default) each session writes to an
-  overlay directory that outlives the container instance until the Hermes process exits; with `false`
+  overlay directory that outlives the container instance until the Thor process exits; with `false`
   writes go to a tmpfs and vanish with the instance.
 - **Screen and browser:** Bot Desktop, `computer_use` and the browser follow the terminal into the
   container (the image needs the desktop stack; `nousresearch/hermes-sandbox:desktop` has it).
@@ -26,7 +26,7 @@ hermes plugins install singularity
 
 or straight from this repo: `hermes plugins install NousResearch/hermes-official-plugins#singularity`.
 
-**Already used Singularity in Hermes?** You don't need to do anything. `hermes update`, or the first
+**Already used Singularity in Thor?** You don't need to do anything. `hermes update`, or the first
 start after updating, installs this plugin from the catalog for every profile whose `terminal.backend`
 is `singularity`. Your config keys and env vars are unchanged.
 
@@ -44,7 +44,7 @@ or pick **Singularity/Apptainer** in `hermes setup terminal`. Settings (all opti
 ```yaml
 terminal:
   backend: singularity
-  singularity_image: "docker://nousresearch/hermes-sandbox:desktop"  # default: Hermes' sandbox image
+  singularity_image: "docker://nousresearch/hermes-sandbox:desktop"  # default: Thor' sandbox image
   container_cpu: 1             # CPU cores (0 = no limit)
   container_memory: 5120       # MB (0 = no limit)
   container_persistent: true   # writable overlay per session (false = tmpfs)
@@ -75,5 +75,5 @@ cd singularity
 HERMES_AGENT_REPO=../../hermes-agent PYTHONPATH=../../hermes-agent python -m pytest -q
 ```
 
-On a Hermes core that still ships the built-in backend the plugin registers nothing (core reserves the
+On a Thor core that still ships the built-in backend the plugin registers nothing (core reserves the
 `singularity` name and serves it itself), so it is safe to install ahead of the core update.

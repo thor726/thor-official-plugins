@@ -114,7 +114,7 @@ def test_now_on_a_core_before_apply_now_saves_and_says_it_needs_a_newer_hermes(h
     fn, home = handler
     reply = _run(fn, "model_map --now")
     assert _saved(home) == "model_map"
-    assert "newer Hermes" in reply and "next session" in reply
+    assert "newer Thor" in reply and "next session" in reply
 
 
 def _agent():

@@ -1,13 +1,13 @@
-# No [build-system]: Hermes loads the plugin from its folder (relative imports only), and its
+# No [build-system]: Thor loads the plugin from its folder (relative imports only), and its
 # plugin manager keeps a buildable project's name in one uv workspace, so a buildable plugin
 # cannot be enabled in two profiles served by the same gateway.
 [project]
 name = "hermes-security"
 version = "0.1.6"
-description = "Local repository security review for Hermes"
+description = "Local repository security review for Thor"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
-authors = [{name = "Nous Research"}]
+authors = [{name = "Thor Labs"}]
 dependencies = []
 
 [project.urls]

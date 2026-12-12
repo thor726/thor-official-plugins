@@ -2,7 +2,7 @@
 
 Precedence everywhere relay settings are read:
   1. Explicit PlatformConfig.extra values (the operator's ``platforms.push`` in config.yaml).
-  2. Operator-configured environment / Hermes profile secret scope
+  2. Operator-configured environment / Thor profile secret scope
      (HERMES_MOBILE_PUSH_RELAY_URL, HERMES_MOBILE_PUSH_INSTALL_KEY).
   3. The plugin's own stored pairing in
      <profile_home>/plugin-data/hermes-mobile-push/pairing.json (mode 0600).
@@ -91,8 +91,8 @@ class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
 def open_relay_request(request, *, timeout):
     """Open a request to the push relay, which carries the install key as a bearer token.
 
-    Uses Hermes' ``open_credentialed_url`` (never forwards credentials to another origin on a
-    redirect); outside Hermes, or on one without it, refuses redirects altogether."""
+    Uses Thor' ``open_credentialed_url`` (never forwards credentials to another origin on a
+    redirect); outside Thor, or on one without it, refuses redirects altogether."""
     try:
         from hermes_cli.urllib_security import open_credentialed_url
     except ImportError:
@@ -202,7 +202,7 @@ def install_id_for_key(install_key: str) -> str:
 
 
 def active_home() -> Path:
-    """Active profile's Hermes home, matching push/privacy.py."""
+    """Active profile's Thor home, matching push/privacy.py."""
     try:
         from hermes_constants import get_hermes_home
         return Path(get_hermes_home())
@@ -217,11 +217,11 @@ def pairing_path(home=None) -> Path:
 
 
 def _scoped_secret(name: str):
-    """A credential from the active profile's secret scope, as Hermes' platform adapters read it.
+    """A credential from the active profile's secret scope, as Thor' platform adapters read it.
 
-    Prefers ``gateway.platforms._shared.get_scoped_secret`` once Hermes has loaded it. That wrapper
+    Prefers ``gateway.platforms._shared.get_scoped_secret`` once Thor has loaded it. That wrapper
     calls the ``agent.secret_scope.get_secret`` it imported (its private ``_scoped_get_secret``);
-    in a running Hermes that is the same function as ``sys.modules["agent.secret_scope"].get_secret``.
+    in a running Thor that is the same function as ``sys.modules["agent.secret_scope"].get_secret``.
     The identity check below only differs when something replaced ``agent.secret_scope`` after
     ``_shared`` was imported (the test suites' profile-scope stubs): then the wrapper would read the
     stale scope, so the replacement is read directly instead. Without the attribute (an older or
@@ -250,10 +250,10 @@ def _scoped_secret(name: str):
 
 
 def read_secret(name: str, default: str = "") -> str:
-    """Read a credential from Hermes' active profile secret scope, else os.environ."""
+    """Read a credential from Thor' active profile secret scope, else os.environ."""
     try:
         value = _scoped_secret(name)
-    except ImportError:  # outside Hermes, or a Hermes part missing: the process environment
+    except ImportError:  # outside Thor, or a Thor part missing: the process environment
         value = os.getenv(name)
     return str(value) if value else default
 
@@ -265,8 +265,8 @@ def read_stored_pairing(home=None, *, strict: bool = False) -> dict[str, str]:
     except Exception:
         if strict:
             raise
-        # No profile home to read from (Hermes names none here): no stored pairing.
-        logger.debug("No Hermes home for the stored push pairing", exc_info=True)
+        # No profile home to read from (Thor names none here): no stored pairing.
+        logger.debug("No Thor home for the stored push pairing", exc_info=True)
         return {}
     if not path.exists():
         return {}
@@ -387,10 +387,10 @@ def _same_home(home) -> bool:
 def configured_extra(home=None) -> dict[str, str]:
     """The relay fields the operator set in ``platforms.push`` of the profile's config.yaml.
 
-    Read with Hermes' own gateway config loader, the one the push adapter's config comes from.
+    Read with Thor' own gateway config loader, the one the push adapter's config comes from.
     Values that loader seeded from the environment (``_env_enablement`` in adapter.py) are the
-    environment's, so they are left out here. Empty outside Hermes, or when *home* is not the
-    profile Hermes is serving (its config is not this request's to read)."""
+    environment's, so they are left out here. Empty outside Thor, or when *home* is not the
+    profile Thor is serving (its config is not this request's to read)."""
     if home is not None and not _same_home(home):
         return {}
     try:

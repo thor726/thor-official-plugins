@@ -1,4 +1,4 @@
-"""The adapter's user-facing strings, in every language Hermes core shipped them in.
+"""The adapter's user-facing strings, in every language Thor core shipped them in.
 
 Core carried this key in its bundled ``locales/*.yaml`` until Weixin left core; the plugin keeps the same
 text and the same language choice (``HERMES_LANGUAGE`` from the profile's secrets, else

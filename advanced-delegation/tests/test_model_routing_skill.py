@@ -475,7 +475,7 @@ class _RecordingCtx:
 
 
 def test_register_ships_the_skill_with_the_providers():
-    pytest.importorskip("agent.delegation_provider", reason="Hermes core without pluggable delegation providers")
+    pytest.importorskip("agent.delegation_provider", reason="Thor core without pluggable delegation providers")
     ctx = _RecordingCtx()
     advanced_delegation_plugin.register(ctx)
     (skill,) = ctx.skills
@@ -485,7 +485,7 @@ def test_register_ships_the_skill_with_the_providers():
 
 
 def test_a_failing_skill_registration_keeps_the_delegation_modes(caplog):
-    pytest.importorskip("agent.delegation_provider", reason="Hermes core without pluggable delegation providers")
+    pytest.importorskip("agent.delegation_provider", reason="Thor core without pluggable delegation providers")
 
     class _FailingSkillCtx(_RecordingCtx):
         def __init__(self):
@@ -517,7 +517,7 @@ def test_no_skill_on_a_core_without_delegation_providers(monkeypatch, caplog):
 
 
 def test_skill_loads_through_the_real_plugin_manager(tmp_path, plugin_root):
-    pytest.importorskip("agent.delegation_provider", reason="Hermes core without pluggable delegation providers")
+    pytest.importorskip("agent.delegation_provider", reason="Thor core without pluggable delegation providers")
     import shutil
 
     import hermes_yaml as yaml

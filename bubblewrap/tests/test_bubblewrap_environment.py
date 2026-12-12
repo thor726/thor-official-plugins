@@ -180,7 +180,7 @@ class TestSandboxIntegration:
 
     def test_secret_export_reaches_the_next_command_but_never_the_snapshot_file(self, env):
         # Cores with an in-memory secret channel (LocalEnvironment._secret_handoff) hand the shell
-        # its pipes as fds; the sandbox passes them through bwrap. Hermes 0.23 keeps exports in the
+        # its pipes as fds; the sandbox passes them through bwrap. Thor 0.23 keeps exports in the
         # snapshot file, so only the carry-over holds there.
         assert env.execute("export HERMES_PROBE_TOKEN=s3cr3t-probe")["returncode"] == 0
         result = env.execute('printf %s "$HERMES_PROBE_TOKEN"')
@@ -1795,7 +1795,7 @@ class TestBindSourceGuard:
 
 
 # The terminal tool's own commands may follow a dead cwd. Later cores make that opt-in per call
-# (execute(allow_cwd_fallback=True), which the terminal tool passes); Hermes 0.23 always follows it.
+# (execute(allow_cwd_fallback=True), which the terminal tool passes); Thor 0.23 always follows it.
 TERMINAL_EXECUTE_KWARGS = (
     {"allow_cwd_fallback": True} if "allow_cwd_fallback" in inspect.signature(LocalEnvironment.execute).parameters
     else {})

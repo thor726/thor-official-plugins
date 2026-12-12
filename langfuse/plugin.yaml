@@ -3,14 +3,14 @@ label: Langfuse
 kind: standalone
 version: 2.1.0
 manifest_version: 2
-author: NousResearch
+author: Thor Labs
 homepage: https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse
 description: >
-  Langfuse observability for Hermes Agent: one trace per turn, one generation
-  per LLM call (usage and cost from Hermes' own pricing, including cache and
+  Langfuse observability for Thor Agent: one trace per turn, one generation
+  per LLM call (usage and cost from Thor' own pricing, including cache and
   reasoning tokens), one observation per tool call and subagent. Content
   capture is sanitized by default (metadata and full are opt-in). Formerly
-  built into Hermes core as observability/langfuse.
+  built into Thor core as observability/langfuse.
 requires_hermes: ">=0.21.7"
 provides_hooks:
   - pre_api_request

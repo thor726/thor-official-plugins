@@ -1,5 +1,5 @@
 /**
- * Memory Wiki — Hermes Agent dashboard plugin (source).
+ * Memory Wiki — Thor Agent dashboard plugin (source).
  *
  * Compiled to dashboard/dist/index.js by `npm run build` (esbuild, IIFE, React external via
  * window.__HERMES_PLUGIN_SDK__). Ported from web/src/pages/MemoryWikiPage.tsx in hermes-agent

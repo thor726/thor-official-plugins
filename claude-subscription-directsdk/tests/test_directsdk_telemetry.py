@@ -132,7 +132,7 @@ def test_a_multi_profile_gateway_reads_each_profiles_own_setting(profile, tmp_pa
 
 
 def test_manifest_declares_the_setting_under_the_key_the_code_reads():
-    """Hermes keys plugins.entries by the manifest name; the code must read that same entry."""
+    """Thor keys plugins.entries by the manifest name; the code must read that same entry."""
     from pathlib import Path
     from hermes_cli.plugins_settings import plugin_settings_fields
     import directsdk_setup

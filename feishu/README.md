@@ -1,8 +1,8 @@
-<p align="center"><img src="../assets/feishu.jpg" alt="Feishu / Lark: official Hermes Agent plugin" width="100%"></p>
+<p align="center"><img src="../assets/feishu.jpg" alt="Feishu / Lark: official Thor Agent plugin" width="100%"></p>
 
 # Feishu / Lark
 
-> Part of the [Hermes Official Plugins](../README.md), Nous Research's official plugins for Hermes Agent. Installed by default on every Hermes home and idle until configured: with no Feishu App ID and App Secret it connects nothing and adds no tools to the model.
+> Part of the [Thor Official Plugins](../README.md), Thor Labs's official plugins for Thor Agent. Installed by default on every Thor home and idle until configured: with no Feishu App ID and App Secret it connects nothing and adds no tools to the model.
 
 Formerly built into
 [hermes-agent](https://github.com/NousResearch/hermes-agent) core (`plugins/platforms/feishu`,
@@ -13,14 +13,14 @@ Everything an existing setup relies on is unchanged: platform name `feishu`, too
 `feishu_drive`, the tool names (`feishu_doc_read`, `feishu_drive_list_comments`,
 `feishu_drive_list_comment_replies`, `feishu_drive_reply_comment`, `feishu_drive_add_comment`), every
 `FEISHU_*` env var, the `platforms.feishu` config keys, `FEISHU_HOME_CHANNEL`, and the
-`feishu_comment_rules.json` / `feishu_comment_pairing.json` files. Hermes installs this plugin once on every
+`feishu_comment_rules.json` / `feishu_comment_pairing.json` files. Thor installs this plugin once on every
 home (a profile that used the built-in Feishu platform gets it on its first start after the update); remove it
 with `hermes plugins remove feishu` and it stays removed. Core's composite `hermes-feishu` toolset goes away with
 core.
 
 ## Install
 
-Nothing to do on a current Hermes: the plugin is installed by default. To get it back after removing it:
+Nothing to do on a current Thor: the plugin is installed by default. To get it back after removing it:
 
 ```bash
 hermes plugins install feishu
@@ -33,26 +33,26 @@ credentials are there; no reinstall.
 
 The plugin's Python dependencies (`lark-oapi`, `qrcode`) come from its `pyproject.toml` at install time.
 
-Installs on Hermes 0.23.4 and later (stable and canary). While a Hermes core still ships its own Feishu
+Installs on Thor 0.23.4 and later (stable and canary). While a Thor core still ships its own Feishu
 support (adapter and `feishu_*` tools), that support keeps serving and the plugin stays inactive: it registers
-nothing and logs one debug line (`the plugin stays inactive until core drops it`). The first Hermes without the
+nothing and logs one debug line (`the plugin stays inactive until core drops it`). The first Thor without the
 built-in Feishu loads the plugin's adapter and tools instead, with the same settings and tool names. The check is whether core's Feishu files are present (`plugins/platforms/feishu/` or
 `tools/feishu_doc_tool.py`), not whether core's built-in Feishu is enabled.
 
 ## Setup
-Hermes Agent integrates with Feishu and Lark as a full-featured bot. Once connected, you can chat with the agent in direct messages or group chats, receive cron job results in a home chat, and send text, images, audio, and file attachments through the normal gateway flow.
+Thor Agent integrates with Feishu and Lark as a full-featured bot. Once connected, you can chat with the agent in direct messages or group chats, receive cron job results in a home chat, and send text, images, audio, and file attachments through the normal gateway flow.
 
 The integration supports both connection modes:
 
-- `websocket` — recommended; Hermes opens the outbound connection and you do not need a public webhook endpoint
+- `websocket` — recommended; Thor opens the outbound connection and you do not need a public webhook endpoint
 - `webhook` — useful when you want Feishu/Lark to push events into your gateway over HTTP
 
-### How Hermes Behaves
+### How Thor Behaves
 
 | Context | Behavior |
 |---------|----------|
-| Direct messages | Hermes responds to every message. |
-| Group chats | Hermes responds only when the bot is @mentioned in the chat. |
+| Direct messages | Thor responds to every message. |
+| Group chats | Thor responds only when the bot is @mentioned in the chat. |
 | Shared group chats | By default, session history is isolated per user inside a shared chat. |
 
 This shared-chat behavior is controlled by `config.yaml`:
@@ -71,7 +71,7 @@ Set it to `false` only if you explicitly want one shared conversation per chat.
 hermes gateway setup
 ```
 
-Select **Feishu / Lark** and scan the QR code with your Feishu or Lark mobile app. Hermes will automatically create a bot application with the correct permissions and save the credentials.
+Select **Feishu / Lark** and scan the QR code with your Feishu or Lark mobile app. Thor will automatically create a bot application with the correct permissions and save the credentials.
 
 #### Alternative: Manual Setup
 
@@ -128,7 +128,7 @@ After configuring permissions and events, go to **Version Management** and publi
 
 #### Recommended: WebSocket mode
 
-Use WebSocket mode when Hermes runs on your laptop, workstation, or a private server. No public URL is required. The official Lark SDK opens and maintains a persistent outbound WebSocket connection with automatic reconnection.
+Use WebSocket mode when Thor runs on your laptop, workstation, or a private server. No public URL is required. The official Lark SDK opens and maintains a persistent outbound WebSocket connection with automatic reconnection.
 
 ```bash
 FEISHU_CONNECTION_MODE=websocket
@@ -136,17 +136,17 @@ FEISHU_CONNECTION_MODE=websocket
 
 **Requirements:** The `websockets` Python package must be installed. The SDK handles connection lifecycle, heartbeats, and auto-reconnection internally.
 
-**How it works:** The adapter runs the Lark SDK's WebSocket client in a background executor thread. Inbound events (messages, reactions, card actions) are dispatched to the main asyncio loop. On disconnect, the SDK will attempt to reconnect automatically. If the link dies outright (the SDK's retry ladder gives up or the client thread exits), Hermes' supervisor rebuilds the client with capped backoff. While a link is down, `hermes gateway status` shows the platform as `retrying` until the connection is re-established.
+**How it works:** The adapter runs the Lark SDK's WebSocket client in a background executor thread. Inbound events (messages, reactions, card actions) are dispatched to the main asyncio loop. On disconnect, the SDK will attempt to reconnect automatically. If the link dies outright (the SDK's retry ladder gives up or the client thread exits), Thor' supervisor rebuilds the client with capped backoff. While a link is down, `hermes gateway status` shows the platform as `retrying` until the connection is re-established.
 
 #### Optional: Webhook mode
 
-Use webhook mode only when you already run Hermes behind a reachable HTTP endpoint.
+Use webhook mode only when you already run Thor behind a reachable HTTP endpoint.
 
 ```bash
 FEISHU_CONNECTION_MODE=webhook
 ```
 
-In webhook mode, Hermes starts an HTTP server (via `aiohttp`) and serves a Feishu endpoint at:
+In webhook mode, Thor starts an HTTP server (via `aiohttp`) and serves a Feishu endpoint at:
 
 ```text
 /feishu/webhook
@@ -164,7 +164,7 @@ FEISHU_WEBHOOK_PATH=/feishu/webhook  # default: /feishu/webhook
 
 When Feishu sends a URL verification challenge (`type: url_verification`), the webhook responds automatically so you can complete the subscription setup in the Feishu developer console. The challenge response is gated on `FEISHU_VERIFICATION_TOKEN` when set — challenge requests with a missing or mismatched token are rejected so an unauthenticated remote cannot prove endpoint control by echoing attacker-controlled challenge data.
 
-### Step 3: Configure Hermes
+### Step 3: Configure Thor
 
 #### Option A: Interactive Setup
 
@@ -258,7 +258,7 @@ Both `FEISHU_ENCRYPT_KEY` and `FEISHU_VERIFICATION_TOKEN` can be used together f
 
 ### Group Message Policy
 
-The `FEISHU_GROUP_POLICY` environment variable controls whether and how Hermes responds in group chats:
+The `FEISHU_GROUP_POLICY` environment variable controls whether and how Thor responds in group chats:
 
 ```bash
 FEISHU_GROUP_POLICY=allowlist   # default
@@ -266,15 +266,15 @@ FEISHU_GROUP_POLICY=allowlist   # default
 
 | Value | Behavior |
 |-------|----------|
-| `open` | Hermes responds to @mentions from any user in any group. |
-| `allowlist` | Hermes only responds to @mentions from users listed in `FEISHU_ALLOWED_USERS`. |
-| `disabled` | Hermes ignores all group messages entirely. |
+| `open` | Thor responds to @mentions from any user in any group. |
+| `allowlist` | Thor only responds to @mentions from users listed in `FEISHU_ALLOWED_USERS`. |
+| `disabled` | Thor ignores all group messages entirely. |
 
 In all modes, the bot must be explicitly @mentioned (or @all) in the group before the message is processed. Direct messages always bypass this gate.
 
 With the default `allowlist` policy and an empty `FEISHU_ALLOWED_USERS`, every human group message is rejected while DMs keep working. The first such drop is logged once at `WARNING` with the keys to set; later drops are `DEBUG`. Under a [multiplexed gateway](https://hermes-agent.nousresearch.com/docs/user-guide/multi-profile-gateways), each profile reads only its **own** `.env` — a `FEISHU_GROUP_POLICY=open` in the default profile's `.env` does not apply to a secondary profile's bot. Put `FEISHU_GROUP_POLICY` / `FEISHU_ALLOWED_USERS` in `profiles/<name>/.env`, or use `group_rules` in that profile's `config.yaml`.
 
-Set `FEISHU_REQUIRE_MENTION=false` to let Hermes read all group traffic without requiring an @mention:
+Set `FEISHU_REQUIRE_MENTION=false` to let Thor read all group traffic without requiring an @mention:
 
 ```bash
 FEISHU_REQUIRE_MENTION=false
@@ -293,7 +293,7 @@ platforms:
 
 #### Bot Identity
 
-Hermes auto-detects the bot's `open_id` and display name on startup. You only need to set these manually when auto-detection cannot reach the Feishu API, or when your app uses tenant-scoped user IDs:
+Thor auto-detects the bot's `open_id` and display name on startup. You only need to set these manually when auto-detection cannot reach the Feishu API, or when your app uses tenant-scoped user IDs:
 
 ```bash
 FEISHU_BOT_OPEN_ID=ou_xxx     # only when auto-detection fails
@@ -303,7 +303,7 @@ FEISHU_BOT_NAME=MyBot         # only when auto-detection fails
 
 ### Bot-to-Bot Messaging
 
-By default Hermes ignores messages sent by other bots. Enable bot-to-bot messaging when you want Hermes to participate in A2A orchestration or receive notifications from other bots in the same group.
+By default Thor ignores messages sent by other bots. Enable bot-to-bot messaging when you want Thor to participate in A2A orchestration or receive notifications from other bots in the same group.
 
 ```bash
 FEISHU_ALLOW_BOTS=mentions   # default: none
@@ -312,7 +312,7 @@ FEISHU_ALLOW_BOTS=mentions   # default: none
 | Value | Behavior |
 |-------|----------|
 | `none` | Ignore all messages from other bots (default). |
-| `mentions` | Accept only when the peer bot @mentions Hermes. |
+| `mentions` | Accept only when the peer bot @mentions Thor. |
 | `all` | Accept every peer bot message. |
 
 Also configurable as `feishu.allow_bots` in `config.yaml` (env wins when both are set).
@@ -329,7 +329,7 @@ When users click buttons or interact with interactive cards sent by the bot, the
 - The action's `value` payload from the card definition is included as JSON.
 - Card actions are deduplicated with a 15-minute window to prevent double processing.
 
-Gateway-driven update prompts use a native Feishu `Yes` / `No` card instead of falling back to plain text replies. When `hermes update --gateway` needs confirmation, the adapter records the selected answer in Hermes's `.update_response` file and replaces the card inline with a resolved state.
+Gateway-driven update prompts use a native Feishu `Yes` / `No` card instead of falling back to plain text replies. When `hermes update --gateway` needs confirmation, the adapter records the selected answer in Thor's `.update_response` file and replaces the card inline with a resolved state.
 
 Card action events are dispatched with `MessageType.COMMAND`, so they flow through the normal command processing pipeline.
 
@@ -347,7 +347,7 @@ Interactive cards need the following configuration in the Feishu Developer Conso
    In **Development Configuration > Events and Callbacks**, open the **Callback Configuration** tab — it is separate from the **Event Configuration** tab where `im.message.receive_v1` lives — and add `card.action.trigger` under *Subscribed Callbacks*. Adding it as an event does not deliver button clicks.
 
 2. **Set the callback delivery mode:**
-   On the same tab choose **Long Connection** when Hermes runs in `websocket` mode (the Lark SDK receives the callback on the existing connection), or enter the request URL in webhook mode (the same endpoint as your event webhook, e.g. `https://your-server:8765/feishu/webhook`). Feishu must be able to reach and resolve that URL; otherwise clicks fail with 200342/200343.
+   On the same tab choose **Long Connection** when Thor runs in `websocket` mode (the Lark SDK receives the callback on the existing connection), or enter the request URL in webhook mode (the same endpoint as your event webhook, e.g. `https://your-server:8765/feishu/webhook`). Feishu must be able to reach and resolve that URL; otherwise clicks fail with 200342/200343.
 
 3. **Enable the Interactive Card capability:**
    In **App Features > Bot**, ensure the **Interactive Card** toggle is enabled.
@@ -356,14 +356,14 @@ Interactive cards need the following configuration in the Feishu Developer Conso
    Callback changes only take effect after **Version Management > Create version** is published (and approved, for enterprise apps). Feishu's own description of 200340 is "the application has not configured the card callback address or the configured address is invalid … ensure that you have created and published the latest version of the app".
 
 > **Warning**
-Without a published card callback, Feishu will still successfully *send* interactive cards (sending only requires `im:message:send` permission), but clicking any button returns error 200340. The card appears to work — the error only surfaces when a user interacts with it, and the click never reaches Hermes (nothing is logged), because Feishu rejects it before delivering the callback.
+Without a published card callback, Feishu will still successfully *send* interactive cards (sending only requires `im:message:send` permission), but clicking any button returns error 200340. The card appears to work — the error only surfaces when a user interacts with it, and the click never reaches Thor (nothing is logged), because Feishu rejects it before delivering the callback.
 
 
-Error codes 200672 / 200673 indicate the callback *did* reach Hermes and Feishu rejected the response; if you see them, please file an issue with the matching `gateway.log` lines.
+Error codes 200672 / 200673 indicate the callback *did* reach Thor and Feishu rejected the response; if you see them, please file an issue with the matching `gateway.log` lines.
 
 ### Document Comment Intelligent Reply
 
-Beyond chat, the adapter can also answer `@`-mentions left on **Feishu/Lark documents**. When a user comments on a document (local text selection or whole-doc comment) and @-mentions the bot, Hermes reads the document plus the surrounding comment thread and posts an LLM reply inline on the thread.
+Beyond chat, the adapter can also answer `@`-mentions left on **Feishu/Lark documents**. When a user comments on a document (local text selection or whole-doc comment) and @-mentions the bot, Thor reads the document plus the surrounding comment thread and posts an LLM reply inline on the thread.
 
 Powered by the `drive.notice.comment_add_v1` event, the handler:
 
@@ -387,7 +387,7 @@ Two policies are available per rule:
 
 Rules live in `~/.hermes/feishu_comment_rules.json` (pairing grants in `~/.hermes/feishu_comment_pairing.json`) with mtime-cached hot-reload — edits take effect on the next comment event without restarting the gateway.
 
-CLI (run from your profile's `plugins/` directory, with the Hermes Python):
+CLI (run from your profile's `plugins/` directory, with the Thor Python):
 
 ```bash
 # Inspect current rules and pairing state
@@ -411,15 +411,15 @@ On top of the chat/card permissions already granted, add the drive comment event
 
 ### Meeting Invitation Events
 
-You can invite the Hermes Feishu/Lark bot into a video meeting the same way you invite a human participant. When the bot receives the meeting invitation event, Hermes can automatically start an agent turn that attempts to join the meeting.
+You can invite the Thor Feishu/Lark bot into a video meeting the same way you invite a human participant. When the bot receives the meeting invitation event, Thor can automatically start an agent turn that attempts to join the meeting.
 
 Powered by the `vc.bot.meeting_invited_v1` event, the flow is:
 
 - A user invites the bot to a Feishu/Lark video meeting.
-- Feishu/Lark sends Hermes the meeting invitation event.
-- Hermes extracts the inviter, meeting topic, and meeting number.
+- Feishu/Lark sends Thor the meeting invitation event.
+- Thor extracts the inviter, meeting topic, and meeting number.
 - If the inviter is authorized by the normal gateway allowlist or pairing policy, the agent receives the meeting number and tries to join automatically.
-- If the invite is malformed, or the agent cannot join, Hermes drops the event or replies to the inviter with a concise explanation.
+- If the invite is malformed, or the agent cannot join, Thor drops the event or replies to the inviter with a concise explanation.
 
 Malformed invitations that do not include both an inviter and a `meeting_no` are ignored.
 
@@ -429,7 +429,7 @@ On top of the chat/card permissions already granted, add the video-meeting invit
 
 - Subscribe to `vc.bot.meeting_invited_v1` in **Event Subscriptions**.
 - Enable the Video Conferencing permission scope prompted by the Feishu/Lark developer console for that event.
-- Keep `im:message` and `im:message:send_as_bot` enabled so Hermes can reply to the inviter.
+- Keep `im:message` and `im:message:send_as_bot` enabled so Thor can reply to the inviter.
 - Ensure the gateway user allowlist or pairing policy authorizes the inviter. Meeting invitations do not bypass normal gateway access checks.
 
 ### Media Support
@@ -632,16 +632,16 @@ WebSocket and per-group ACL settings are configured via `config.yaml` under `pla
 | `websockets not installed; websocket mode unavailable` | Install websockets: `hermes pm repair` |
 | `aiohttp not installed; webhook mode unavailable` | Install aiohttp: `python -c "import pm; pm.sync_venv(['messaging'], explicit=True)"` |
 | `FEISHU_APP_ID or FEISHU_APP_SECRET not set` | Set both env vars or configure via `hermes gateway setup` |
-| `Another local Hermes gateway is already using this Feishu app_id` | Only one Hermes instance can use the same app_id at a time. Stop the other gateway first. |
+| `Another local Thor gateway is already using this Feishu app_id` | Only one Thor instance can use the same app_id at a time. Stop the other gateway first. |
 | Bot doesn't respond in groups | Ensure the bot is @mentioned, check `FEISHU_GROUP_POLICY`, and verify the sender is in `FEISHU_ALLOWED_USERS` if policy is `allowlist` |
 | `Webhook rejected: invalid verification token` | Ensure `FEISHU_VERIFICATION_TOKEN` matches the token in your Feishu app's Event Subscriptions config |
 | `Webhook rejected: invalid signature` | Ensure `FEISHU_ENCRYPT_KEY` matches the encrypt key in your Feishu app config, and that the gateway host's clock is in sync (a timestamp more than 5 minutes off is refused as a replay) |
 | Post messages show as plain text | The Feishu API rejected the post payload; this is normal fallback behavior. Check logs for details. |
 | Images/files not received by bot | Grant `im:message` and `im:resource` permission scopes to your Feishu app |
 | Bot identity not auto-detected | Usually a transient network issue reaching Feishu's bot info endpoint. Set `FEISHU_BOT_OPEN_ID` and `FEISHU_BOT_NAME` manually as a workaround. |
-| Peer bot messages still ignored after enabling `FEISHU_ALLOW_BOTS` | Hermes can't identify itself yet — set `FEISHU_BOT_OPEN_ID` (and `FEISHU_BOT_USER_ID` if your app uses `sender_id_type=user_id`). |
+| Peer bot messages still ignored after enabling `FEISHU_ALLOW_BOTS` | Thor can't identify itself yet — set `FEISHU_BOT_OPEN_ID` (and `FEISHU_BOT_USER_ID` if your app uses `sender_id_type=user_id`). |
 | Peer bots show as `ou_xxxxxx` instead of by name | Grant the `application:bot.basic_info:read` scope. |
-| Error 200340 (also seen as 220340) when clicking approval buttons | Feishu has no valid card callback for the published app version: add `card.action.trigger` under the **Callback Configuration** tab (not Event Configuration), pick Long Connection / the request URL, enable **Interactive Card**, then publish a new version. See [Required Feishu App Configuration](#required-feishu-app-configuration). The click never reaches Hermes, so nothing appears in `gateway.log`. |
+| Error 200340 (also seen as 220340) when clicking approval buttons | Feishu has no valid card callback for the published app version: add `card.action.trigger` under the **Callback Configuration** tab (not Event Configuration), pick Long Connection / the request URL, enable **Interactive Card**, then publish a new version. See [Required Feishu App Configuration](#required-feishu-app-configuration). The click never reaches Thor, so nothing appears in `gateway.log`. |
 | Error 200342 / 200343 when clicking approval buttons | Webhook mode: Feishu cannot connect to / resolve the callback request URL. Fix the URL or switch to Long Connection. |
 | `Webhook rate limit exceeded` | More than 120 authenticated requests/minute from the same IP. This is usually a misconfiguration or loop. |
 

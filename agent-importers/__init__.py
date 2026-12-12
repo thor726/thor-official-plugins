@@ -1,7 +1,7 @@
-"""agent-importers — ``hermes import-agent`` (and ``hermes claw``) for Hermes Agent.
+"""agent-importers — ``hermes import-agent`` (and ``hermes claw``) for Thor Agent.
 
 Imports another agent's setup (instructions, permission rules, MCP servers, skills, memories) into
-the active Hermes profile, preview first. Formerly built into hermes-agent core
+the active Thor profile, preview first. Formerly built into hermes-agent core
 (``hermes_cli/agent_import.py`` and, for OpenClaw, ``hermes_cli/claw.py`` plus the
 ``openclaw-migration`` optional skill); the command spellings, their flags and the per-profile sync
 manifest (``HERMES_HOME/import-sync.json``) are unchanged.
@@ -41,7 +41,7 @@ def _core_ships_claw() -> bool:
 
 
 def register(ctx) -> None:
-    """Plugin entry point — called by the Hermes plugin loader."""
+    """Plugin entry point — called by the Thor plugin loader."""
     if not _core_ships_import_agent():
         ctx.register_cli_command(name="import-agent", help=HELP, description=DESCRIPTION,
                                  setup_fn=setup_cli, handler_fn=handle_cli)
@@ -50,7 +50,7 @@ def register(ctx) -> None:
                                  setup_fn=setup_claw_cli, handler_fn=handle_claw_cli)
         ctx.register_skill(
             name="openclaw-migration", path=_SKILL_MD,
-            description="Guided OpenClaw → Hermes migration (memories, skills, settings; "
+            description="Guided OpenClaw → Thor migration (memories, skills, settings; "
                         "secrets only on request).")
 
 

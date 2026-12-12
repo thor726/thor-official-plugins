@@ -1,4 +1,4 @@
-"""hermes-spotify — Spotify playback, search, playlists and library tools for Hermes Agent.
+"""hermes-spotify — Spotify playback, search, playlists and library tools for Thor Agent.
 
 Formerly built into hermes-agent core (``plugins/spotify`` + ``hermes_cli/auth_spotify.py``). What a
 migrated install relies on is unchanged: toolset ``spotify``, the seven ``spotify_*`` tool names and
@@ -30,7 +30,7 @@ _TOOLS = (
 
 
 def register(ctx) -> None:
-    """Plugin entry point — called by the Hermes plugin loader.
+    """Plugin entry point — called by the Thor plugin loader.
 
     On a core that still bundles ``plugins/spotify`` this installed copy has the same plugin key and
     directory name, so discovery loads it instead of the bundled one (never both); the stored login is

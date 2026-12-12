@@ -1,10 +1,10 @@
 [project]
 name = "hermes-xchat"
 version = "0.1.2"
-description = "X Chat (end-to-end encrypted X DMs) gateway platform for Hermes Agent (official plugin)"
+description = "X Chat (end-to-end encrypted X DMs) gateway platform for Thor Agent (official plugin)"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Nous Research" }]
+authors = [{ name = "Thor Labs" }]
 requires-python = ">=3.11"
 dependencies = [
   "chatxdk==0.4.1",

@@ -1,7 +1,7 @@
 """Test bootstrap: import the plugin directory as the package ``weixin_plugin``.
 
-The Hermes plugin loader imports a directory plugin as a package (``hermes_plugins.<slug>``) so the
-relative imports in ``__init__.py`` resolve; tests mirror that under a stable alias. Hermes core
+The Thor plugin loader imports a directory plugin as a package (``hermes_plugins.<slug>``) so the
+relative imports in ``__init__.py`` resolve; tests mirror that under a stable alias. Thor core
 (``gateway``, ``agent``, ...) must be importable — run with a hermes-agent checkout on ``PYTHONPATH``.
 
 The adapter resolves ``Platform("weixin")``. Once core no longer ships Weixin, that only resolves for a
@@ -69,7 +69,7 @@ def pytest_collection_modifyitems(config, items):
     registry, so tests that pin the plugin's registry entry do not apply there."""
     if not importlib.import_module(f"{PACKAGE}.adapter").core_ships_weixin():
         return
-    skip = pytest.mark.skip(reason="this Hermes core still bundles Weixin; the plugin is inert")
+    skip = pytest.mark.skip(reason="this Thor core still bundles Weixin; the plugin is inert")
     for item in items:
         if item.get_closest_marker("plugin_registry"):
             item.add_marker(skip)

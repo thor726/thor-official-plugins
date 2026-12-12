@@ -1,15 +1,15 @@
 """Stay out of the way of a legacy ``hermes-mobile-push`` plugin that is sending in this profile.
 
 hermes-mobile-app-connector replaces the separate ``hermes-mobile-push`` and
-``hermes-mobile-device-access`` plugins. Released Hermes Agent apps still install those two and rely
+``hermes-mobile-device-access`` plugins. Released Thor Agent apps still install those two and rely
 on them. This plugin always registers in full: the ``push`` platform, its hooks and the device
-tools. Where a legacy plugin loads as well, Hermes' own registries give the ``push`` platform and
+tools. Where a legacy plugin loads as well, Thor' own registries give the ``push`` platform and
 each tool name to one plugin, so only the notification hooks would run twice.
 
-Those hooks decide each time Hermes calls them. A hook does nothing while the legacy push plugin is
+Those hooks decide each time Thor calls them. A hook does nothing while the legacy push plugin is
 really sending in the profile the hook fires in, which takes positive evidence on both counts:
 
-* it registered: the ``push`` platform in Hermes' platform registry belongs to ``hermes-mobile-push``;
+* it registered: the ``push`` platform in Thor' platform registry belongs to ``hermes-mobile-push``;
 * it can send: the relay URL and install key are set where its hooks read them (the environment or
   the profile's secret scope), with a URL it accepts. A pairing stored through this plugin's
   ``/pair`` does not count: the legacy plugin never reads it.
@@ -19,7 +19,7 @@ sends. So it sends next to a legacy plugin that is switched on but did not load,
 relay settings, and it takes over on the first hook after the legacy plugin is gone from the
 registry (the plugin reload after the app removes it), with the same pairing and device data.
 
-This module only looks and logs: it never removes a plugin or edits config; the Hermes Agent mobile
+This module only looks and logs: it never removes a plugin or edits config; the Thor Agent mobile
 app does that cleanup.
 """
 from __future__ import annotations
@@ -50,7 +50,7 @@ def installed_legacy_plugins(home=None) -> list[Path]:
         plugins = (Path(home) if home is not None else _active_home()) / "plugins"
         return [plugins / name for name in LEGACY_PLUGINS if (plugins / name).is_dir()]
     except Exception:
-        logger.debug("Could not look for legacy Hermes Mobile plugins", exc_info=True)
+        logger.debug("Could not look for legacy Thor Mobile plugins", exc_info=True)
         return []
 
 
@@ -109,7 +109,7 @@ class _LegacyPushGate:
                     logger.info(
                         "The legacy %s plugin is sending push notifications in this profile: "
                         "hermes-mobile-app-connector leaves push notifications to it until the "
-                        "Hermes Agent app removes it.", LEGACY_PUSH)
+                        "Thor Agent app removes it.", LEGACY_PUSH)
                 else:
                     logger.info(
                         "The legacy %s plugin no longer sends push notifications in this profile: "
@@ -130,7 +130,7 @@ class _LegacyPushGate:
 
 class _PushContext:
     """The plugin context as the push half sees it: every hook it registers goes through one gate;
-    everything else (including ``on_unload``, so teardown always cleans up) is the context Hermes gave."""
+    everything else (including ``on_unload``, so teardown always cleans up) is the context Thor gave."""
 
     def __init__(self, ctx, gate):
         self._ctx = ctx

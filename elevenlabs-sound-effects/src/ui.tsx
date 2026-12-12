@@ -210,7 +210,7 @@ export function Transport({ sound, compact }: { sound: ReturnType<typeof useSoun
   )
 }
 
-/** Download per format, converted by the plugin backend on the Hermes host; saved on THIS machine. */
+/** Download per format, converted by the plugin backend on the Thor host; saved on THIS machine. */
 export function DownloadMenu({ ctx, rec, info }: { ctx: PluginContext; rec: SoundRecord; info: HostInfo | null }) {
   const [busy, setBusy] = useState<null | string>(null)
   const run = async (format: string) => {

@@ -22,11 +22,11 @@ metadata:
 ## Architecture
 
 ```
-Hermes Agent -> MCP (Streamable HTTP) -> twozero.tox (port 40404) -> TD Python
+Thor Agent -> MCP (Streamable HTTP) -> twozero.tox (port 40404) -> TD Python
 ```
 
 **TouchDesigner runs on Windows and macOS only — there is no Linux build**, so
-the standard localhost workflow cannot work on Linux. (A Hermes host can still
+the standard localhost workflow cannot work on Linux. (A Thor host can still
 drive TD on ANOTHER machine by pointing the `mcp_servers.touchdesigner` url at
 that machine's IP, but TD itself must live on Windows/macOS and twozero binds
 localhost by default — the TD machine has to forward the port.)
@@ -39,8 +39,8 @@ Hub health check: `GET http://localhost:40404/mcp` returns JSON with instance PI
 
 ## Setup
 
-This skill ships inside the `touchdesigner` Hermes plugin together with the MCP
-server entry. Install and enable the plugin from the Nous plugin catalog:
+This skill ships inside the `touchdesigner` Thor plugin together with the MCP
+server entry. Install and enable the plugin from the Thor Labs plugin catalog:
 
 ```bash
 hermes plugins install touchdesigner   # catalog name
@@ -71,7 +71,7 @@ bash "${HERMES_SKILL_DIR}/scripts/setup.sh"
 
 1. **Drag `~/Downloads/twozero.tox` into the TD network editor** → click Install
 2. **Enable MCP:** click twozero icon → Settings → mcp → "auto start MCP" → Yes
-3. **Restart Hermes session** to pick up the new MCP server
+3. **Restart Thor session** to pick up the new MCP server
 
 After setup, verify:
 ```bash

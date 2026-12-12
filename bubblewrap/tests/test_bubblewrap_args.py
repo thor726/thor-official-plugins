@@ -739,7 +739,7 @@ class TestPinTargetInsideTheBind:
 
 class TestHiddenCaBundles:
     def test_bundle_under_hermes_home_is_bound_back_read_only_after_the_overlays(self, paths, monkeypatch):
-        """Hermes exports SSL_CERT_FILE=certifi's bundle from the venv under HERMES_HOME; hidden, every TLS
+        """Thor exports SSL_CERT_FILE=certifi's bundle from the venv under HERMES_HOME; hidden, every TLS
         client in the sandbox fails. The bundle comes back read-only at its own path, and only the bundle."""
         import bubblewrap_plugin.sandbox as sandbox
 

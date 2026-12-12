@@ -1,4 +1,4 @@
-"""Tests for the langfuse plugin (formerly bundled with Hermes as observability/langfuse)."""
+"""Tests for the langfuse plugin (formerly bundled with Thor as observability/langfuse)."""
 from __future__ import annotations
 
 import importlib
@@ -343,7 +343,7 @@ class TestTurnTraceIsolation:
         assert surviving == list(range(42, 50))
 
     def test_a_turn_finished_on_another_thread_detaches_nothing(self, monkeypatch):
-        """Hermes fires a turn's pre and post hooks on different worker threads (hermes-agent#95057).
+        """Thor fires a turn's pre and post hooks on different worker threads (hermes-agent#95057).
 
         The root used to be opened with ``start_as_current_observation(...).__enter__()``, which
         pushes an OTEL contextvars token, and exited later from ``_finish_trace`` on another thread,
@@ -406,7 +406,7 @@ class TestTurnTraceIsolation:
 # "placeholder", "test-key", or "your-langfuse-key", the SDK accepts the
 # credentials at construction time (it does no server-side validation
 # eagerly) but drops every trace at flush time, with no signal in the
-# Hermes logs.  The fix in `_get_langfuse()` validates the documented
+# Thor logs.  The fix in `_get_langfuse()` validates the documented
 # `pk-lf-` / `sk-lf-` prefix Langfuse always issues, surfaces a one-shot
 # warning naming the offending env var(s), and short-circuits via the
 # same `_INIT_FAILED` path used for missing credentials so subsequent
@@ -2096,7 +2096,7 @@ class TestAtexitFinalization(TestTurnTraceIsolation):
 class TestSystemPromptInGenerationInput:
     """The generation input must carry the system prompt even for providers
     that move it out of ``messages``: Anthropic Messages (``system`` kwarg)
-    and the Responses/Codex API (``instructions``).  Hermes forwards it to
+    and the Responses/Codex API (``instructions``).  Thor forwards it to
     hooks as ``system_prompt``; the plugin prepends a ``role: system`` entry.
 
     Regression for the trace gap discussed in PR #32175 (Anthropic) and its
@@ -2193,7 +2193,7 @@ class TestSystemPromptCrossesHookBoundary:
     the regression coverage PR #32175's review asked for: verify the
     provider-specific request shape (Anthropic ``system`` kwarg, Codex
     ``instructions``) actually reaches the Langfuse generation input, with
-    no Hermes internals mocked (only the Langfuse client is faked)."""
+    no Thor internals mocked (only the Langfuse client is faked)."""
 
     def _make_mod(self):
         sys.modules.pop("langfuse_plugin", None)

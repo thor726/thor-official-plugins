@@ -1,7 +1,7 @@
 """Each sandbox gets its own scratch directory, in a real bwrap sandbox.
 
-Hermes points TMPDIR at its scratch directory (HERMES_HOME/cache/scratch),
-which every Hermes process and session shares, and names that path in its
+Thor points TMPDIR at its scratch directory (HERMES_HOME/cache/scratch),
+which every Thor process and session shares, and names that path in its
 system prompt. Inside a sandbox the sandbox's own scratch directory is
 mounted at that path: writable there, private, and without an environment
 key gone with the environment. These tests run real commands against a fake HOME with
@@ -51,9 +51,9 @@ def host_dir(tmp_path):
 
 @pytest.fixture(params=["under-home", "elsewhere"])
 def scratch(request, host_dir, monkeypatch):
-    """A fake HOME and Hermes home, with TMPDIR at the shared scratch dir as Hermes exports it.
+    """A fake HOME and Thor home, with TMPDIR at the shared scratch dir as Thor exports it.
 
-    The Hermes home sits under HOME (the default ~/.hermes) or elsewhere, where the overlay
+    The Thor home sits under HOME (the default ~/.hermes) or elsewhere, where the overlay
     over it is a writable tmpfs rather than the read-only HOME layout.
     """
     from hermes_constants import SCRATCH_DIR_MARKER_ENV, SCRATCH_TMP_ENV_VARS, get_scratch_dir
@@ -128,7 +128,7 @@ def test_another_sessions_scratch_is_not_visible(scratch):
 
 
 def test_a_session_keeps_its_scratch_when_its_sandbox_is_made_again(scratch, bwrap_provider, monkeypatch):
-    """Hermes drops an idle environment and makes a new one for the same session; another session's differs."""
+    """Thor drops an idle environment and makes a new one for the same session; another session's differs."""
     home, _shared = scratch
     provider, _settings = bwrap_provider
     monkeypatch.setenv("TERMINAL_CWD", str(home / "project"))

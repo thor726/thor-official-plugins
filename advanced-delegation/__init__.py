@@ -1,15 +1,15 @@
 """Advanced Delegation: two extra ``delegation.backend`` modes for ``delegate_task``.
 
 * ``model_map`` (``model_map.py``): the agent picks a named model route for each subagent.
-* ``profile_routes`` (``profile_routes.py``): the agent runs each subagent as one of your Hermes profiles.
+* ``profile_routes`` (``profile_routes.py``): the agent runs each subagent as one of your Thor profiles.
 
 Plus ``hermes delegation config`` (``cli.py``) to pick the mode and edit its routes, the
 ``/delegation`` slash command (``slash.py``) to switch modes in a chat, and the ``model-routing``
 skill (``skills/model-routing``, loaded as ``advanced-delegation:model-routing``), which guides the
 agent in picking a model route per task.
 
-The bundled ``default`` backend stays in Hermes core. This module only registers. ``plugin.yaml``
-declares ``requires_hermes: ">=0.22.5"``, which Hermes 0.22.0+ enforces before import; older cores
+The bundled ``default`` backend stays in Thor core. This module only registers. ``plugin.yaml``
+declares ``requires_hermes: ">=0.22.5"``, which Thor 0.22.0+ enforces before import; older cores
 ignore that field, so on a core without pluggable delegation providers ``register`` logs one warning
 and registers nothing (the skill included: it only makes sense with model routes available).
 """
@@ -35,8 +35,8 @@ def register(ctx) -> None:
         if exc.name != "agent.delegation_provider":
             raise
         logger.warning(
-            "advanced-delegation needs a Hermes core with pluggable delegation providers "
-            "(agent.delegation_provider); update Hermes. The plugin is inactive until then.")
+            "advanced-delegation needs a Thor core with pluggable delegation providers "
+            "(agent.delegation_provider); update Thor. The plugin is inactive until then.")
         return
     ctx.register_delegation_provider(ModelMapDelegationProvider())
     ctx.register_delegation_provider(ProfilesDelegationProvider())

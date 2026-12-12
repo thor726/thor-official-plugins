@@ -1,5 +1,5 @@
 /**
- * ElevenLabs Sound Effects for Hermes Desktop.
+ * ElevenLabs Sound Effects for Thor Desktop.
  *
  * - The sound card: on Desktops with the tool-media renderer seam (`TOOL_MEDIA_RENDERER_AREA`), the
  *   MEDIA: line of a sound `elevenlabs_sound_effect` made renders as an inline card: waveform,
@@ -11,7 +11,7 @@
  *   from the provenance record the tool writes per generation.
  *
  * Bytes come from this plugin's backend (`dashboard/plugin_api.py`) through `ctx.rest`, so the card and
- * the library work the same when Desktop is connected to a remote Hermes. No account-wide UI (balance,
+ * the library work the same when Desktop is connected to a remote Thor. No account-wide UI (balance,
  * usage) by design: other ElevenLabs integrations share the key.
  */
 

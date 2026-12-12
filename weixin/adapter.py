@@ -886,8 +886,8 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
             logger.warning(
                 "[%s] WEIXIN_GROUP_POLICY=%s is set, but QR-login connects an iLink bot identity (e.g. ...@im.bot) "
                 "which typically cannot be invited into ordinary WeChat groups. iLink usually does not deliver "
-                "ordinary-group events for these accounts, so group messages may never reach Hermes regardless of "
-                "this policy. If group delivery doesn't work, the limitation is on the iLink side, not in Hermes.",
+                "ordinary-group events for these accounts, so group messages may never reach Thor regardless of "
+                "this policy. If group delivery doesn't work, the limitation is on the iLink side, not in Thor.",
                 self.name, self._group_policy)
         self._wire_plugin_handlers(None)  # plugin-registered native handlers
         return True
@@ -1548,9 +1548,9 @@ def interactive_setup() -> None:
     print_setup_header("💬 Weixin / WeChat")
     print()
     _print_info_lines(
-        "  1. Hermes will open Tencent iLink QR login in this terminal.",
+        "  1. Thor will open Tencent iLink QR login in this terminal.",
         "  2. Use WeChat to scan and confirm the QR code.",
-        "  3. Hermes will store the returned account_id/token in ~/.hermes/.env.",
+        "  3. Thor will store the returned account_id/token in ~/.hermes/.env.",
         "  4. This adapter supports native text, image, video, and document delivery.",
     )
     if not confirm_reconfigure("Weixin", "WEIXIN_ACCOUNT_ID", "WEIXIN_TOKEN"):
@@ -1648,7 +1648,7 @@ def _standalone_send_policy() -> StandaloneSendPolicy:
 
 
 def core_ships_weixin() -> bool:
-    """True on a Hermes core that still bundles Weixin (``plugins/platforms/weixin``). Looks only inside the
+    """True on a Thor core that still bundles Weixin (``plugins/platforms/weixin``). Looks only inside the
     imported package's own ``__path__`` (a plain ``find_spec`` also consults meta-path finders, e.g. an
     editable install of another checkout); a directory holding only ``__pycache__`` is not a core that ships it."""
     import importlib
@@ -1689,9 +1689,9 @@ def platform_kwargs() -> dict[str, Any]:
 
 
 def register(ctx) -> None:
-    """Plugin entry point — called by the Hermes plugin loader."""
+    """Plugin entry point — called by the Thor plugin loader."""
     if core_ships_weixin():
         # Registering on top of the built-in would replace core's adapter with a second copy of it.
-        logger.info("weixin: this Hermes core still ships Weixin built in; the plugin stays inactive until core drops it")
+        logger.info("weixin: this Thor core still ships Weixin built in; the plugin stays inactive until core drops it")
         return
     ctx.register_platform(**platform_kwargs())

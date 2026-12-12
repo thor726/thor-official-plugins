@@ -1,8 +1,8 @@
-<p align="center"><img src="../assets/teams-pipeline.jpg" alt="Teams Meeting Pipeline: official Hermes Agent plugin" width="100%"></p>
+<p align="center"><img src="../assets/teams-pipeline.jpg" alt="Teams Meeting Pipeline: official Thor Agent plugin" width="100%"></p>
 
-# Teams Meeting Pipeline for Hermes Agent
+# Teams Meeting Pipeline for Thor Agent
 
-> Part of the [Hermes Official Plugins](../README.md), Nous Research's official plugins for Hermes Agent. Formerly bundled with Hermes core as `teams_pipeline`.
+> Part of the [Thor Official Plugins](../README.md), Thor Labs's official plugins for Thor Agent. Formerly bundled with Thor core as `teams_pipeline`.
 
 Turns Microsoft Teams meetings into summaries. Microsoft Graph change notifications arrive on the
 `msgraph_webhook` gateway platform; each one becomes a durable job that resolves the meeting, fetches
@@ -18,7 +18,7 @@ as the gateway; a sink that already delivered for that meeting is updated (Notio
 > **Tested with stand-ins only.** No real Microsoft 365 tenant, Notion workspace or Linear team has been
 > exercised. See [What the tests cover](#what-the-tests-cover) before relying on a sink or on replay.
 
-**Formerly built into Hermes core; existing users are migrated automatically.** `hermes update` (or
+**Formerly built into Thor core; existing users are migrated automatically.** `hermes update` (or
 the first start after updating) installs and enables this plugin for every profile that had
 `teams_pipeline` enabled. Config, credentials and the job store stay where they were.
 
@@ -63,7 +63,7 @@ platforms:
         teams_delivery: {}              # overrides mirrored from platforms.teams.extra
 ```
 
-The job store defaults to `teams_pipeline_store.json` in the profile's Hermes home
+The job store defaults to `teams_pipeline_store.json` in the profile's Thor home
 (`MSGRAPH_WEBHOOK_STORE_PATH` overrides it).
 
 ## Operator CLI

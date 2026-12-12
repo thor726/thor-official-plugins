@@ -2,8 +2,8 @@
 
 `GET /sessions/silent` names a profile's scheduled and webhook runs whose final reply was a
 silence marker (`[SILENT]`, `NO_REPLY`, …): the runs the scheduler and this plugin did not
-deliver or notify about. Hermes persists no flag for that, so the rule is applied here to each
-run's last message, with Hermes' own matcher, so the list cannot disagree with what was
+deliver or notify about. Thor persists no flag for that, so the rule is applied here to each
+run's last message, with Thor' own matcher, so the list cannot disagree with what was
 suppressed.
 """
 import logging
@@ -28,11 +28,11 @@ _RESERVED_PROFILE_NAMES = frozenset({"hermes", "default", "test", "tmp", "root",
 
 
 def is_silent(text):
-    """Hermes' rule for an autonomous run's reply that should not be delivered."""
+    """Thor' rule for an autonomous run's reply that should not be delivered."""
     try:
         from gateway.response_filters import is_autonomous_silence_response
     except ImportError:
-        # Older Hermes releases only recognize the original sentinel, as adapter.py does.
+        # Older Thor releases only recognize the original sentinel, as adapter.py does.
         return isinstance(text, str) and text.strip().upper().startswith("[SILENT]")
     return bool(is_autonomous_silence_response(text))
 
@@ -83,7 +83,7 @@ def profile_home(profile):
 
 
 def bound_home():
-    """The Hermes home this request runs in. Hermes binds a dashboard request to the profile it
+    """The Thor home this request runs in. Thor binds a dashboard request to the profile it
     selects, also in a secondary profile's plugin host, which never sees `?profile=`."""
     try:
         from hermes_constants import get_hermes_home
@@ -108,7 +108,7 @@ def _bound_profile_name(home):
 
 def requested_home(profile=None):
     """The home of the profile a request asks about: the bound home, unless `profile` names
-    another one, as on Hermes releases that leave every request in the launch profile's home."""
+    another one, as on Thor releases that leave every request in the launch profile's home."""
     home = bound_home()
     bound = _bound_profile_name(home)
     if not profile or profile == bound:

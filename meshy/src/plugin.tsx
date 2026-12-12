@@ -1,5 +1,5 @@
 /**
- * Meshy for Hermes Desktop: view what the Meshy MCP server makes without leaving the app.
+ * Meshy for Thor Desktop: view what the Meshy MCP server makes without leaving the app.
  *
  * - `::meshy-model{path="/abs/x.glb"}` (or `url="https://assets.meshy.ai/..."`) renders an inline
  *   3D card in the transcript. The meshy-3d skill tells the agent to emit it after a download.

@@ -1,5 +1,5 @@
 /**
- * ElevenLabs Music for Hermes Desktop.
+ * ElevenLabs Music for Thor Desktop.
  *
  * - The music card: on Desktops with the tool-media renderer seam (`TOOL_MEDIA_RENDERER_AREA`), the MEDIA:
  *   line of a track one of this plugin's tools made renders as an inline card: title, genres, synced lyrics,
@@ -10,7 +10,7 @@
  *   the provenance record the tools write per file.
  *
  * Bytes come from this plugin's backend (`dashboard/plugin_api.py`) through `ctx.rest`, so the card and the
- * library work the same when Desktop is connected to a remote Hermes. No account-wide UI (balance, usage) by
+ * library work the same when Desktop is connected to a remote Thor. No account-wide UI (balance, usage) by
  * design: other ElevenLabs integrations share the key.
  */
 

@@ -1,5 +1,5 @@
 """``hermes import-agent grok-bot`` end to end through the plugin's own parser and handler, against a
-Bot's pasted export reply, the real cron store and a real Hermes home (no mocks)."""
+Bot's pasted export reply, the real cron store and a real Thor home (no mocks)."""
 
 from __future__ import annotations
 
@@ -219,7 +219,7 @@ def test_bot_profiles_are_created_through_the_public_cli(tmp_path, monkeypatch):
     for name in ("create_profile", "profile_exists", "get_profile_dir", "validate_profile_name"):
         monkeypatch.setattr(profiles_mod, name, _private, raising=False)
     home = tmp_path / ".hermes"
-    (home / "SOUL.md").write_text("You are Hermes.\n", encoding="utf-8")
+    (home / "SOUL.md").write_text("You are Thor.\n", encoding="utf-8")
     export = {"format": "grok-bot-export", "version": 1, "bots": [
         {"name": "Ava", "instructions": "You are Ava."},
         {"name": "Scout", "instructions": "You are Scout."},
@@ -238,7 +238,7 @@ def test_bot_profiles_are_created_through_the_public_cli(tmp_path, monkeypatch):
 
 def test_a_bot_profile_gets_its_role_even_when_this_profile_has_its_own_soul(tmp_path, monkeypatch):
     """`--clone` copies this profile's SOUL.md, and a Bot's role only replaces a SOUL.md that still
-    holds Hermes' default: a cloned personality would keep the role out and send it to memory —
+    holds Thor' default: a cloned personality would keep the role out and send it to memory —
     the merge #265 is about — so the Bot's profile must not start from this profile's identity."""
     import sys
 

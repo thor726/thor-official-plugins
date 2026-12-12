@@ -9,7 +9,7 @@ info:
     the notification preview key over the existing authenticated dashboard connection. The
     device-access routes follow `Store._public` in `device/bridge.py`; the routes that hand requests
     to a device and take its answers also check the device's pairing token
-    (`X-Hermes-Mobile-Device-Token`). An error answers `{"detail": <reason>}`: 400 for an invalid
+    (`X-Thor-Mobile-Device-Token`). An error answers `{"detail": <reason>}`: 400 for an invalid
     profile name or invalid pairing input, 404 for a profile that does not exist, 401 without a
     pairing token, 403 when the device id and pairing token match no paired device, 409 when the
     bridge or pairing refuses (with its reason), 415 when `POST /pair` is not sent as
@@ -124,7 +124,7 @@ paths:
     get:
       summary: >
         The profile's newest scheduled and webhook runs (at most 1,000) whose final reply was a
-        silence marker such as `[SILENT]`, by Hermes' own rule for autonomous runs.
+        silence marker such as `[SILENT]`, by Thor' own rule for autonomous runs.
       parameters:
         - $ref: "#/components/parameters/Profile"
       responses:
@@ -303,11 +303,11 @@ components:
       in: query
       description: >
         The profile to read or act on: `default` or a named profile. Omitted, the route serves the
-        profile Hermes binds the request to, else the profile Hermes was launched with; where Hermes
+        profile Thor binds the request to, else the profile Thor was launched with; where Thor
         binds a profile on device-access routes, that profile wins over this one.
       schema: {type: string}
     DeviceToken:
-      name: X-Hermes-Mobile-Device-Token
+      name: X-Thor-Mobile-Device-Token
       in: header
       required: true
       description: The device's pairing token, as registered.
@@ -343,7 +343,7 @@ components:
       properties:
         install_key:
           type: string
-          description: Effective install key pairing this Hermes profile with the push relay.
+          description: Effective install key pairing this Thor profile with the push relay.
         install_id:
           type: string
           pattern: "^[0-9a-f]{64}$"

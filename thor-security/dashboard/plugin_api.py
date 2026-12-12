@@ -1,6 +1,6 @@
 """Host-authenticated, profile-local workbench API with explicit user consent.
 
-Hermes imports this file standalone and supplies /api/plugins/hermes-security.
+Thor imports this file standalone and supplies /api/plugins/hermes-security.
 Load only our sibling package by path; never depend on cwd or mutate sys.path.
 """
 import hashlib
@@ -177,7 +177,7 @@ def delegation():
 
 @router.get('/owner')
 def owner():
-    """The Hermes profile whose plugin store holds these scans: the agent that runs and fixes them.
+    """The Thor profile whose plugin store holds these scans: the agent that runs and fixes them.
     Chats are created on this profile explicitly; an omitted profile lands on the socket's launch profile."""
     return {'profile': get_service().profile}
 

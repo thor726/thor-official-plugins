@@ -36,7 +36,7 @@ class NotificationTextTests(unittest.TestCase):
 
 
 class RoutineWrapperTests(unittest.TestCase):
-    """Hermes's cron wrapper (job name, id, stop hint) never reaches the lock screen."""
+    """Thor's cron wrapper (job name, id, stop hint) never reaches the lock screen."""
 
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
@@ -83,8 +83,8 @@ class AddressedKindTests(unittest.TestCase):
         self.adapter._store_delivery = lambda content, meta: {"session_id": "push_delivery_x", "source": "push"}
 
     def test_gateway_shutdown_and_restart_notices_are_system_and_sealed_as_such(self):
-        for text in ("⚠️ Hermes is shutting down — your current task will be interrupted.",
-                     "⚠️ Hermes is restarting — your current task will be interrupted."):
+        for text in ("⚠️ Thor is shutting down — your current task will be interrupted.",
+                     "⚠️ Thor is restarting — your current task will be interrupted."):
             payload = self.adapter._build_payload(text, chat_id="push", metadata={"_interim_send": True})
             self.assertEqual(payload["kind"], "system")
             self.assertEqual(payload["hermes"]["kind"], "system")

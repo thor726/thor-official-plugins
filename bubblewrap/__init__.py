@@ -1,4 +1,4 @@
-"""Bubblewrap terminal backend for Hermes Agent (Linux).
+"""Bubblewrap terminal backend for Thor Agent (Linux).
 
     hermes plugins install bubblewrap
     hermes config set terminal.backend bubblewrap
@@ -6,7 +6,7 @@
 Every ``terminal`` and ``execute_code`` command runs in its own bwrap sandbox on
 this machine, at the same paths: read-only root, writable working directory,
 credential directories hidden, private /tmp and /proc, resource limits. The
-sandbox itself lives in ``sandbox.py``; this file is the provider Hermes talks
+sandbox itself lives in ``sandbox.py``; this file is the provider Thor talks
 to and the system prompt note that tells the model where the boundary is.
 """
 
@@ -53,7 +53,7 @@ class BubblewrapProvider(TerminalEnvironmentProvider):
 
     name = BACKEND_NAME
     display_name = "Bubblewrap"
-    # Commands run on this host at the host's own paths, so Hermes keeps its host hints, host
+    # Commands run on this host at the host's own paths, so Thor keeps its host hints, host
     # path resolution for the file tools, and the dangerous-command approval prompts: the cwd and
     # any read-write bind are real host directories, so the sandbox is not disposable.
     is_remote = False
@@ -151,7 +151,7 @@ class BubblewrapProvider(TerminalEnvironmentProvider):
     def setup_instructions(self) -> List[str]:
         return [
             "Every command runs inside a bwrap sandbox on this machine: read-only root, fresh /tmp,",
-            "SSH keys, cloud credentials and the Hermes home hidden, memory, CPU and process limits per command.",
+            "SSH keys, cloud credentials and the Thor home hidden, memory, CPU and process limits per command.",
             "The working directory is the writable set: point terminal.cwd at a project or scratch",
             "directory rather than your home directory.",
             "Profile: hermes config set plugins.entries.bubblewrap.settings.profile network|workspace|restricted",
@@ -174,7 +174,7 @@ class BubblewrapProvider(TerminalEnvironmentProvider):
     def create_environment(self, *, cwd: str, timeout: int, task_id: str = "default", image: Optional[str] = None,
                            container_config: Optional[dict[str, Any]] = None, **kwargs: Any):
         sandbox = _sandbox()
-        # The writable root comes from terminal.cwd (or where Hermes runs), never from *cwd*: Hermes
+        # The writable root comes from terminal.cwd (or where Thor runs), never from *cwd*: Thor
         # passes the session's recorded cwd, which follows the model's own `cd`.
         root = sandbox.writable_root_for(_terminal_env("TERMINAL_CWD", ""))
         start, replaced = sandbox.start_cwd_for(cwd, root)
@@ -217,8 +217,8 @@ class BubblewrapProvider(TerminalEnvironmentProvider):
         return (
             f"Terminal sandbox: bubblewrap, profile `{profile.name}`. Every `terminal` and `execute_code` call runs "
             f"in its own bwrap sandbox on this host with the same paths: the filesystem is read-only except {writable}; "
-            f"{entries} of the home directory that are not on the allowlist do not exist, the Hermes home is hidden, "
-            "and credential paths below a visible entry appear empty; the Hermes scratch directory ($TMPDIR) is this "
+            f"{entries} of the home directory that are not on the allowlist do not exist, the Thor home is hidden, "
+            "and credential paths below a visible entry appear empty; the Thor scratch directory ($TMPDIR) is this "
             "sandbox's own and shows none of the files other sessions keep there; /tmp and /proc are private to "
             f"each command; it has {network}. A `Read-only file system` error, a missing or empty credential path or a "
             "refused connection is that boundary, not a broken host: report it instead of working around it. "

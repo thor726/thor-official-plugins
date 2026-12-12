@@ -2,7 +2,7 @@
 name: meshy-3d
 description: "Create 3D models with Meshy AI from text or images, then texture, remesh, rig, animate, convert, resize, or prepare them for 3D printing (printability repair, multicolor 3MF, split into parts, slicer handoff). Use when the user asks for a 3D model, game asset, rigged character, animation, AR/USDZ file or 3D print, or wants to view, convert, download another format of, or optimize (Blender) a Meshy model they already have."
 version: 1.0.0
-author: Nous Research
+author: Thor Labs
 license: MIT
 metadata:
   tags: "meshy, 3d, text-to-3d, image-to-3d, texturing, rigging, animation, 3d-printing, game-assets, mcp"
@@ -28,25 +28,25 @@ the user's Meshy credits.
 
 ## Prerequisites
 
-- The `meshy` plugin installed and enabled, then a NEW Hermes session so the MCP tools load.
+- The `meshy` plugin installed and enabled, then a NEW Thor session so the MCP tools load.
   Node.js 18+ with `npx` on PATH (the first start downloads the pinned package).
-- `MESHY_API_KEY` in the Hermes profile's `.env` (`~/.hermes/.env`, or the profile's own).
-  Keys start with `msy_` and are created at meshy.ai/developers/keys (any paid Meshy plan). Hermes
+- `MESHY_API_KEY` in the Thor profile's `.env` (`~/.hermes/.env`, or the profile's own).
+  Keys start with `msy_` and are created at meshy.ai/developers/keys (any paid Meshy plan). Thor
   hands MCP servers only a filtered environment, so a key exported in a shell alone is not
   seen. Never ask for the key in chat; tell the user where to put it.
 
 ## How to Run
 
-The tools sit behind Hermes' tool search, not in the visible tool list. Find them with
+The tools sit behind Thor' tool search, not in the visible tool list. Find them with
 `tool_search` (for example `meshy text to 3d`, `meshy download model`, `meshy rig`), load
 the schema with `tool_describe`, then invoke the exact returned name with `tool_call`.
 Never guess a prefixed name. Never run `npx add-mcp`, `hermes mcp add meshy` or any other
 setup step from Meshy's docs: the plugin already registers the server, and a second
 `mcp_servers.meshy` entry in `config.yaml` replaces the plugin's pinned one.
 
-The server is marked untrusted, so Hermes asks the user before every call that is not
+The server is marked untrusted, so Thor asks the user before every call that is not
 read-only (every create, download, cancel). Read-only calls (balance, status, lists, slicer
-detection) run without a prompt. On Hermes builds after v0.22.5, the prompt's "for this session"
+detection) run without a prompt. On Thor builds after v0.22.5, the prompt's "for this session"
 answer keeps that one tool allowed for the rest of the chat and "Always" for every chat of the
 profile; on v0.22.5 and older both approve only that call. A call that would take the chat past
 its spend limit (200 credits by default) asks again anyway and offers only Once or Deny.
@@ -95,7 +95,7 @@ user's goal before the first paid call.
    fixed at creation, and `3mf` exists only when requested (or via `meshy_convert`).
 2. **Confirm cost before every credit-spending call.** Name the tool, the `ai_model` where
    there is a choice, the credit cost from [tools](references/tools.md) and any surcharge (8K
-   textures, Ultra geometry), and wait for the user's yes. Hermes' approval prompt is the
+   textures, Ultra geometry), and wait for the user's yes. Thor' approval prompt is the
    second gate, not the first. Offer `meshy_check_balance` when the job is large.
 3. **Submit once.** Every create returns `{task_id, status}` (Creative Lab waits and returns
    the model). Keep the `task_id` and task type.
@@ -110,7 +110,7 @@ user's goal before the first paid call.
    § Long jobs). Elsewhere, wait with
    `meshy_get_task_status` (`wait: true`, default 300 s per call). Generation
    usually takes 2–3 minutes. A wait that times out leaves the task running: poll the same
-   `task_id` again. **On Hermes Desktop,
+   `task_id` again. **On Thor Desktop,
    don't wait when nothing else needs the result:** right after the create, end the reply with `::meshy-model{task="<task_id>" title="<short name>"}` on its own
    line. The card shows Meshy's progress, then the model with its Next and Download menus. Wait only
    when the next step needs the finished task (a chained refine/rig, a download into the project, a
@@ -141,7 +141,7 @@ user's goal before the first paid call.
    none implies the next.
 8. **Deliver it for the surface you are on** (your system prompt names the platform): see
    [Delivery by platform](#delivery-by-platform). The card below is Desktop-only.
-9. **Show it in Hermes Desktop (Desktop only).** After a `.glb` download, end the reply with a paragraph that is
+9. **Show it in Thor Desktop (Desktop only).** After a `.glb` download, end the reply with a paragraph that is
    only the directive `::meshy-model{path="<absolute path of the .glb>" task="<task_id>"}` (one per
    model, each on its own line). Desktop renders it as an interactive 3D card whose **Download**
    menu lists every file type Meshy produced for that task (a refined model: GLB, FBX, OBJ, STL,
@@ -195,7 +195,7 @@ run out before triangles do. Meshy textures are often 4K. Skinned meshes need th
 Every finished model task already holds signed links to ALL its formats:
 `meshy_get_task_status` returns them in `structuredContent.model_urls` (a refined or textured
 model: `glb, fbx, obj` + `mtl`, `usdz, stl`; a text-to-3d preview: often `glb` only) plus
-`thumbnail_url`; Hermes passes that JSON to you. Links expire 3 days after the task finished
+`thumbnail_url`; Thor passes that JSON to you. Links expire 3 days after the task finished
 (the CDN `Expires=` in the URL is not the real limit); saved files are permanent. Ask what
 the file is for, then:
 
@@ -230,7 +230,7 @@ credits spent, and each saved path with its size. Whenever you hand out a signed
 write next to it: "works for 3 days after the task finished" (or the exact `expires_at` when a
 download result gave one), and that a saved file is permanent.
 
-- **Hermes Desktop:** the `::meshy-model` card (step 9) for a GLB; `MEDIA:<abs path>` for any
+- **Thor Desktop:** the `::meshy-model` card (step 9) for a GLB; `MEDIA:<abs path>` for any
   other file becomes a download card.
 - **Messaging (Telegram, Discord, Slack, WhatsApp, Signal, Matrix ...):** never emit the
   `::meshy-model` line (it shows as raw text) or a markdown image (`![..](url)`): with streaming on
@@ -242,7 +242,7 @@ download result gave one), and that a saved file is permanent.
   line. Upload caps: Telegram 50 MB (bots), Discord 20 MB (more on boosted servers), others vary.
   A refined GLB is often 10-40 MB and OBJ far larger: when the file is near or over the cap, or the upload is
   reported as skipped, give the signed `model_urls` link for that format instead and say it stops
-  working at `expires_at`. Gateways in strict media mode deliver only files under Hermes' cache
+  working at `expires_at`. Gateways in strict media mode deliver only files under Thor' cache
   folders or created in the last 10 minutes: download right before you reply, or `save_to` under
   `<HERMES_HOME>/cache/documents/`.
   For animated or rigged models (and as a quick look at any model), render a short preview video

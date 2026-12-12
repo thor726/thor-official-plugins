@@ -64,7 +64,7 @@ def test_openclaw_only_flags_with_another_agent_import_nothing(tmp_path, capsys)
 
 
 def test_fresh_home_takes_the_openclaw_persona_but_a_written_soul_is_kept(tmp_path, capsys):
-    """Hermes seeds a default SOUL.md into every new home; replacing it is no conflict. A SOUL.md the
+    """Thor seeds a default SOUL.md into every new home; replacing it is no conflict. A SOUL.md the
     user wrote still is one, and the apply is refused."""
     from hermes_cli.default_soul import DEFAULT_SOUL_MD
 

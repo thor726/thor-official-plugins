@@ -1,7 +1,7 @@
 """Router tests for dashboard/plugin_api.py, driven through FastAPI's TestClient.
 
 Two layers: the router in isolation (mounted on a bare app at the host's prefix), and one
-end-to-end pass through the REAL Hermes web server — plugin copied into ``HERMES_HOME/plugins``,
+end-to-end pass through the REAL Thor web server — plugin copied into ``HERMES_HOME/plugins``,
 enabled in config.yaml, discovered, API mounted, auth token required.
 """
 

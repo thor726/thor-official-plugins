@@ -6,7 +6,7 @@ leaving only non-secret keychain references in the JSON metadata index. On headl
 or containers without an OS keychain, falls back to an atomic ``0600`` JSON file inside a ``0700``
 directory guaranteed to stay outside project workspaces and git repositories.
 
-Zero private Hermes core imports so this package remains standalone-ready.
+Zero private Thor core imports so this package remains standalone-ready.
 """
 
 from __future__ import annotations

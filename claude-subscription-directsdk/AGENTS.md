@@ -1,17 +1,17 @@
 # claude-subscription-directsdk (hermes-official-plugins) — agent rules
 
-Standalone Hermes model-provider plugin: Hermes talks to a native Claude Code child over a
+Standalone Thor model-provider plugin: Thor talks to a native Claude Code child over a
 loopback relay, on the user's Claude subscription. `model_catalog.py` is the pinned route table,
-`__init__.py` is the provider profile Hermes core queries, `directsdk.py` is the transport,
-`admission.py` is the single-request gate. Tests import Hermes core from a checkout
+`__init__.py` is the provider profile Thor core queries, `directsdk.py` is the transport,
+`admission.py` is the single-request gate. Tests import Thor core from a checkout
 (`HERMES_AGENT_REPO`, default `~/.hermes/hermes-agent`).
 
-## Invariant: Hermes core never guesses a window for a route we serve
+## Invariant: Thor core never guesses a window for a route we serve
 
 Native Claude Code runs a plain model id inside its 200K gateway default and selects the 1M
-window only for an explicit `[1m]` route. Hermes core, when a provider profile returns no
+window only for an explicit `[1m]` route. Thor core, when a provider profile returns no
 window, falls back to a family-substring guess (`claude-opus-5` matched `claude-opus-5-5` → 1M).
-Those two disagreeing is the failure class this file exists for: Hermes packs a 1M
+Those two disagreeing is the failure class this file exists for: Thor packs a 1M
 conversation, the CLI rejects it at 200K, and the user reads a "server rejected this request
 as too large, but this conversation is only 128K" error that blames the server.
 
@@ -50,7 +50,7 @@ window and which plans include it; the model table for the minimum CLI version).
    there and the API 400s the disable exactly as on Fable. Core's
    `_MANDATORY_THINKING_CLAUDE_SUBSTRINGS` still needs the Haiku 5.5 entry.
 4. `tests/test_directsdk_models.py::EXPECTED` (or `GATED` for access-gated routes) — one row per route, window included. The test
-   drives the fake CLI and checks the argv Hermes actually sends.
+   drives the fake CLI and checks the argv Thor actually sends.
 5. `README.md` → Requirements: the minimum Claude Code version the model needs.
 6. Bump `plugin.yaml` `version` when a route changes; a pin bump alone does not surface in
    `hermes plugins list`.

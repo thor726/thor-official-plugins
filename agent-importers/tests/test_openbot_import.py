@@ -1,5 +1,5 @@
 """``hermes import-agent openbot`` end to end: a real OpenBot database (its own table layout, WAL mode,
-as the app leaves it) and agent workspace, through the plugin's parser into a real Hermes home and cron
+as the app leaves it) and agent workspace, through the plugin's parser into a real Thor home and cron
 store (no mocks)."""
 
 from __future__ import annotations

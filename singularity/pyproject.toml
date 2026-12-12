@@ -1,10 +1,10 @@
 [project]
 name = "hermes-singularity"
 version = "1.0.1"
-description = "Singularity/Apptainer terminal backend for Hermes Agent (official plugin)"
+description = "Singularity/Apptainer terminal backend for Thor Agent (official plugin)"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Nous Research" }]
+authors = [{ name = "Thor Labs" }]
 requires-python = ">=3.11"
 # No Python dependencies: the backend drives the `apptainer` (or `singularity`) CLI you install.
 dependencies = []

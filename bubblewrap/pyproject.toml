@@ -1,10 +1,10 @@
 [project]
 name = "hermes-bubblewrap"
 version = "1.5.5"
-description = "Bubblewrap (bwrap) terminal backend for Hermes Agent on Linux (official plugin)"
+description = "Bubblewrap (bwrap) terminal backend for Thor Agent on Linux (official plugin)"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Nous Research" }]
+authors = [{ name = "Thor Labs" }]
 requires-python = ">=3.11"
 dependencies = []
 

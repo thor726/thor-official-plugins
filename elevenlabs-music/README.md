@@ -1,13 +1,13 @@
-<p align="center"><img src="../assets/elevenlabs-music.jpg" alt="ElevenLabs Music: official Hermes Agent plugin" width="100%"></p>
+<p align="center"><img src="../assets/elevenlabs-music.jpg" alt="ElevenLabs Music: official Thor Agent plugin" width="100%"></p>
 
-# ElevenLabs Music for Hermes Agent
+# ElevenLabs Music for Thor Agent
 
-> Part of the [Hermes Official Plugins](../README.md), Nous Research's official plugins for Hermes Agent.
+> Part of the [Thor Official Plugins](../README.md), Thor Labs's official plugins for Thor Agent.
 
-Official [Hermes Agent](https://github.com/NousResearch/hermes-agent) plugin for the
+Official [Thor Agent](https://github.com/NousResearch/hermes-agent) plugin for the
 [ElevenLabs Music API](https://elevenlabs.io/docs/overview/capabilities/music). Ask for "a 40 second
 upbeat synthwave intro for my podcast", "a sad indie folk song about a lighthouse, female vocals", or
-paste your own lyrics, and Hermes writes, generates and sends you the track. It can then change one
+paste your own lyrics, and Thor writes, generates and sends you the track. It can then change one
 section, add an outro, loop it, make the vocals or drums a separate file, or score a video.
 
 | Tool | What it does | Billed |
@@ -22,7 +22,7 @@ section, add an outro, loop it, make the vocals or drums a separate file, or sco
 | `elevenlabs_music_job` | Check on or wait for a generation still running in the background | free |
 
 Each tool hands the agent `MEDIA:` lines for the files it made; the agent puts them in its reply and the
-files arrive as attachments on Telegram, Discord, Slack and the other messaging platforms. In Hermes
+files arrive as attachments on Telegram, Discord, Slack and the other messaging platforms. In Thor
 Desktop the same line becomes a music card (below). In the terminal you get the file path.
 
 The plugin also ships the `elevenlabs-music` skill: how to write music prompts (from ElevenLabs' own
@@ -38,25 +38,25 @@ hermes plugins install elevenlabs-music
 Or straight from this repo: `hermes plugins install NousResearch/hermes-official-plugins#elevenlabs-music`.
 
 The installer asks for your ElevenLabs API key if `ELEVENLABS_API_KEY` is not set yet (create one under
-**Profile → API keys** at <https://elevenlabs.io/app/settings/api-keys>). It is the same key Hermes's
+**Profile → API keys** at <https://elevenlabs.io/app/settings/api-keys>). It is the same key Thor's
 ElevenLabs voice and the ElevenLabs Sound Effects plugin use. The Music API needs a paid ElevenLabs plan,
 and a restricted key needs the **Music** permission. The tools appear to the agent only once the key is
 set. Plugins are installed per profile: `hermes -p <profile> plugins install elevenlabs-music` for another
-profile. The only Python dependency is `httpx`, which Hermes already ships.
+profile. The only Python dependency is `httpx`, which Thor already ships.
 
 ## Long songs and chat apps
 
 A generation runs in the background and the tool waits for it: up to about five minutes in the terminal,
-Hermes Desktop and other local apps, and only `chat_app_wait_seconds` (20 by default) in chat apps. Short
+Thor Desktop and other local apps, and only `chat_app_wait_seconds` (20 by default) in chat apps. Short
 clips come back within that wait (a 10 second clip took about 4 seconds in testing). When a longer song
 is still generating, the agent tells you it started, sets a background timer, and sends the song into the
 chat when it is done, so the chat is never silent for minutes. Asking "is it done?" checks right away. A
-generation that a Hermes restart interrupts is reported as interrupted; ElevenLabs may still have billed
+generation that a Thor restart interrupts is reported as interrupted; ElevenLabs may still have billed
 it, so the agent asks before trying again.
 
 ## Settings
 
-In Hermes Desktop: **Capabilities → Plugins**, then the gear icon on the plugin (⌘K → **ElevenLabs Music:
+In Thor Desktop: **Capabilities → Plugins**, then the gear icon on the plugin (⌘K → **ElevenLabs Music:
 settings** opens it). Everywhere else, with `hermes config set`:
 
 | Setting | Default | What it does |
@@ -78,7 +78,7 @@ styles per list, audio references up to 30 seconds. A setting outside its choice
 Each track is saved to `<HERMES_HOME>/cache/generated/audio/` as `music_<title>_<timestamp>_<id>.<ext>`
 (stems as `stem_<stem>-<title>_…`, video scores as `score_…`) and never overwrites an earlier one. Ask
 the agent to copy one into your project if you want it somewhere else. The Desktop card and library serve
-a file only while it has a single link: after a backup tool hard-links your Hermes folder (rsnapshot,
+a file only while it has a single link: after a backup tool hard-links your Thor folder (rsnapshot,
 `cp -al`), those tracks play in Desktop's built-in player instead.
 
 Each file also gets one line in `<HERMES_HOME>/plugin-data/<plugin namespace>/tracks.jsonl` (the
@@ -94,19 +94,19 @@ file you name, go to `api.elevenlabs.io` (or the endpoint you set). With `store_
 ElevenLabs keeps each generated song on its side so it can be edited later. Uploads are screened by
 ElevenLabs for copyright.
 
-## Hermes Desktop
+## Thor Desktop
 
 The Desktop half is opt-in, also after `hermes plugins install` from the CLI (which turns on only the
 agent half): open **Capabilities → Plugins**, switch to the list view, and turn on **Desktop: ElevenLabs
 Music** on the plugin's row. Without it Desktop still plays every track in its built-in audio player.
 
-**Music card.** Hermes Desktop works out which tool produced a `MEDIA:` file and, when it was one of this
+**Music card.** Thor Desktop works out which tool produced a `MEDIA:` file and, when it was one of this
 plugin's tools and the Desktop half is on, lets the plugin draw it as a music card instead of the built-in
-player. That needs a Hermes Desktop with tool-media renderers (on `main` since commit `567569267a`); on
+player. That needs a Thor Desktop with tool-media renderers (on `main` since commit `567569267a`); on
 older Desktops the same line plays in the built-in player. The card shows the title, ElevenLabs'
 description, genres, length, model and format; a waveform you can click to seek; Play/Pause and Loop; the
 words being sung, highlighted as the song plays; the full **Lyrics**; **Download** (the original, or MP3 /
-WAV / OGG / FLAC converted by ffmpeg on the machine Hermes runs on; WAV for songs up to about 5 minutes, FLAC up to about 7); and **Reveal** in your file manager.
+WAV / OGG / FLAC converted by ffmpeg on the machine Thor runs on; WAV for songs up to about 5 minutes, FLAC up to about 7); and **Reveal** in your file manager.
 **Next** offers 3 variations, an instrumental version, the other model, **Extend by 30 s**, **Redo** any
 section (it puts a started message in the composer for you to say what to change), and **Split into
 stems**. Each row says how much music it bills and sends a chat message naming the tool and its
@@ -118,13 +118,13 @@ scores, and a search over titles, prompts and genres. Each row plays, downloads,
 (into the composer) and **Open chat** (the conversation that made it). It reloads when a track is made,
 when you switch profile or connection, and when you save the plugin's settings; it never polls.
 
-**Remote Hermes.** The Desktop half runs in the Desktop app, so install the plugin on the Hermes machine
+**Remote Thor.** The Desktop half runs in the Desktop app, so install the plugin on the Thor machine
 (agent half) and into the Desktop you use: **Capabilities → Plugins → Install from Git** with
 `NousResearch/hermes-official-plugins/elevenlabs-music` and **Desktop UI** checked, then turn on
-**Desktop: ElevenLabs Music**. Playback and downloads stream through Hermes, so they work against a
+**Desktop: ElevenLabs Music**. Playback and downloads stream through Thor, so they work against a
 remote machine too; Reveal tells you where the file is instead.
 
-No account-wide UI (credit balance, usage) by design: Hermes's ElevenLabs voice and the ElevenLabs Sound
+No account-wide UI (credit balance, usage) by design: Thor's ElevenLabs voice and the ElevenLabs Sound
 Effects plugin use the same account.
 
 ## Development

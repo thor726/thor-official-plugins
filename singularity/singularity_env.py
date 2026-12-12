@@ -2,9 +2,9 @@
 
 Security-hardened with --containall, --no-home, capability dropping. Supports
 resource limits and optional persistence via writable overlay dirs that survive sessions
-(until the Hermes process exits, as when this backend shipped in core).
+(until the Thor process exits, as when this backend shipped in core).
 
-Imported only by :meth:`SingularityProvider.create_environment`, i.e. on a Hermes core that no
+Imported only by :meth:`SingularityProvider.create_environment`, i.e. on a Thor core that no
 longer ships its own Singularity backend.
 """
 
@@ -148,7 +148,7 @@ def check_disk_usage_warning() -> bool:
         return False
 
 
-# --- Orphaned scratch dirs (overlays included) are removed when the Hermes process exits, as core's
+# --- Orphaned scratch dirs (overlays included) are removed when the Thor process exits, as core's
 # exit funnel did while it shipped this backend. Registered on first use, so a process that never
 # starts a Singularity instance never touches /scratch.
 _exit_sweep_lock = threading.Lock()

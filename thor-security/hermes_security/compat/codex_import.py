@@ -3,7 +3,7 @@
 
 Return keys are filenames. Original documents/records live in provenance.upstream.
 Incomplete upstream findings are retained as inconclusive, never filled with invented
-proof. Imported coverage is partial because upstream has no Hermes standards ledger.
+proof. Imported coverage is partial because upstream has no Thor standards ledger.
 """
 from copy import deepcopy
 import json
@@ -95,7 +95,7 @@ def import_codex_bundle(bundle_dir: Path) -> dict:
                 findings['findings'].append(promote_to_finding(candidate, scan_id=sid, repo_key=repo_key))
             except ValidationError:
                 candidate['evidenceState'] = 'inconclusive'
-                candidate['proofGaps'].append('Upstream record lacks complete Hermes finding sections; review before promotion.')
+                candidate['proofGaps'].append('Upstream record lacks complete Thor finding sections; review before promotion.')
                 # Retained partial candidates omit missing sections rather than fabricate text.
                 for key in ('rootCause',):
                     if not candidate.get(key):
@@ -107,7 +107,7 @@ def import_codex_bundle(bundle_dir: Path) -> dict:
                 findings['retained'].append(candidate)
         except (KeyError, TypeError, AttributeError) as exc:
             raise ValidationError('upstream finding has malformed required fields') from exc
-    coverage = wrap('coverage', completeness='partial', files={'total': 0, 'reviewed': 0, 'deferred': 0, 'unsupported': 0, 'excluded': []}, units=[], standards={'owaspTop10': {'version': '2025', 'categories': []}, 'asvs': {'version': '5.0.0', 'controls': []}}, workers=[], gaps=['Imported bundle does not establish Hermes inventory or standards coverage.'], provenance={'upstream': deepcopy(originals['coverage'])})
+    coverage = wrap('coverage', completeness='partial', files={'total': 0, 'reviewed': 0, 'deferred': 0, 'unsupported': 0, 'excluded': []}, units=[], standards={'owaspTop10': {'version': '2025', 'categories': []}, 'asvs': {'version': '5.0.0', 'controls': []}}, workers=[], gaps=['Imported bundle does not establish Thor inventory or standards coverage.'], provenance={'upstream': deepcopy(originals['coverage'])})
     chains = wrap('chains', vocabularyVersion='hermes-security/capabilities-1', chains=[], broken=[])
     counts = {k: sum(f['severity']['level'] == k for f in findings['findings']) for k in ('critical', 'high', 'medium', 'low', 'informational')}
     counts.update(retained=len(findings['retained']), chains=0)

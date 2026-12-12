@@ -231,7 +231,7 @@ os._exit(0)
 """
 
 
-@pytest.mark.skipif(not _has_hermes_discovery(), reason="needs a Hermes checkout on PYTHONPATH")
+@pytest.mark.skipif(not _has_hermes_discovery(), reason="needs a Thor checkout on PYTHONPATH")
 def test_hermes_discovery_offers_zero_device_tools_until_a_device_is_paired(tmp_path):
     home = tmp_path / "home"
     home.mkdir(parents=True)

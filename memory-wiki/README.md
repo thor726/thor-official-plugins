@@ -1,12 +1,12 @@
-<p align="center"><img src="../assets/memory-wiki.jpg" alt="Memory Wiki: official Hermes Agent plugin" width="100%"></p>
+<p align="center"><img src="../assets/memory-wiki.jpg" alt="Memory Wiki: official Thor Agent plugin" width="100%"></p>
 
 # hermes-memory-wiki
 
 [简体中文说明](README.zh-CN.md)
 
-> Part of [Hermes Official Plugins](../README.md), Nous Research's official plugins for Hermes Agent. Formerly [`NousResearch/hermes-memory-wiki`](https://github.com/NousResearch/hermes-memory-wiki), which is archived; this directory carries its full history.
+> Part of [Thor Official Plugins](../README.md), Thor Labs's official plugins for Thor Agent. Formerly [`NousResearch/hermes-memory-wiki`](https://github.com/NousResearch/hermes-memory-wiki), which is archived; this directory carries its full history.
 
-Memory Wiki dashboard and native Desktop plugin for [Hermes Agent](https://github.com/NousResearch/hermes-agent):
+Memory Wiki dashboard and native Desktop plugin for [Thor Agent](https://github.com/NousResearch/hermes-agent):
 a browsable **session-history wiki** (subject pages and daily logs derived deterministically from
 your local `state.db`) plus a read-only **Persistent Memory audit panel** showing the `MEMORY.md` /
 `USER.md` entries the agent actually carries into every session.
@@ -64,7 +64,7 @@ Profile scoping is handled by the host (`?profile=<name>` on any REST call); the
 
 ## Install
 
-From the Nous plugin catalog (pinned, reviewed commit):
+From the Thor Labs plugin catalog (pinned, reviewed commit):
 
 ```bash
 hermes plugins install hermes-memory-wiki --enable
@@ -82,7 +82,7 @@ does that); the web server never imports backend code from plugins you have not 
 
 Uninstall: `hermes plugins remove memory-wiki`.
 
-Requires Hermes Agent ≥ 0.21 (dashboard plugin SDK with `fetchJSON`).
+Requires Thor Agent ≥ 0.21 (dashboard plugin SDK with `fetchJSON`).
 
 ## Native Desktop UI (opt-in)
 
@@ -93,7 +93,7 @@ of session history, not LLM-generated wiki pages or Hindsight memories. Persiste
 shows read-only agent notes and user profile entries. Session buttons open native history
 when the host supports `openSession`.
 
-Use a current Hermes Desktop with the unified-package disk-plugin SDK. Install the backend
+Use a current Thor Desktop with the unified-package disk-plugin SDK. Install the backend
 with the command above on the machine running the gateway and enable it for the desired
 profile (`hermes plugins enable memory-wiki`). Restart that gateway so its API routes mount.
 
@@ -175,7 +175,7 @@ rebuild restart the server or navigate away and back. Adding a manifest at runti
   (aggregation engine, API and dashboard page) in hermes-agent PR
   [#31244](https://github.com/NousResearch/hermes-agent/pull/31244). Authorship is preserved via
   `Co-authored-by` trailers on the commits that carry that code.
-- **Teknium / Nous Research** — salvage and hardening in
+- **Teknium / Thor Labs** — salvage and hardening in
   [#89940](https://github.com/NousResearch/hermes-agent/pull/89940) (Persistent Memory audit panel),
   and the conversion into this standalone plugin.
 - The "show curated memory in the dashboard" idea was independently proposed earlier by

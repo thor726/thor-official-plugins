@@ -1,10 +1,10 @@
-<p align="center"><img src="../assets/spotify.jpg" alt="Spotify: official Hermes Agent plugin" width="100%"></p>
+<p align="center"><img src="../assets/spotify.jpg" alt="Spotify: official Thor Agent plugin" width="100%"></p>
 
-# Spotify for Hermes Agent
+# Spotify for Thor Agent
 
-> Part of the [Hermes Official Plugins](../README.md), Nous Research's official plugins for Hermes Agent. Formerly [`NousResearch/hermes-spotify`](https://github.com/NousResearch/hermes-spotify), which is archived; this directory carries its full history.
+> Part of the [Thor Official Plugins](../README.md), Thor Labs's official plugins for Thor Agent. Formerly [`NousResearch/hermes-spotify`](https://github.com/NousResearch/hermes-spotify), which is archived; this directory carries its full history.
 
-Official [Hermes Agent](https://github.com/NousResearch/hermes-agent) plugin for
+Official [Thor Agent](https://github.com/NousResearch/hermes-agent) plugin for
 [Spotify](https://www.spotify.com/). It gives the agent seven tools over the Spotify Web API and adds
 a `hermes spotify` command for logging in:
 
@@ -18,15 +18,15 @@ a `hermes spotify` command for logging in:
 | `spotify_albums` | Album metadata and track lists |
 | `spotify_library` | Saved tracks and albums: list, save, remove |
 
-This used to be built into Hermes core. It now ships as a standalone plugin with the same toolset
+This used to be built into Thor core. It now ships as a standalone plugin with the same toolset
 (`spotify`), tool names and schemas, env vars and stored login. **If you already used Spotify with
-Hermes, you don't need to do anything:** `hermes update` (or the first start after updating) installs
+Thor, you don't need to do anything:** `hermes update` (or the first start after updating) installs
 and enables this plugin for you and your login keeps working. The one change is the login command:
 `hermes auth spotify` is now `hermes spotify login`.
 
 ## Install
 
-From the Hermes plugin catalog:
+From the Thor plugin catalog:
 
 ```bash
 hermes plugins install spotify
@@ -35,7 +35,7 @@ hermes spotify login
 ```
 
 Plugins are installed per profile: use `hermes -p <profile> plugins install spotify` for another
-profile. The only Python dependencies are `httpx` and `cryptography`, both of which Hermes already
+profile. The only Python dependencies are `httpx` and `cryptography`, both of which Thor already
 ships.
 
 ## Logging in
@@ -93,7 +93,7 @@ image. It takes an `image_url` - an `http(s)` URL or a `data:` URL - and
  "image_url": "https://example.com/cover.png"}
 ```
 
-The image is fetched through Hermes' image-source resolver, so the usual size
+The image is fetched through Thor' image-source resolver, so the usual size
 and URL-policy checks apply, and it is re-encoded as JPEG: Spotify's cover
 endpoint accepts only JPEG, in a base64 body of at most 256 KB. An image that
 does not fit is shrunk until it does. Local file paths are not accepted; host
@@ -115,7 +115,7 @@ messaging gateway (Discord, Telegram, Slack, ...):
 Anything else prints the usage line. The subcommands call the same tools the model does, so
 playback state, device selection and Premium restrictions behave identically; without a stored
 login they answer "Spotify not configured — run `hermes spotify login`". One `/spotify` command
-keeps clear of Hermes' own `/pause` and `/queue`.
+keeps clear of Thor' own `/pause` and `/queue`.
 
 ## Free vs Premium
 
@@ -141,7 +141,7 @@ the devices that are available, rather than silently falling back to Spotify's c
 
 ## Development
 
-The tests import Hermes core, so run them with a hermes-agent checkout on `PYTHONPATH`:
+The tests import Thor core, so run them with a hermes-agent checkout on `PYTHONPATH`:
 
 ```bash
 PYTHONPATH=/path/to/hermes-agent python -m pytest
@@ -149,4 +149,4 @@ PYTHONPATH=/path/to/hermes-agent python -m pytest
 
 ## License
 
-MIT. Originally contributed to Hermes Agent core by @dlkakbs (NousResearch/hermes-agent#15096); maintained by Nous Research.
+MIT. Originally contributed to Thor Agent core by @dlkakbs (NousResearch/hermes-agent#15096); maintained by Thor Labs.

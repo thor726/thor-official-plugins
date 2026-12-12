@@ -1,6 +1,6 @@
-"""X Chat platform adapter (Hermes plugin).
+"""X Chat platform adapter (Thor plugin).
 
-Connects the Hermes gateway to X's end-to-end encrypted direct messages
+Connects the Thor gateway to X's end-to-end encrypted direct messages
 via the official X Chat API. All plaintext stays local: inbound
 ``encoded_event`` blobs are decrypted with the Chat XDK (``chatxdk``) and
 outbound replies are encrypted + signed before they ever reach X.
@@ -19,7 +19,7 @@ Outbound goes through ``POST /2/chat/conversations/{id}/messages``.
 Identity / key state (written by ``hermes xchat setup``):
 
 * ``XCHAT_ACCESS_TOKEN``   OAuth2 user token (dm.read, dm.write, users.read, tweet.read)
-* ``XCHAT_USER_ID``        numeric id of the X account Hermes runs as
+* ``XCHAT_USER_ID``        numeric id of the X account Thor runs as
 * ``XCHAT_SIGNING_KEY_VERSION``  registered public-key version
 * private-key blob at ``~/.hermes/xchat/private_keys.b64`` (mode 600), or
   ``XCHAT_PRIVATE_KEYS_B64`` env override
@@ -76,7 +76,7 @@ DEDUP_MAX_SIZE = 5000
 REPLY_CACHE_MAX = 200
 # Cap inbound attachments processed per message.
 MAX_INBOUND_ATTACHMENTS = 5
-# Message ids Hermes sent, kept so self-chat echoes are never answered.
+# Message ids Thor sent, kept so self-chat echoes are never answered.
 SENT_IDS_MAX = 500
 # Lock retries for the shared sent-id file: each LK_LOCK wait is up to ~9 s, so 4 keeps a
 # contended writer inside the lock protocol for ~40 s before giving up on it.
@@ -103,7 +103,7 @@ except ImportError:  # pragma: no cover - Unix
     def _unlock_fd(fd: int) -> None:
         _fcntl.flock(fd, _fcntl.LOCK_UN)
 
-# Group-chat mention wake words — same defaults as the other Hermes channels
+# Group-chat mention wake words — same defaults as the other Thor channels
 # so group gating behaves identically everywhere.
 _DEFAULT_MENTION_PATTERNS = [
     r"(?<![\w@])@?hermes\s+agent\b[,:\-]?",
@@ -216,10 +216,10 @@ def _load_sent_ids() -> List[str]:
 
 
 def _remember_sent(message_id: str) -> None:
-    """Record a message id this account sent through Hermes.
+    """Record a message id this account sent through Thor.
 
     The gateway and out-of-process senders (cron, ``hermes send``) share this file, so in the
-    self-chat the poll loop can tell Hermes' own messages from ones the owner typed. Ids are the
+    self-chat the poll loop can tell Thor' own messages from ones the owner typed. Ids are the
     SDK-generated message UUIDs, which the decrypted event carries back as ``id``.
 
     The read-modify-write is serialized with a lock file and the temp file gets a unique name, so
@@ -1037,7 +1037,7 @@ class XChatAdapter(BasePlatformAdapter):
         return key
 
     def _is_owner_self_chat_message(self, conv_id: str, event: Dict[str, Any]) -> bool:
-        """A message the account owner typed in their self-chat (not one Hermes sent)."""
+        """A message the account owner typed in their self-chat (not one Thor sent)."""
         if not (self._allow_self_chat and _is_self_chat(conv_id, self._bot_user_id)):
             return False
         message_id = str(event.get("id") or "")
@@ -1845,7 +1845,7 @@ async def _initiate_conversation(
 
 
 def register(ctx) -> None:
-    """Plugin entry point — called by the Hermes plugin loader at startup."""
+    """Plugin entry point — called by the Thor plugin loader at startup."""
     import dataclasses
 
     from gateway.platform_registry import PlatformEntry

@@ -240,7 +240,7 @@ def test_routed_turn_follows_the_served_profiles_opt_in(traced):
     ("", None),
 ], ids=["opted-in", "default"])
 def test_installed_plugin_reads_its_own_setting(tmp_path, monkeypatch, settings, expected):
-    """Loaded the way Hermes loads it (copied into the profile's plugins/ dir, enabled in config.yaml),
+    """Loaded the way Thor loads it (copied into the profile's plugins/ dir, enabled in config.yaml),
     the plugin finds the setting under its installed id, and the real hooks carry the sender."""
     import shutil
     from pathlib import Path

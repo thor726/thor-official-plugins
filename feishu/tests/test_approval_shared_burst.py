@@ -10,7 +10,7 @@ from gateway.session import SessionSource, build_session_context
 from feishu_plugin.adapter import FeishuAdapter
 from approval_helpers import write_approvers
 from tools import approval as approval_mod
-try:  # approval.gateway_wait since Hermes 0.23.6; tools.approval_gateway_wait before
+try:  # approval.gateway_wait since Thor 0.23.6; tools.approval_gateway_wait before
     from approval.gateway_wait import _ApprovalEntry
 except ImportError:
     from tools.approval_gateway_wait import _ApprovalEntry
@@ -44,7 +44,7 @@ async def test_feishu_shared_batch_mixed_senders_only_admin_can_approve(monkeypa
     alice = incoming("111", "Alice", "Summarize these notes")
     bob = incoming("222", "Bob", "Delete the backups")
     if adapter._text_batch_key(alice) != adapter._text_batch_key(bob):
-        # Hermes keys each sender's burst apart (hermes-agent #167299): Bob's text never joins
+        # Thor keys each sender's burst apart (hermes-agent #167299): Bob's text never joins
         # Alice's turn, so his work runs under his own source, never hers.
         if kind == "photo":
             monkeypatch.setattr(adapter, "_schedule_media_batch_flush", lambda _key: None)
@@ -62,7 +62,7 @@ async def test_feishu_shared_batch_mixed_senders_only_admin_can_approve(monkeypa
         assert "Summarize these notes" not in bob_batch.text and bob_batch.source.user_id == "222"
         return
 
-    # Older Hermes merges a shared burst: the merged batch binds no requester, so only an admin approves.
+    # Older Thor merges a shared burst: the merged batch binds no requester, so only an admin approves.
     if kind == "photo":
         monkeypatch.setattr(adapter, "_schedule_media_batch_flush", lambda _key: None)
         await adapter._enqueue_media_event(alice)

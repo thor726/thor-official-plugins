@@ -18,7 +18,7 @@ PACKAGE = "hermes_mobile_under_test"
 
 
 def load_yaml(path):
-    """Parse a YAML file with PyYAML, or with ruamel.yaml, which Hermes core ships instead."""
+    """Parse a YAML file with PyYAML, or with ruamel.yaml, which Thor core ships instead."""
     text = Path(path).read_text(encoding="utf-8")
     try:
         import yaml
@@ -35,7 +35,7 @@ def load_yaml(path):
 
 def load_module(relative, modules=None):
     """Import one of push/'s files as a module of a fresh copy of the plugin package, as
-    Hermes' loader does, so its relative imports load fresh copies of their modules too."""
+    Thor' loader does, so its relative imports load fresh copies of their modules too."""
     with patch.dict(sys.modules, modules or {}):
         root_pkg = types.ModuleType(PACKAGE)
         root_pkg.__path__ = [str(PLUGIN_ROOT)]
@@ -51,7 +51,7 @@ def load_module(relative, modules=None):
 
 
 def load_dashboard_api(module_name="hermes_mobile_dashboard_api"):
-    """Load dashboard/plugin_api.py standalone, as Hermes' web server and plugin host do."""
+    """Load dashboard/plugin_api.py standalone, as Thor' web server and plugin host do."""
     spec = importlib.util.spec_from_file_location(module_name, DASHBOARD_DIR / "plugin_api.py")
     module = importlib.util.module_from_spec(spec)
     sys.modules[module_name] = module
@@ -80,7 +80,7 @@ def load_device_package(package_name):
 
 
 def load_push_adapter(home):
-    """Import the whole shipped adapter with Hermes' gateway modules stubbed.
+    """Import the whole shipped adapter with Thor' gateway modules stubbed.
 
     Returns the adapter and a ``hermes_constants`` stub naming *home*, for the
     tests to put in ``sys.modules`` while they call into it.
@@ -110,7 +110,7 @@ def load_activity():
 
 
 def finish_turn(adapter, session_id, body, platform="", **end):
-    """A turn's end as Hermes' turn finalizer reports it: ``post_llm_call`` with the final reply
+    """A turn's end as Thor' turn finalizer reports it: ``post_llm_call`` with the final reply
     (none when *body* is ``None``), then ``on_session_end``; *end* overrides its outcome."""
     if body is not None:
         adapter._on_turn_reply(session_id=session_id, turn_id="turn-1", assistant_response=body, platform=platform)
